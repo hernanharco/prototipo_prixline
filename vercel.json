@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "cd site && pnpm install --frozen-lockfile=false",
-  "buildCommand": "cd site && pnpm build && rm -rf ../.vercel/output && mkdir -p ../.vercel && cp -r .vercel/output ../.vercel/"
+  "buildCommand": "cd site && pnpm build && rm -rf ../.vercel/output && mkdir -p ../.vercel && cp -r .vercel/output ../.vercel/ && node scripts/inject-media-cache-header.mjs"
 }
