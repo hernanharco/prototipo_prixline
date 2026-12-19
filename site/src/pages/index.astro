@@ -72,6 +72,16 @@ const orderedSections = homeSettings.sectionOrder
       name="description"
       content={seoSettings.pages.home.description}
     />
+      <meta property="og:title" content={seoSettings.pages.home.title} />
+    <meta property="og:description" content={seoSettings.pages.home.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={`https://prixline.rincom.es${Astro.url.pathname}`} />
+    <meta property="og:image" content="https://prixline.rincom.es/og-image.png" />
+    <meta property="og:site_name" content="Prixline" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={seoSettings.pages.home.title} />
+    <meta name="twitter:description" content={seoSettings.pages.home.description} />
+    <meta name="twitter:image" content="https://prixline.rincom.es/og-image.png" />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
