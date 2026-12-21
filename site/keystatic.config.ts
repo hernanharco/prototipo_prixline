@@ -101,7 +101,7 @@ export default config({
   },
   singletons: {
     site: singleton({
-      label: 'Ajustes del sitio',
+      label: 'Datos del sitio',
       path: 'content/settings/site',
       format: 'json',
       schema: {

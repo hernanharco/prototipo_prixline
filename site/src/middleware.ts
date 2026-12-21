@@ -23,6 +23,7 @@ import { getSecret } from 'astro:env/server';
 
 import { adminGateDecision, UNAUTHENTICATED_REDIRECT } from './lib/adminGate.ts';
 import { injectPaletteHtml, shouldInjectPalette } from './lib/cmsPalette.ts';
+import { injectDashboardHtml } from './lib/cmsDashboard.ts';
 import { verifyOptionsFromEnv, verifyToken } from './lib/authcore.ts';
 
 const COOKIE_NAME = 'token'; // nombre del ecosistema (AUTH-FLOW.md)
@@ -61,7 +62,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
         const html = await response.text();
         const headers = new Headers(response.headers);
         headers.delete('content-length');
-        return new Response(injectPaletteHtml(html), {
+        return new Response(injectDashboardHtml(injectPaletteHtml(html)), {
           status: response.status,
           statusText: response.statusText,
           headers,

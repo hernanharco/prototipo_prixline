@@ -4,7 +4,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { GitHubApiError, commitChanges, fetchBlob, fetchTreeEntries } from './keystaticGithubStore.ts';
+import {
+  GitHubApiError,
+  commitChanges,
+  fetchBlob,
+  fetchLatestCommit,
+  fetchTreeEntries,
+} from './keystaticGithubStore.ts';
 
 const OPTS = { repo: 'owner/repo', branch: 'main', token: 'tok-123' };
 
@@ -161,5 +167,30 @@ describe('commitChanges', () => {
       (err) => err instanceof GitHubApiError && err.status === 422,
     );
     assert.equal(calls.filter((c) => c.method === 'PATCH').length, 2);
+  });
+});
+
+describe('fetchLatestCommit', () => {
+  it('lee el último commit de la rama desde la API de commits', async () => {
+    const { fetchFn, calls } = recordingFetch(() =>
+      json([
+        {
+          sha: 'deadbeefcafe',
+          commit: { message: 'content: update via /admin (1 added, 0 deleted)', author: { date: '2026-12-21T10:00:00Z' } },
+        },
+      ]),
+    );
+    const commit = await fetchLatestCommit({ ...OPTS, fetchFn });
+    assert.equal(calls[0].url, 'https://api.github.com/repos/owner/repo/commits?sha=main&per_page=1');
+    assert.deepEqual(commit, {
+      sha: 'deadbeefcafe',
+      message: 'content: update via /admin (1 added, 0 deleted)',
+      date: '2026-12-21T10:00:00Z',
+    });
+  });
+
+  it('devuelve null si la API no trae commits', async () => {
+    const { fetchFn } = recordingFetch(() => json([]));
+    assert.equal(await fetchLatestCommit({ ...OPTS, fetchFn }), null);
   });
 });

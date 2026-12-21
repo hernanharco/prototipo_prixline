@@ -1,0 +1,328 @@
+/**
+ * site/src/lib/cmsDashboard.ts — fase prixline-cms-dashboard
+ *
+ * Panel informativo para el dashboard de Keystatic (`/keystatic`), inyectado
+ * por el middleware en el HTML igual que la paleta (`cmsPalette.ts`), porque
+ * Keystatic 0.6.9 no permite personalizar el dashboard por config.
+ *
+ * Muestra (solo en la ruta del Panel, SPA-aware):
+ *  - estado de conexión con GitHub (si falta KEYSTATIC_GITHUB_SERVICE_TOKEN
+ *    lo dice explícitamente en vez de dejar colecciones vacías),
+ *  - conteos reales (posts, cursos, páginas, ajustes, imágenes) vía
+ *    `GET /api/keystatic/summary`,
+ *  - último commit de `main`,
+ *  - guía de qué edita cada sección con enlaces directos.
+ */
+export const DASHBOARD_STYLE_ID = 'prixline-cms-dashboard-style';
+export const DASHBOARD_SCRIPT_ID = 'prixline-cms-dashboard-script';
+
+export const CMS_DASHBOARD_CSS = `
+.prx-dash {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #1b2733;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.prx-dash__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.prx-dash h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #12314f;
+}
+.prx-dash__sub {
+  margin: 3px 0 0;
+  color: #5b6773;
+  font-size: 13px;
+}
+.prx-dash__status {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #e8f5ee;
+  color: #17623c;
+  white-space: nowrap;
+}
+.prx-dash__status--err {
+  background: #fdecea;
+  color: #9b1c1c;
+}
+.prx-dash__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+.prx-dash__stat {
+  background: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.prx-dash__stat strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.15;
+  color: #12314f;
+}
+.prx-dash__stat span {
+  color: #5b6773;
+  font-size: 12px;
+}
+.prx-dash__card {
+  background: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.prx-dash__commit {
+  margin: 0;
+  color: #5b6773;
+}
+.prx-dash__commit strong {
+  color: #12314f;
+}
+.prx-dash__alert {
+  background: #fff6e5;
+  border: 1px solid #e6c36a;
+  color: #7a5b14;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.prx-dash__alert code {
+  background: rgba(0, 0, 0, 0.06);
+  border-radius: 4px;
+  padding: 1px 4px;
+}
+.prx-dash h3 {
+  margin: 6px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #12314f;
+}
+.prx-dash__guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.prx-dash__guide a {
+  display: block;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid #dde3ea;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.prx-dash__guide a:hover {
+  border-color: #c8a24a;
+}
+.prx-dash__guide strong {
+  display: block;
+  color: #12314f;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.prx-dash__guide span {
+  color: #5b6773;
+  font-size: 12px;
+}
+`.trim();
+
+export const CMS_DASHBOARD_SCRIPT = `(function () {
+  if (window.__prxDashboardInstalled) return;
+  window.__prxDashboardInstalled = true;
+  var PANEL_ID = 'prx-dashboard-info';
+  var isDash = function () {
+    return location.pathname === '/keystatic' || location.pathname === '/keystatic/';
+  };
+  var mk = function (tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  };
+  var fmtDate = function (iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleString('es-ES', { dateStyle: 'medium', timeStyle: 'short' });
+    } catch (e) {
+      return iso;
+    }
+  };
+  var GUIDE = [
+    ['/keystatic/collection/posts', 'Entradas del blog', 'Artículos: título, HTML, categorías, miniatura y vídeo.'],
+    ['/keystatic/collection/courses', 'Cursos', 'Catálogo y temario de cada curso.'],
+    ['/keystatic/collection/pages', 'Páginas', 'Prácticas, contacto y textos de sus páginas.'],
+    ['/keystatic/singleton/site', 'Datos del sitio', 'Nombre, eslogan y datos del directo de YouTube.'],
+    ['/keystatic/singleton/nav', 'Navegación', 'Menú, botón y textos del pie de página.'],
+    ['/keystatic/singleton/home', 'Home', 'Portada: hero, orden y textos de las secciones.'],
+    ['/keystatic/singleton/seo', 'SEO', 'Títulos y meta descripciones por página.'],
+    ['/keystatic/singleton/social', 'Comunidad', 'Redes y canales que se muestran en el sitio.'],
+    ['/keystatic/singleton/videos', 'Vídeos de YouTube', 'Vídeos sincronizados que muestra la portada.'],
+  ];
+  var build = function () {
+    var panel = mk('section', 'prx-dash');
+    panel.id = PANEL_ID;
+    panel.setAttribute('aria-label', 'Resumen de Prixline');
+    var head = mk('div', 'prx-dash__head');
+    var titles = mk('div');
+    titles.appendChild(mk('h2', null, 'Resumen de Prixline'));
+    titles.appendChild(mk('p', 'prx-dash__sub', 'Contenido publicado y estado de la conexión con GitHub.'));
+    var status = mk('span', 'prx-dash__status', 'Comprobando conexión…');
+    status.setAttribute('data-prx-status', '');
+    head.appendChild(titles);
+    head.appendChild(status);
+    panel.appendChild(head);
+    var alertBox = mk('div', 'prx-dash__alert');
+    alertBox.hidden = true;
+    alertBox.setAttribute('data-prx-alert', '');
+    panel.appendChild(alertBox);
+    var stats = mk('div', 'prx-dash__stats');
+    stats.setAttribute('data-prx-stats', '');
+    panel.appendChild(stats);
+    var commit = mk('div', 'prx-dash__card prx-dash__commit');
+    commit.setAttribute('data-prx-commit', '');
+    commit.appendChild(mk('span', null, 'Cargando último cambio…'));
+    panel.appendChild(commit);
+    panel.appendChild(mk('h3', null, 'Qué podés editar'));
+    var guide = mk('ul', 'prx-dash__guide');
+    GUIDE.forEach(function (item) {
+      var li = mk('li');
+      var link = mk('a');
+      link.href = item[0];
+      link.appendChild(mk('strong', null, item[1]));
+      link.appendChild(mk('span', null, item[2]));
+      li.appendChild(link);
+      guide.appendChild(li);
+    });
+    panel.appendChild(guide);
+    return panel;
+  };
+  var STATS = [
+    ['posts', 'Entradas del blog'],
+    ['courses', 'Cursos'],
+    ['pages', 'Páginas'],
+    ['settings', 'Ajustes'],
+    ['media', 'Imágenes'],
+  ];
+  var fill = function (panel, data) {
+    var status = panel.querySelector('[data-prx-status]');
+    var stats = panel.querySelector('[data-prx-stats]');
+    var commit = panel.querySelector('[data-prx-commit]');
+    var alertBox = panel.querySelector('[data-prx-alert]');
+    if (status) {
+      status.textContent = 'Conexión con GitHub OK';
+      status.className = 'prx-dash__status';
+    }
+    if (stats && data && data.counts) {
+      stats.textContent = '';
+      STATS.forEach(function (item) {
+        var card = mk('div', 'prx-dash__stat');
+        card.appendChild(mk('strong', null, data.counts[item[0]] != null ? data.counts[item[0]] : '—'));
+        card.appendChild(mk('span', null, item[1]));
+        stats.appendChild(card);
+      });
+    }
+    if (commit) {
+      commit.textContent = '';
+      var last = data && data.lastCommit;
+      if (last) {
+        commit.appendChild(mk('strong', null, 'Último cambio: '));
+        commit.appendChild(document.createTextNode(last.message || '(sin mensaje)'));
+        var meta = [fmtDate(last.date), last.sha ? last.sha.slice(0, 7) : '', data.branch ? 'rama ' + data.branch : '']
+          .filter(Boolean)
+          .join(' · ');
+        commit.appendChild(mk('span', null, ' — ' + meta));
+      } else {
+        commit.appendChild(mk('span', null, 'Todavía no hay commits en la rama.'));
+      }
+    }
+    if (alertBox) alertBox.hidden = true;
+  };
+  var fail = function (panel, message) {
+    var status = panel.querySelector('[data-prx-status]');
+    var alertBox = panel.querySelector('[data-prx-alert]');
+    if (status) {
+      status.textContent = 'Sin conexión con GitHub';
+      status.className = 'prx-dash__status prx-dash__status--err';
+    }
+    if (alertBox) {
+      alertBox.hidden = false;
+      alertBox.textContent = '';
+      alertBox.appendChild(mk('strong', null, 'No se pudo leer el repositorio: '));
+      alertBox.appendChild(mk('span', null, message || 'error desconocido'));
+      if (message && message.indexOf('KEYSTATIC_GITHUB_SERVICE_TOKEN') !== -1) {
+        alertBox.appendChild(document.createElement('br'));
+        alertBox.appendChild(
+          mk(
+            'span',
+            null,
+            'Configurá el PAT fine-grained (Contents: Read and write) como KEYSTATIC_GITHUB_SERVICE_TOKEN en Vercel Production y redeploy.',
+          ),
+        );
+      }
+    }
+  };
+  var load = function (panel) {
+    fetch('/api/keystatic/summary', { cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (res) {
+        if (!res.ok) {
+          return res.text().then(function (text) {
+            fail(panel, text || 'HTTP ' + res.status);
+          });
+        }
+        return res.json().then(function (data) {
+          fill(panel, data);
+        });
+      })
+      .catch(function () {
+        fail(panel, 'no se pudo contactar al servidor');
+      });
+  };
+  var ensure = function () {
+    var existing = document.getElementById(PANEL_ID);
+    if (!isDash()) {
+      if (existing) existing.remove();
+      return;
+    }
+    if (existing && document.body.contains(existing)) return;
+    var title = document.getElementById('page-title');
+    if (!title) return;
+    var header = title.closest('header');
+    if (!header) return;
+    var scroller = header.nextElementSibling;
+    if (!scroller) return;
+    var container = scroller;
+    while (container.children.length === 1) container = container.children[0];
+    var panel = build();
+    container.insertBefore(panel, container.firstElementChild || null);
+    load(panel);
+  };
+  setInterval(ensure, 400);
+  window.addEventListener('popstate', ensure);
+  document.addEventListener('click', function () { setTimeout(ensure, 60); }, true);
+  ensure();
+})();`;
+
+/** Inserción idempotente de estilo + script en el HTML de /keystatic. */
+export function injectDashboardHtml(html: string): string {
+  if (html.includes(DASHBOARD_SCRIPT_ID)) return html;
+  const snippet =
+    `<style id="${DASHBOARD_STYLE_ID}">${CMS_DASHBOARD_CSS}</style>\n` +
+    `<script id="${DASHBOARD_SCRIPT_ID}">${CMS_DASHBOARD_SCRIPT}</script>`;
+  if (html.includes('</head>')) {
+    return html.replace('</head>', `${snippet}\n</head>`);
+  }
+  return snippet + html;
+}

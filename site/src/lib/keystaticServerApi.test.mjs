@@ -184,3 +184,57 @@ describe('rutas no contempladas', () => {
     assert.equal(await res.text(), 'Not Found');
   });
 });
+
+describe('GET summary — datos vivos del Panel', () => {
+  it('cuenta posts/courses/pages/settings/media y devuelve el último commit', async () => {
+    const fetchFn = async (url, init = {}) => {
+      const u = String(url);
+      const method = init.method ?? 'GET';
+      if (method === 'GET' && u.endsWith('/git/trees/main?recursive=1')) {
+        return json({
+          tree: [
+            { path: 'content', mode: '040000', type: 'tree', sha: 't0' },
+            { path: 'content/posts', mode: '040000', type: 'tree', sha: 't1' },
+            { path: 'content/posts/a.md', mode: '100644', type: 'blob', sha: 'b1' },
+            { path: 'content/posts/b.md', mode: '100644', type: 'blob', sha: 'b2' },
+            { path: 'content/courses', mode: '040000', type: 'tree', sha: 't2' },
+            { path: 'content/courses/c.md', mode: '100644', type: 'blob', sha: 'b3' },
+            { path: 'content/pages', mode: '040000', type: 'tree', sha: 't3' },
+            { path: 'content/pages/contacto.md', mode: '100644', type: 'blob', sha: 'b4' },
+            { path: 'content/settings', mode: '040000', type: 'tree', sha: 't4' },
+            { path: 'content/settings/site.json', mode: '100644', type: 'blob', sha: 'b5' },
+            { path: 'site', mode: '040000', type: 'tree', sha: 't5' },
+            { path: 'site/public', mode: '040000', type: 'tree', sha: 't6' },
+            { path: 'site/public/media', mode: '040000', type: 'tree', sha: 't7' },
+            { path: 'site/public/media/uploads', mode: '040000', type: 'tree', sha: 't8' },
+            { path: 'site/public/media/uploads/x.jpg', mode: '100644', type: 'blob', sha: 'b6' },
+          ],
+        });
+      }
+      if (method === 'GET' && u.endsWith('/commits?sha=main&per_page=1')) {
+        return json([
+          { sha: 'abc1234def', commit: { message: 'content: update via /admin', author: { date: '2026-12-21T10:00:00Z' } } },
+        ]);
+      }
+      throw new Error(`unexpected ${method} ${u}`);
+    };
+    const res = await handleKeystaticRequest(req('GET'), ['summary'], optsWith(fetchFn));
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /application\/json/);
+    assert.deepEqual(await res.json(), {
+      repo: 'owner/repo',
+      branch: 'main',
+      counts: { posts: 2, courses: 1, pages: 1, settings: 1, media: 1 },
+      lastCommit: {
+        sha: 'abc1234def',
+        message: 'content: update via /admin',
+        date: '2026-12-21T10:00:00Z',
+      },
+    });
+  });
+
+  it('sin token de servicio responde 503 (el panel lo muestra como aviso)', async () => {
+    const res = await handleKeystaticRequest(req('GET'), ['summary'], optsWith(ghFetch(), { token: undefined }));
+    assert.equal(res.status, 503);
+  });
+});

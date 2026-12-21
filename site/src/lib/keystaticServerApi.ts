@@ -13,11 +13,12 @@
  */
 import { Buffer } from 'node:buffer';
 
-import { isAllowedFilePath } from './keystaticContentPaths.ts';
+import { isAllowedFilePath, type TreeEntry } from './keystaticContentPaths.ts';
 import {
   GitHubApiError,
   commitChanges,
   fetchBlob,
+  fetchLatestCommit,
   fetchTreeEntries,
   type CommitChanges,
   type GitHubStoreOptions,
@@ -64,6 +65,27 @@ export function parseRestParams(rest: string | undefined): string[] {
         return segment;
       }
     });
+}
+
+export interface ContentCounts {
+  posts: number;
+  courses: number;
+  pages: number;
+  settings: number;
+  media: number;
+}
+
+/** Conteos reales del árbol de GitHub para el panel del dashboard. */
+export function countEntries(entries: TreeEntry[]): ContentCounts {
+  const blobs = entries.filter((entry) => entry.type === 'blob');
+  const count = (pattern: RegExp) => blobs.filter((entry) => pattern.test(entry.path)).length;
+  return {
+    posts: count(/^content\/posts\/.+\.md$/),
+    courses: count(/^content\/courses\/.+\.md$/),
+    pages: count(/^content\/pages\/.+\.md$/),
+    settings: count(/^content\/settings\/[^/]+\.json$/),
+    media: blobs.filter((entry) => entry.path.startsWith('site/public/media/uploads/')).length,
+  };
 }
 
 function decodeBase64(value: unknown): Uint8Array | null {
@@ -127,6 +149,30 @@ export async function handleKeystaticRequest(
   const method = request.method.toUpperCase();
   const joined = params.join('/');
 
+  // Resumen para el panel informativo del dashboard (datos reales del repo).
+  if (method === 'GET' && joined === 'summary') {
+    try {
+      const [entries, lastCommit] = await Promise.all([
+        fetchTreeEntries(store),
+        fetchLatestCommit(store),
+      ]);
+      return new Response(
+        JSON.stringify({
+          repo: options.repo,
+          branch: options.branch,
+          counts: countEntries(entries),
+          lastCommit,
+        }),
+        {
+          status: 200,
+          headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+        },
+      );
+    } catch (err) {
+      return badGateway(err);
+    }
+  }
+
   if (method === 'GET' && joined === 'tree') {
     if (request.headers.get('no-cors') !== '1') return badRequest();
     try {
@@ -148,7 +194,11 @@ export async function handleKeystaticRequest(
     try {
       const bytes = await fetchBlob(store, expectedSha);
       if (!bytes) return notFound();
-      return new Response(bytes, { status: 200 });
+      return new Response(bytes, {
+        status: 200,
+        // El sha es content-addressed: el navegador puede cachear para siempre.
+        headers: { 'cache-control': 'private, max-age=31536000, immutable' },
+      });
     } catch (err) {
       return badGateway(err);
     }

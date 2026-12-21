@@ -112,6 +112,28 @@ export async function fetchBlob(
   }
 }
 
+export interface CommitSummary {
+  sha: string;
+  message: string;
+  date: string | null;
+}
+
+/** Último commit de la rama (para el panel de resumen del admin). */
+export async function fetchLatestCommit(
+  options: GitHubStoreOptions,
+): Promise<CommitSummary | null> {
+  const data = await requestJson<
+    Array<{ sha?: string; commit?: { message?: string; author?: { date?: string } } }>
+  >(options, 'GET', `/commits?sha=${encodeURIComponent(options.branch)}&per_page=1`);
+  const first = Array.isArray(data) ? data[0] : undefined;
+  if (!first || typeof first.sha !== 'string') return null;
+  return {
+    sha: first.sha,
+    message: typeof first.commit?.message === 'string' ? first.commit.message : '',
+    date: typeof first.commit?.author?.date === 'string' ? first.commit.author.date : null,
+  };
+}
+
 export interface CommitChanges {
   additions: { path: string; bytes: Uint8Array }[];
   deletions: { path: string }[];
