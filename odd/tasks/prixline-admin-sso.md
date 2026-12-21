@@ -37,3 +37,5 @@ en cookie legible por JS); el servidor lo entrega sólo tras validar el JWT de a
 - **L1** — Usuario: "mejoremos el codigo que pase sin pedir esto" (captura de la pantalla GitHub OAuth de Keystatic).
 - **L2** — Mapa de Keystatic 0.6.9 (explorer): cliente `getAuth` lee `document.cookie['keystatic-gh-access-token']`; si falta hace `POST /api/keystatic/github/refresh-token` y exige 200 + cookie visible; datos van directo a `api.github.com` con `Authorization: Bearer`. No hay config de GitHub App ni storage custom.
 - **L3** — Verificación (2026-12-21): `keystaticServiceToken.test.mjs` **10/10** (RED→GREEN), suite site **71/71**, root **139/139**, `astro check` 0 errores/0 warnings/2 hints, `tsc --noEmit` 0, `astro build` Complete (exit 0). Falta que el usuario cree el PAT y setee `KEYSTATIC_GITHUB_SERVICE_TOKEN` en Vercel Production para activar el modo sin login de GitHub; sin la env el comportamiento es el OAuth actual.
+
+- **L4** — Superseded por `odd/tasks/prixline-cms-server-api.md` (el modo github de cliente y este shim se eliminaron; el PAT ya no va al navegador).

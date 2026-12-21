@@ -24,13 +24,6 @@ import { getSecret } from 'astro:env/server';
 import { adminGateDecision, UNAUTHENTICATED_REDIRECT } from './lib/adminGate.ts';
 import { injectPaletteHtml, shouldInjectPalette } from './lib/cmsPalette.ts';
 import { verifyOptionsFromEnv, verifyToken } from './lib/authcore.ts';
-import { selectKeystaticStorage } from './lib/keystaticStorage.ts';
-import {
-  buildClearServiceTokenCookie,
-  buildServiceTokenCookie,
-  resolveServiceToken,
-  serviceTokenShim,
-} from './lib/keystaticServiceToken.ts';
 
 const COOKIE_NAME = 'token'; // nombre del ecosistema (AUTH-FLOW.md)
 
@@ -54,49 +47,6 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (token && jwksUrl && issuer) {
     try {
       await verifyToken(token, { jwksUrl, issuer, audience, fetchFn: globalThis.fetch });
-
-      // Fase prixline-admin-sso (S2/S3): con `KEYSTATIC_GITHUB_SERVICE_TOKEN`
-      // válido en modo github, se responde al flujo de auth de Keystatic con
-      // la cookie de servicio — SOLO aquí, con el JWT de authCore ya verificado.
-      const serviceToken = resolveServiceToken(
-        { KEYSTATIC_GITHUB_SERVICE_TOKEN: readEnv('KEYSTATIC_GITHUB_SERVICE_TOKEN') },
-        selectKeystaticStorage(import.meta.env).kind,
-      );
-      if (serviceToken) {
-        const shim = serviceTokenShim(context.url.pathname);
-        const secure = context.url.protocol === 'https:';
-        if (shim === 'refresh') {
-          return new Response('', {
-            status: 200,
-            headers: {
-              'set-cookie': buildServiceTokenCookie(serviceToken, { secure }),
-              'cache-control': 'no-store',
-              'content-type': 'text/plain; charset=utf-8',
-            },
-          });
-        }
-        if (shim === 'logout') {
-          return new Response(null, {
-            status: 302,
-            headers: {
-              location: '/keystatic',
-              'set-cookie': buildClearServiceTokenCookie(),
-              'cache-control': 'no-store',
-            },
-          });
-        }
-        if (shim === 'login') {
-          return new Response(null, {
-            status: 302,
-            headers: {
-              location: '/keystatic',
-              'set-cookie': buildServiceTokenCookie(serviceToken, { secure }),
-              'cache-control': 'no-store',
-            },
-          });
-        }
-      }
-
       const response = await next();
       // S5/T9 (fase prixline-cms-ux): el HTML de /keystatic recibe la hoja
       // de paleta Prixline (Keystatic no expone theming). Sólo respuestas
