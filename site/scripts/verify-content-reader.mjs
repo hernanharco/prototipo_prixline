@@ -8,7 +8,7 @@
 // local (@keystatic/core/reader) con storage apuntando al repo (cwd), y
 // recorre TODAS las entradas de las tres colecciones (posts/courses/pages),
 // cargando datos + cuerpo de cada una. Comprueba:
-//   1. Conteos exactos: posts=813, courses=302, pages=4.
+//   1. Conteos exactos: posts=813, courses=302, pages=2.
 //   2. Que toda clave de frontmatter de cada .md esté mapeada por el schema
 //      (Keystatic reescribe el frontmatter al guardar: una clave no mapeada
 //      se BORRA).
@@ -26,7 +26,7 @@ import { createReader } from '@keystatic/core/reader';
 
 import config from '../keystatic.config.ts';
 
-const EXPECTED = { posts: 813, courses: 302, pages: 4 };
+const EXPECTED = { posts: 813, courses: 302, pages: 2 };
 
 const textDecoder = new TextDecoder();
 const textEncoder = new TextEncoder();

@@ -1,9 +1,11 @@
 /**
  * scripts/import-pages.ts
  *
- * Importer for the Prixline content pipeline (T4): pulls the 4 static pages
- * (practicas, redes, contacto, opiniones) of https://prixline.blog/ from the
+ * Importer for the Prixline content pipeline (T4): pulls the 2 static pages
+ * rendered by the site (practicas, contacto) of https://prixline.blog/ from the
  * WordPress.com public API and renders each one to content/pages/<slug>.md.
+ * (redes/opiniones are no longer stored as pages: social channels come from
+ * import-settings.ts, and neither has a site route.)
  *
  * Pure part:
  *   - renderPage(page, extractedAt) → markdown (frontmatter + `# title` H1 +
@@ -39,7 +41,7 @@ export const PAGES_API_BASE =
   "https://public-api.wordpress.com/wp/v2/sites/prixline.blog/pages";
 
 /** Static pages imported by T4 (`cursos` is handled by extract-courses.ts). */
-export const PAGE_SLUGS = ["practicas", "redes", "contacto", "opiniones"] as const;
+export const PAGE_SLUGS = ["practicas", "contacto"] as const;
 
 /** API record URL for one page (slug is the record identifier). */
 export function pageSourceUrl(slug: string): string {
@@ -83,7 +85,8 @@ const PAGES_DIR = new URL("../content/pages/", import.meta.url);
 
 /** Fixture pages (offline, deterministic). */
 async function fixturePages(): Promise<WpPage[]> {
-  return JSON.parse(await readFile(FIXTURE_PAGES_URL, "utf8")) as WpPage[];
+  const pages = JSON.parse(await readFile(FIXTURE_PAGES_URL, "utf8")) as WpPage[];
+  return pages.filter((page) => (PAGE_SLUGS as readonly string[]).includes(page.slug));
 }
 
 /** Live pages: one API request per slug. Throws on any failure. */

@@ -1,5 +1,5 @@
 // Colección Keystatic `pages` (T27) — espejo del corpus real de
-// content/pages/*.md (4 archivos). Inventario de frontmatter hecho antes de
+// content/pages/*.md (2 archivos: practicas y contacto). Inventario de frontmatter hecho antes de
 // escribir el schema: extractedAt 4/4 (Date vía js-yaml), originUrl 4/4
 // (string), slug 4/4 (string), sourceUrl 4/4 (string), title 4/4 (string).
 //
