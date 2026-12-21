@@ -57,7 +57,7 @@ const posts = defineCollection({
     // string. Documented deviation from `z.array(z.string())` for
     // originCategories only.
     categories: z.array(z.string()),
-    originCategories: z.array(z.coerce.string()),
+    originCategories: z.array(z.coerce.string()).optional(),
     excerpt: z.string(),
     // T11: campos de medios editables desde el CMS (regla del usuario: toda
     // imagen vive en un campo de datos, cero URLs hardcodeadas en componentes).
@@ -72,9 +72,9 @@ const posts = defineCollection({
     // El importador lo emite SIEMPRE ("" por defecto); el editor lo rellena
     // desde el panel y el panel puede sobreescribirlo después sin tocar código.
     thumbnailAlt: z.string().optional(),
-    // Fase prixline-cms-post-body: selección manual de «Últimos artículos».
-    featured: z.boolean().optional(),
-    featuredOrder: z.number().optional(),
+    // Fase prixline-cms-post-body: selección manual de «Últimos artículos»
+    // con un único campo: 'none' o posición '1'..'6'.
+    featuredPosition: z.string().optional(),
   }),
 });
 

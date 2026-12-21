@@ -96,7 +96,9 @@ function checkEntryTypes(collection, slug, data) {
       assertString(data.originUrl, `${where}: originUrl`, { nonEmpty: true });
     }
     assertStringArray(data.categories, `${where}: categories`);
-    assertStringArray(data.originCategories, `${where}: originCategories`);
+    if (data.originCategories !== undefined && data.originCategories !== null) {
+      assertStringArray(data.originCategories, `${where}: originCategories`);
+    }
     assertString(data.excerpt, `${where}: excerpt`);
     // S4 (fase prixline-cms-ux): thumbnail pasó a fields.image — opcional
     // (null cuando no hay) y, si existe, ruta pública canónica
@@ -109,8 +111,12 @@ function checkEntryTypes(collection, slug, data) {
         `${where}: thumbnail "${data.thumbnail}" no tiene la forma canónica /media/uploads/<slug>/thumbnail.<ext>`,
       );
     }
-    assertString(data.videoId, `${where}: videoId`);
-    assertString(data.thumbnailAlt, `${where}: thumbnailAlt`);
+    if (data.videoId !== undefined && data.videoId !== null) {
+      assertString(data.videoId, `${where}: videoId`);
+    }
+    if (data.thumbnailAlt !== undefined && data.thumbnailAlt !== null) {
+      assertString(data.thumbnailAlt, `${where}: thumbnailAlt`);
+    }
     return;
   }
   // courses y pages

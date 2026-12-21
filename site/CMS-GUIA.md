@@ -56,16 +56,20 @@ El sidebar está agrupado como la página:
   `Texto pequeño superior` (eyebrow), `Título de la sección`, `Texto de apoyo`,
   `Texto del botón`, `Mostrar en la portada`, `Posición en la portada`.
 - **Qué 6 artículos se muestran**: por defecto, los 6 con `Fecha` más reciente.
-  Para elegirlos a mano: abrí cada artículo en **Contenido → Entradas del blog**,
-  marcá **`Mostrar en Últimos artículos (portada)`** y, si querés ordenarlo,
-  poné **`Posición en Últimos artículos`** (1 = primero; 0/vacío = después de los
-  numerados). Si hay al menos uno marcado, se muestran sólo los marcados (máx. 6);
-  si no hay ninguno, sigue el automático por fecha.
+  Para elegirlos a mano: abrí cada artículo en **Contenido → Entradas del blog** y
+  en **`Destacar en Últimos artículos (portada)`** elegí `1º`…`6º` (o `No destacar`).
+  Si hay al menos uno destacado, se muestran sólo los destacados en ese orden
+  (máx. 6); si no hay ninguno, sigue el automático por fecha.
+- **Formulario de artículo** (crear o modificar): sólo campos de autoría —
+  `Título`, `Slug (URL)`, `Fecha`, `Categorías` (selección múltiple de las 8
+  categorías limpias), `Extracto`, `Miniatura`, `Destacar en Últimos artículos
+  (portada)` y `Cuerpo del contenido (HTML)`.
+- **Metadatos de la migración** (`ID de origen`, `URL de la API`, `URL original`,
+  `Categorías originales`, `ID del vídeo`, `Texto alternativo de la miniatura`):
+  **ocultos** en el formulario, se preservan intactos al guardar (campos
+  `fields.ignored`). En un artículo nuevo no se escriben.
 - **Crear un artículo**: **Contenido → Entradas del blog** → botón **Agregar**
-  (arriba a la derecha) → completar `Slug` (URL), `Título`, `Fecha`, `Categorías`,
-  `Extracto`, `Miniatura` si querés y **`Cuerpo del contenido (HTML)`** → **Save**.
-  Los metadatos de WordPress (`ID de origen`, `URL de la API`, `URL original`) son
-  opcionales: en artículos nuevos se dejan vacíos.
+  (arriba a la derecha) → completar los campos visibles → **Save**.
 - **Modificar un artículo**: **Contenido → Entradas del blog** → buscar por título
   → tocar la fila → editar campos o el **`Cuerpo del contenido (HTML)`** → **Save**.
 - **Tarjeta**: `Fecha` (se muestra formateada), `Título`, `Categorías` (chips),

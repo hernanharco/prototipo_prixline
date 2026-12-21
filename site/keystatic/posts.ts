@@ -14,7 +14,34 @@
 // richtext/markdoc, que reescribiría el HTML.
 import { collection, fields } from '@keystatic/core';
 
+import { CLEAN_CATEGORIES } from '../../scripts/category-map.ts';
 import { isoDateField, persistText, rawHtmlContent, slugKeyField } from './helpers.ts';
+
+const CATEGORY_LABELS = {
+  empleo: 'Empleo',
+  formacion: 'Formación',
+  practicas: 'Prácticas',
+  opiniones: 'Opiniones',
+  recursos: 'Recursos',
+  cursos: 'Cursos',
+  migracion: 'Migración',
+  'sin-categoria': 'Sin categoría',
+} as const;
+
+const CATEGORY_OPTIONS = CLEAN_CATEGORIES.map((value) => ({
+  value,
+  label: CATEGORY_LABELS[value],
+}));
+
+const FEATURED_POSITION_OPTIONS = [
+  { value: 'none', label: 'No destacar en la portada' },
+  { value: '1', label: '1º en Últimos artículos' },
+  { value: '2', label: '2º en Últimos artículos' },
+  { value: '3', label: '3º en Últimos artículos' },
+  { value: '4', label: '4º en Últimos artículos' },
+  { value: '5', label: '5º en Últimos artículos' },
+  { value: '6', label: '6º en Últimos artículos' },
+];
 
 export const posts = collection({
   label: 'Entradas del blog',
@@ -29,74 +56,44 @@ export const posts = collection({
   // El cuerpo del .md se almacena en el campo `content` (texto crudo).
   format: { contentField: 'content' },
   schema: {
-    id: fields.integer({
-      label: 'ID de origen (WordPress, opcional)',
-      description: 'Sólo para artículos importados; en uno nuevo podés dejarlo vacío.',
+    // ── Campos de autoría (visibles en el formulario) ──────────────────
+    title: persistText('Título', {
+      description: 'Se muestra en la tarjeta, los listados y la ficha del artículo.',
     }),
-    // Realidad: vacío ('') en 9/813 → persistText conserva la clave al guardar.
-    title: persistText('Título', { description: '' }),
-    // Realidad: timestamp ISO sin comillas → Date de js-yaml; ver helpers.ts.
-    date: isoDateField('Fecha', 'Fecha de publicación.'),
-    slug: slugKeyField('Slug', 'También es el nombre del fichero.'),
-    sourceUrl: persistText('URL de la API (WordPress, opcional)', {
-      description: 'Sólo para artículos importados; en uno nuevo podés dejarlo vacío.',
-    }),
-    originUrl: persistText('URL original (opcional)', {
-      description: 'Sólo para artículos importados; en uno nuevo podés dejarlo vacío.',
-    }),
-    // Realidad: 1550 items, todos string (sin numéricos ni null).
-    categories: fields.array(fields.text({ label: 'Categoría' }), {
+    slug: slugKeyField('Slug (URL)', 'Nombre del archivo y URL: /articulos/<slug>/.'),
+    date: isoDateField('Fecha', 'Fecha de publicación (se muestra formateada en la tarjeta).'),
+    categories: fields.multiselect({
       label: 'Categorías',
-      itemLabel: (props) => props.value ?? '',
+      description: 'Elegí una o varias; se muestran como chips en la tarjeta.',
+      options: CATEGORY_OPTIONS,
+      defaultValue: [],
     }),
-    originCategories: fields.array(
-      fields.text({ label: 'Categoría de origen' }),
-      {
-        label: 'Categorías originales (WordPress)',
-        description: 'Clasificación original del blog.',
-        itemLabel: (props) => props.value ?? '',
-      },
-    ),
-    // Realidad: vacío ('') en 170/813 → persistText conserva la clave.
     excerpt: persistText('Extracto', {
       multiline: true,
-      description: 'Resumen en las tarjetas; vacío en algunas entradas.',
+      description: 'Resumen corto para tarjetas y listados.',
     }),
-    // Opcional en la realidad (471/813). S4 (fase prixline-cms-ux):
-    // campo image — valor serializado = publicPath + slug + '/' +
-    // fichero (YA es la ruta pública que pinta /articulos/); en disco,
-    // site/public/media/uploads/<slug>/thumbnail.<ext>. Los valores
-    // migrados los escribe scripts/migrate-post-thumbnails.ts.
     thumbnail: fields.image({
       label: 'Miniatura',
-      description:
-        'Imagen de la tarjeta. Opcional: si se vacía, la entrada queda sin miniatura.',
+      description: 'Imagen de la tarjeta (opcional). Si se vacía, la tarjeta queda sin imagen.',
       directory: 'site/public/media/uploads',
       publicPath: '/media/uploads/',
     }),
-    // Opcional en la realidad (94/813).
-    videoId: fields.text({
-      label: 'ID del vídeo (YouTube)',
-      description: 'Vídeo relacionado con la entrada.',
-    }),
-    // Clave que el importador emite SIEMPRE ('' por defecto) → persistText.
-    thumbnailAlt: persistText('Texto alternativo de la miniatura', {
-      description: 'Accesibilidad (alt) de la imagen.',
-    }),
-    // Fase prixline-cms-post-body: elegir a mano los artículos de
-    // «Últimos artículos» de la portada. Si ningún post está marcado,
-    // la portada muestra los 6 más recientes por fecha.
-    featured: fields.checkbox({
-      label: 'Mostrar en Últimos artículos (portada)',
+    featuredPosition: fields.select({
+      label: 'Destacar en Últimos artículos (portada)',
       description:
-        'Marcalo para que este artículo aparezca en la sección Últimos artículos de la portada.',
-    }),
-    featuredOrder: fields.integer({
-      label: 'Posición en Últimos artículos',
-      description:
-        'Sólo si está marcado arriba: 1 = primero, 2 = segundo… (0 o vacío = después de los numerados).',
+        'Elegí una posición para fijar el artículo en la portada. Si ningún artículo está destacado, se muestran los 6 más recientes por fecha.',
+      options: FEATURED_POSITION_OPTIONS,
+      defaultValue: 'none',
     }),
     // Cuerpo HTML crudo editable en textarea: ver helpers.ts (rawHtmlContent).
     content: rawHtmlContent(),
+
+    // ── Metadatos de la migración (ocultos; se preservan al guardar) ───
+    id: fields.ignored(),
+    sourceUrl: fields.ignored(),
+    originUrl: fields.ignored(),
+    originCategories: fields.ignored(),
+    videoId: fields.ignored(),
+    thumbnailAlt: fields.ignored(),
   },
 });
