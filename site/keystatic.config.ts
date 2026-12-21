@@ -471,7 +471,7 @@ export default config({
       schema: {
         pages: fields.object(
           Object.fromEntries(
-            ['home', 'cursos', 'articulos', 'contacto'].map((page) => [
+            ['home', 'cursos', 'articulos', 'contacto', 'practicas'].map((page) => [
               page,
               fields.object(
                 {

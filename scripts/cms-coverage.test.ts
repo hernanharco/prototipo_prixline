@@ -87,6 +87,14 @@ describe('defaults de cobertura CMS — paridad con el copy actual (S4)', () => 
     assert.ok(seoDefault.pages.contacto.description.includes('{channels}'));
   });
 
+  it('seo: /practicas tiene title y description propios', () => {
+    assert.equal(seoDefault.pages.practicas.title, 'Prácticas y Trabajo — Prixline');
+    assert.equal(
+      seoDefault.pages.practicas.description,
+      'Prácticas en empresas para alumnos de Prixline: cómo se busca el centro, qué hace el coordinador y cómo aplicar lo aprendido.',
+    );
+  });
+
   it('contacto: property del chat real de Luis + copy actual', () => {
     assert.equal(contactoContactDefault.chatProperty, '58f1d6eaf7bbaa72709c64ff');
     assert.equal(contactoContactDefault.chatCta, 'Abrir chat con Prixline');

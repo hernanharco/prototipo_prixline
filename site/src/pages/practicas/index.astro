@@ -1,14 +1,13 @@
 ---
 // Página interna de prácticas (T15): `/practicas/` renderiza el cuerpo REAL
-// importado de la página `pages/practicas` (colección `pages`, frontmatter
-// title/slug/sourceUrl/originUrl/extractedAt) vía `sanitizeArticleHtml` en
-// el mismo contenedor `.prose` de las fichas de artículo (T13). Es el
-// destino del CTA de la sección Prácticas de la home y del enlace
-// "Prácticas" del menú. La fuente origen queda como nota discreta.
-// Sin dependencias; composición Header/Footer igual que el resto de rutas.
+// importado de la página `pages/practicas` (colección `pages`). El copy de
+// página (eyebrow + CTA) y el SEO viven en el frontmatter de practicas.md y en
+// el singleton `seo` (fase prixline-practicas, S1/S2). La fuente origen queda
+// como nota discreta.
 import { getEntry } from 'astro:content';
 import { decodeEntities } from '../../lib/format';
 import { sanitizeArticleHtml } from '../../lib/sanitizeHtml';
+import seoSettings from '../../../../content/settings/seo.json';
 import '../../styles/global.css';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
@@ -18,26 +17,21 @@ if (!entry) {
   throw new Error('Falta la entrada importada `pages/practicas` (content/pages/practicas.md).');
 }
 
+// S1: SEO desde el singleton `seo` (editable en el CMS).
+const seo = seoSettings.pages.practicas;
+if (!seo) {
+  throw new Error('Falta `pages.practicas` en content/settings/seo.json.');
+}
+
+// S2: copy de página editable desde el widget `pages` del CMS.
+const page = entry.data.page;
+if (!page?.eyebrow || !page?.ctaTitle || !page?.ctaBody || !page?.ctaLabel) {
+  throw new Error('Falta el objeto `page` completo en content/pages/practicas.md.');
+}
+
 // H1 = título del frontmatter importado ("Prácticas y Trabajo"), decodificado.
 // No se inventa un título alternativo: es el título real de la página origen.
 const title = decodeEntities(entry.data.title);
-
-// Texto plano de un fragmento HTML (patrón de articulos/[slug].astro):
-// quita etiquetas, decodifica entidades y colapsa espacios.
-function plainText(fragment: string): string {
-  return decodeEntities(fragment.replace(/<[^>]*>/g, ''))
-    .replace(/[\s\u00a0]+/g, ' ')
-    .trim();
-}
-
-// Corte en frontera de palabra a ≤155 caracteres (patrón de cursos/artículos).
-function clampDescription(text: string): string {
-  const MAX = 155;
-  if (text.length <= MAX) return text;
-  const cut = text.slice(0, MAX);
-  const boundary = cut.lastIndexOf(' ');
-  return `${(boundary > MAX / 2 ? cut.slice(0, boundary) : cut).trimEnd()}…`;
-}
 
 // El importador escribe `# <TÍTULO>` como primera línea; esta página pinta su
 // propio <h1>, así que se descarta (patrón de las fichas de artículo).
@@ -46,10 +40,6 @@ const rawBody = (entry.body ?? '').replace(/^\s*#[^\n]*\n?/, '');
 // Cuerpo saneado: sin <script>, sin handlers on*, sin iframes no
 // permitidos y sin href/src javascript: (contrato de sanitizeHtml.ts).
 const proseHtml = sanitizeArticleHtml(rawBody);
-
-// Meta description DERIVADA del cuerpo importado (nunca inventada):
-// primeros ~155 caracteres del texto plano, cortado en frontera de palabra.
-const description = clampDescription(plainText(rawBody));
 ---
 
 <!doctype html>
@@ -57,17 +47,18 @@ const description = clampDescription(plainText(rawBody));
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — Prixline</title>
-    <meta name="description" content={description} />
-      <meta property="og:title" content={`${title} — Prixline`} />
-    <meta property="og:description" content={description} />
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
     <meta property="og:url" content={`https://prixline.rincom.es${Astro.url.pathname}`} />
     <meta property="og:image" content="https://prixline.rincom.es/og-image.png" />
     <meta property="og:site_name" content="Prixline" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} — Prixline`} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
     <meta name="twitter:image" content="https://prixline.rincom.es/og-image.png" />
   </head>
   <body>
@@ -78,12 +69,12 @@ const description = clampDescription(plainText(rawBody));
         <nav class="breadcrumb" aria-label="Migas de pan">
           <ol>
             <li><a href="/">Inicio</a></li>
-            <li aria-current="page">Prácticas</li>
+            <li aria-current="page">Prácticas y trabajo</li>
           </ol>
         </nav>
 
         <article class="article">
-          <p class="eyebrow">Prácticas y trabajo</p>
+          <p class="eyebrow">{page.eyebrow}</p>
           <h1>{title}</h1>
 
           {/* Contenedor de prosa idéntico al de las fichas de artículo: los
@@ -93,22 +84,18 @@ const description = clampDescription(plainText(rawBody));
 
           {/* CTA interno: el visitante NO sale a prixline.blog (T15). */}
           <section class="article-cta card" aria-labelledby="practicas-cta-title">
-            <h2 id="practicas-cta-title">¿Te interesa? Habla con Prixline</h2>
-            <p class="card__meta">
-              Cuéntanos qué necesitas y te acompañamos en el siguiente paso.
-            </p>
+            <h2 id="practicas-cta-title">{page.ctaTitle}</h2>
+            <p class="card__meta">{page.ctaBody}</p>
             <p class="article-cta__action">
-              <a class="btn btn--accent" href="/contacto/">Hablar con Prixline</a>
+              <a class="btn btn--accent" href="/contacto/">{page.ctaLabel}</a>
             </p>
           </section>
 
-          {/* Atribución discreta al contenido importado (decisión documentada).
-              T24 (exit links): el href del pie «Fuente» apunta a rincom.es,
-              igual que en artículos y cursos (T22); el texto visible se
-              mantiene. El blog de origen ya no se enlaza desde ninguna
-              plantilla. */}
+          {/* Atribución discreta: el contenido viene de prixline.blog y el
+              enlace apunta a la web actual (T24: sin enlaces al blog origen). */}
           <p class="article-source">
-            Fuente: <a href="https://www.rincom.es/" rel="noopener">prixline.blog</a>
+            Contenido original: prixline.blog · Web actual:
+            <a href="https://www.rincom.es/" rel="noopener">rincom.es</a>
           </p>
         </article>
       </div>

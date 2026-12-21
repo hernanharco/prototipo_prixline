@@ -79,8 +79,9 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     slug: z.string(),
-    sourceUrl: z.string(),
-    originUrl: z.string(),
+    // S5 (fase prixline-practicas): procedencia opcional en páginas nuevas.
+    sourceUrl: z.string().optional(),
+    originUrl: z.string().optional(),
     // See note on extractedAt above: unquoted ISO timestamps parse as Date.
     extractedAt: z.coerce.date(),
     // Fase 10 (cms-coverage, S2): copy de contacto en el frontmatter de
@@ -98,6 +99,22 @@ const pages = defineCollection({
         channelsTitle: z.string().optional(),
         channelsIntro: z.string().optional(),
         opinionsLine: z.string().optional(),
+      })
+      .optional(),
+    // S2 (fase prixline-practicas): copy editable de /practicas.
+    page: z
+      .object({
+        eyebrow: z.string().optional(),
+        ctaTitle: z.string().optional(),
+        ctaBody: z.string().optional(),
+        ctaLabel: z.string().optional(),
+      })
+      .optional(),
+    // S4: resumen de la sección Prácticas de la home en texto plano.
+    homePreview: z
+      .object({
+        lead: z.string(),
+        details: z.array(z.string()),
       })
       .optional(),
   }),

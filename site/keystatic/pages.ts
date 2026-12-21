@@ -22,13 +22,11 @@ export const pages = collection({
     // Realidad: timestamp ISO sin comillas → Date de js-yaml; ver helpers.ts.
     extractedAt: isoDateField('Extraído el', 'Clave [extractedAt]: fecha de importación (ISO 8601).'),
     originUrl: persistText('URL original', {
-      required: true,
-      description: 'Clave [originUrl]: página original en WordPress.',
+      description: 'Clave [originUrl]: página original en WordPress (opcional en páginas nuevas).',
     }),
     slug: slugKeyField('Slug', 'Clave [slug]: también es la ruta pública (/…).'),
     sourceUrl: persistText('URL de la API (WordPress)', {
-      required: true,
-      description: 'Clave [sourceUrl]: endpoint del que vino la página.',
+      description: 'Clave [sourceUrl]: endpoint del que vino la página (opcional en páginas nuevas).',
     }),
     title: persistText('Título', { required: true, description: 'Clave [title].' }),
     // ── Fase 10 (cms-coverage, S2): copy de la página de contacto.
@@ -83,6 +81,46 @@ export const pages = collection({
         }),
       },
       { label: 'Contacto (sólo lo usa la página contacto)' },
+    ),
+    // S2 (fase prixline-practicas): copy editable de la página /practicas.
+    // Sólo practicas.md lo lleva; el resto de páginas lo deja vacío.
+    page: fields.object(
+      {
+        eyebrow: fields.text({
+          label: 'Texto pequeño (eyebrow)',
+          description: 'Clave [page.eyebrow].',
+        }),
+        ctaTitle: fields.text({
+          label: 'Titular del CTA',
+          description: 'Clave [page.ctaTitle].',
+        }),
+        ctaBody: fields.text({
+          label: 'Texto del CTA',
+          description: 'Clave [page.ctaBody].',
+        }),
+        ctaLabel: fields.text({
+          label: 'Botón del CTA',
+          description: 'Clave [page.ctaLabel].',
+        }),
+      },
+      { label: 'Página /practicas (sólo lo usa practicas.md)' },
+    ),
+    // S4: resumen en texto plano de la sección Prácticas de la home
+    // (Practices.astro ya no parsea el cuerpo HTML).
+    homePreview: fields.object(
+      {
+        lead: fields.text({
+          label: 'Entradilla',
+          description: 'Clave [homePreview.lead].',
+          multiline: true,
+        }),
+        details: fields.array(fields.text({ label: 'Párrafo', multiline: true }), {
+          label: 'Párrafos de apoyo',
+          description: 'Clave [homePreview.details].',
+          itemLabel: (props) => props.value ?? '',
+        }),
+      },
+      { label: 'Resumen para la home (sólo practicas.md)' },
     ),
     // Cuerpo HTML crudo: ver helpers.ts (rawHtmlContent).
     content: rawHtmlContent(),

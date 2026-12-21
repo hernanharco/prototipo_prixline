@@ -135,6 +135,12 @@ export const seoDefault = {
         'Habla con Prixline por chat y descubre nuestros {channels} canales ' +
         'de comunidad: cursos, prácticas y trabajo en España.',
     },
+    practicas: {
+      title: 'Prácticas y Trabajo — Prixline',
+      description:
+        'Prácticas en empresas para alumnos de Prixline: cómo se busca el ' +
+        'centro, qué hace el coordinador y cómo aplicar lo aprendido.',
+    },
   },
 };
 

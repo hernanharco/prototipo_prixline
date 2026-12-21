@@ -107,9 +107,16 @@ function checkEntryTypes(collection, slug, data) {
   }
   // courses y pages
   assertString(data.title, `${where}: title`, { nonEmpty: true });
-  assertString(data.sourceUrl, `${where}: sourceUrl`, { nonEmpty: true });
-  if (collection === 'pages') {
-    assertString(data.originUrl, `${where}: originUrl`, { nonEmpty: true });
+  if (collection === 'courses') {
+    assertString(data.sourceUrl, `${where}: sourceUrl`, { nonEmpty: true });
+  } else {
+    // S5 (fase prixline-practicas): procedencia opcional en páginas.
+    if (data.sourceUrl !== undefined && data.sourceUrl !== null) {
+      assertString(data.sourceUrl, `${where}: sourceUrl`, { nonEmpty: true });
+    }
+    if (data.originUrl !== undefined && data.originUrl !== null) {
+      assertString(data.originUrl, `${where}: originUrl`, { nonEmpty: true });
+    }
   }
 }
 
