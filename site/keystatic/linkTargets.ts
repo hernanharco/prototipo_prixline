@@ -10,6 +10,7 @@
 export const LINK_TARGETS = [
   { value: '#migracion', label: 'Portada → Últimos artículos (Migración)' },
   { value: '#cursos', label: 'Portada → Cursos destacados' },
+  { value: '#youtube', label: 'Portada → Banda de YouTube' },
   { value: '#practicas', label: 'Portada → Prácticas' },
   { value: '#comunidad', label: 'Portada → Comunidad' },
   { value: '/', label: 'Inicio (portada)' },

@@ -23,7 +23,7 @@ El sidebar está agrupado como la página:
 | En la web | Dónde en el CMS | Campo |
 |---|---|---|
 | Marca "Prixline" | **Ajustes del sitio → Navegación (cabecera y pie)** | `Marca del sitio (cabecera y pie)` |
-| Enlaces Migración · Cursos · Prácticas · Comunidad | **Navegación (cabecera y pie)** | `Enlaces de la cabecera`: cada fila se toca para editar (`Texto visible` + desplegable `Adónde lleva`) y se arrastra para reordenar |
+| Enlaces Migración · Cursos · Prácticas · Comunidad (o YouTube) | **Navegación (cabecera y pie)** | `Enlaces de la cabecera`: cada fila se toca para editar (`Texto visible` + desplegable `Adónde lleva`, que incluye `Portada → Banda de YouTube` = `#youtube`) y se arrastra para reordenar |
 | Botón dorado "Contacto" | **Navegación (cabecera y pie)** | `Botón destacado de la cabecera` |
 | Botón "Menú" en móvil | **Navegación (cabecera y pie)** | `Texto del botón de menú (móvil)` |
 | Pie: Blog, sugerencias, opiniones, copyright | **Navegación (cabecera y pie)** | bloque `Pie de página` |

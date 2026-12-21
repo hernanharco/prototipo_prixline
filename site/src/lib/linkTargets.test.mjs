@@ -21,6 +21,13 @@ describe('LINK_TARGETS — catálogo de destinos internos', () => {
     assert.ok(LINK_TARGETS.every((target) => target.label.length > 3 && !target.label.startsWith('#')));
   });
 
+  it('incluye la Banda de YouTube de la portada como destino', () => {
+    const yt = LINK_TARGETS.find((target) => target.value === '#youtube');
+    assert.ok(yt, 'falta #youtube en LINK_TARGETS');
+    assert.equal(yt.label, 'Portada → Banda de YouTube');
+    assert.equal(isLinkTarget('#youtube'), true);
+  });
+
   it('isLinkTarget valida los valores y rechaza texto libre', () => {
     assert.equal(isLinkTarget('#cursos'), true);
     assert.equal(isLinkTarget('/articulos/'), true);
