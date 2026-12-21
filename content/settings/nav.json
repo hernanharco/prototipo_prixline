@@ -11,12 +11,12 @@
       "label": "Cursos"
     },
     {
-      "href": "/#comunidad",
-      "label": "Comunidad"
-    },
-    {
       "href": "/#practicas",
       "label": "Prácticas"
+    },
+    {
+      "href": "/#comunidad",
+      "label": "Comunidad"
     }
   ],
   "cta": {
