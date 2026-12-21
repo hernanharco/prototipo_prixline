@@ -10,6 +10,7 @@ import {
   DASHBOARD_SCRIPT_ID,
   DASHBOARD_STYLE_ID,
   injectDashboardHtml,
+  withUtf8HtmlHeaders,
 } from './cmsDashboard.ts';
 
 const PAGE = '<!doctype html><html><head><title>x</title></head><body><div id="root"></div></body></html>';
@@ -26,8 +27,30 @@ describe('injectDashboardHtml', () => {
   it('tolera HTML sin </head> (prepend) e idempotencia', () => {
     const partial = '<div id="root"></div>';
     const out = injectDashboardHtml(partial);
-    assert.ok(out.startsWith(`<style id="${DASHBOARD_STYLE_ID}">`));
+    assert.ok(out.includes(`<meta charset="utf-8">`));
+    assert.ok(out.includes(`<style id="${DASHBOARD_STYLE_ID}">`));
+    assert.ok(out.indexOf('charset="utf-8"') < out.indexOf(DASHBOARD_STYLE_ID));
     assert.equal(injectDashboardHtml(out), out);
+  });
+
+  it('no duplica meta charset si el HTML ya lo declara', () => {
+    const withMeta = '<html><head><meta charset="utf-8"></head><body></body></html>';
+    const out = injectDashboardHtml(withMeta);
+    assert.equal((out.match(/charset=/gi) || []).length, 1);
+  });
+});
+
+describe('withUtf8HtmlHeaders', () => {
+  it('agrega charset=utf-8 si falta (caso real: shell de Keystatic)', () => {
+    const out = withUtf8HtmlHeaders(new Headers({ 'content-type': 'text/html' }));
+    assert.equal(out.get('content-type'), 'text/html; charset=utf-8');
+    const empty = withUtf8HtmlHeaders(new Headers());
+    assert.equal(empty.get('content-type'), 'text/html; charset=utf-8');
+  });
+
+  it('no toca un content-type que ya trae charset', () => {
+    const out = withUtf8HtmlHeaders(new Headers({ 'content-type': 'text/html; charset=utf-8' }));
+    assert.equal(out.get('content-type'), 'text/html; charset=utf-8');
   });
 });
 

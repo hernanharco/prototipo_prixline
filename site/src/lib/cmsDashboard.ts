@@ -253,9 +253,23 @@ export const CMS_DASHBOARD_SCRIPT = `(function () {
   var fail = function (panel, message) {
     var status = panel.querySelector('[data-prx-status]');
     var alertBox = panel.querySelector('[data-prx-alert]');
+    var stats = panel.querySelector('[data-prx-stats]');
+    var commit = panel.querySelector('[data-prx-commit]');
     if (status) {
       status.textContent = 'Sin conexión con GitHub';
       status.className = 'prx-dash__status prx-dash__status--err';
+    }
+    if (stats) {
+      stats.textContent = '';
+      STATS.forEach(function (item) {
+        var card = mk('div', 'prx-dash__stat');
+        card.appendChild(mk('strong', null, '—'));
+        card.appendChild(mk('span', null, item[1]));
+        stats.appendChild(card);
+      });
+    }
+    if (commit) {
+      commit.textContent = 'Sin último cambio disponible hasta resolver la conexión con GitHub.';
     }
     if (alertBox) {
       alertBox.hidden = false;
@@ -315,10 +329,22 @@ export const CMS_DASHBOARD_SCRIPT = `(function () {
   ensure();
 })();`;
 
+/** Fuerza charset=utf-8 en respuestas HTML reconstruidas por el middleware. */
+export function withUtf8HtmlHeaders(headers: Headers): Headers {
+  const next = new Headers(headers);
+  const contentType = next.get('content-type') ?? '';
+  if (!/charset=/i.test(contentType)) {
+    next.set('content-type', contentType ? `${contentType}; charset=utf-8` : 'text/html; charset=utf-8');
+  }
+  return next;
+}
+
 /** Inserción idempotente de estilo + script en el HTML de /keystatic. */
 export function injectDashboardHtml(html: string): string {
   if (html.includes(DASHBOARD_SCRIPT_ID)) return html;
+  const charsetMeta = /charset\s*=/i.test(html) ? '' : '<meta charset="utf-8">\n';
   const snippet =
+    charsetMeta +
     `<style id="${DASHBOARD_STYLE_ID}">${CMS_DASHBOARD_CSS}</style>\n` +
     `<script id="${DASHBOARD_SCRIPT_ID}">${CMS_DASHBOARD_SCRIPT}</script>`;
   if (html.includes('</head>')) {
