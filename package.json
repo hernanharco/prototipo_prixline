@@ -2,6 +2,7 @@
   "name": "prixline",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "pipeline:courses": "node scripts/extract-courses.ts",
     "pipeline:posts": "node scripts/import-posts.ts",
