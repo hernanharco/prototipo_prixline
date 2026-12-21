@@ -81,6 +81,44 @@ Por defecto el storage es **local** (escribe en `content/` del repo;
 modo GitHub en local añade a `site/.env`:
 `PUBLIC_KEYSTATIC_STORAGE=github` + las tres `KEYSTATIC_*`.
 
+## Sin login de GitHub (opcional): token de servicio
+
+Por defecto el admin pide **dos** logins: Google (authCore) y, dentro de
+`/keystatic`, "Log in with GitHub" (una vez por navegador). Si querés que
+pida **sólo el de Google**, configurá un token de servicio:
+
+1. GitHub → Settings → Developer settings → **Fine-grained tokens** →
+   Generate new token.
+2. Repository access: **Only select repositories** →
+   `hernanharco/prototipo_prixline`.
+3. Permissions: **Contents → Read and write** (Metadata queda read-only).
+4. Expiración corta (p. ej. 90 días) y generar el token (`github_pat_…`).
+5. Vercel → Project → Settings → Environment Variables → Production:
+
+   | Variable | Valor |
+   |---|---|
+   | `KEYSTATIC_GITHUB_SERVICE_TOKEN` | el token fine-grained (server-only, **nunca** `PUBLIC_`) |
+
+6. Redeploy. Luego `/admin` → "Continuar con Google" → entra directo a
+   `/keystatic` sin pantalla de GitHub.
+
+Cómo funciona: en modo `github`, Keystatic habla directo con `api.github.com`
+usando la cookie `keystatic-gh-access-token` (legible por JS). El middleware
+(`site/src/middleware.ts`, fase `prixline-admin-sso`) entrega esa cookie y
+responde `github/refresh-token|login|logout` **sólo después** de validar el
+JWT de authCore; si la variable falta o es inválida, queda el flujo OAuth
+actual. La cookie va con `Path=/keystatic`, `Max-Age` de 8 h, `SameSite=Lax`
+y `Secure`.
+
+Notas de seguridad:
+- El PAT es de un solo repo y de escritura de contenido; el gate de authCore
+  sigue siendo obligatorio (nunca se entrega a anónimos).
+- Al ser legible por JS, no lo compartas con otros scripts del dominio ni lo
+  uses para otras apps; rotalo si se filtra.
+- `KEYSTATIC_GITHUB_CLIENT_ID/SECRET` y `KEYSTATIC_SECRET` pueden quedarse
+  (no estorban; el shim intercepta las rutas antes del handler).
+- `/api/keystatic/github/logout` expira la cookie de servicio.
+
 ## Primer login (una sola vez por persona)
 
 1. `/admin/login` → **Continuar con Google** (cuenta aprobada en el
