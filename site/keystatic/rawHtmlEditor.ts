@@ -99,11 +99,45 @@ export function RawHtmlEditor(props: EditorProps) {
     emit();
   };
 
+  const captureRange = (): Range | null => {
+    const el = editorRef.current;
+    const selection = window.getSelection();
+    if (!el || !selection || selection.rangeCount === 0) return null;
+    const range = selection.getRangeAt(0);
+    if (!el.contains(range.commonAncestorContainer)) return null;
+    return range.cloneRange();
+  };
+
+  const restoreRange = (range: Range | null) => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.focus();
+    const selection = window.getSelection();
+    if (!selection) return;
+    selection.removeAllRanges();
+    if (range) {
+      selection.addRange(range);
+      return;
+    }
+    const fallback = document.createRange();
+    fallback.selectNodeContents(el);
+    fallback.collapse(false);
+    selection.addRange(fallback);
+  };
+
   const addLink = () => {
+    const saved = captureRange();
     const url = window.prompt('URL del enlace (https://…, /ruta o mailto:):', 'https://');
-    if (!url) return;
+    if (!url) {
+      restoreRange(saved);
+      return;
+    }
     const trimmed = url.trim();
-    if (!trimmed || /^javascript:/i.test(trimmed)) return;
+    if (!trimmed || /^javascript:/i.test(trimmed)) {
+      restoreRange(saved);
+      return;
+    }
+    restoreRange(saved);
     const selection = window.getSelection();
     if (selection && selection.isCollapsed) {
       const text = window.prompt('Texto visible del enlace:', trimmed);
@@ -115,24 +149,38 @@ export function RawHtmlEditor(props: EditorProps) {
   };
 
   const addImage = () => {
+    const saved = captureRange();
     const url = window.prompt('URL de la imagen (/media/uploads/… o https://…):', '');
-    if (!url) return;
+    if (!url) {
+      restoreRange(saved);
+      return;
+    }
     const trimmed = url.trim();
-    if (!trimmed || /^javascript:/i.test(trimmed)) return;
+    if (!trimmed || /^javascript:/i.test(trimmed)) {
+      restoreRange(saved);
+      return;
+    }
     const alt = window.prompt('Texto alternativo (accesibilidad):', '') ?? '';
+    restoreRange(saved);
     insertHtml(
       `<img src="${escapeAttribute(trimmed)}" alt="${escapeAttribute(alt)}" loading="lazy">`,
     );
   };
 
   const addYoutube = () => {
+    const saved = captureRange();
     const url = window.prompt('Pegá el enlace de YouTube:', '');
-    if (!url) return;
+    if (!url) {
+      restoreRange(saved);
+      return;
+    }
     const html = youtubeEmbedHtml(url);
     if (html === null) {
+      restoreRange(saved);
       window.alert('No pude reconocer ese enlace de YouTube.');
       return;
     }
+    restoreRange(saved);
     insertHtml(html);
   };
 

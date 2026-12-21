@@ -5,9 +5,11 @@ Mapa en orden visual: de arriba hacia abajo de la página, qué entrada del CMS
 
 Regla general: guardar en el CMS = commit a `main` en GitHub ⇒ Vercel
 redespliega (~35–45 s) y recién ahí cambia la web pública.
-El **cuerpo HTML** de posts, cursos y páginas se edita en el CMS en el textarea
-**`Cuerpo del contenido (HTML)`** (HTML crudo, se sanea al compilar). Las
-imágenes viven en `site/public/media/uploads/`.
+El **cuerpo** de posts, cursos y páginas se edita con el **editor visual**
+`Cuerpo del contenido` (lo que ves es lo que se publica): barra con párrafo,
+H2, H3, negrita, cursiva, listas, enlace, imagen, YouTube y cita, más un botón
+`HTML` para editar la fuente si hace falta. Se sanea al compilar. Las imágenes
+viven en `site/public/media/uploads/`.
 
 El sidebar está agrupado como la página:
 - **Portada**: una entrada por sección (Cabecera, Banda de datos, Últimos
@@ -71,7 +73,7 @@ El sidebar está agrupado como la página:
 - **Crear un artículo**: **Contenido → Entradas del blog** → botón **Agregar**
   (arriba a la derecha) → completar los campos visibles → **Save**.
 - **Modificar un artículo**: **Contenido → Entradas del blog** → buscar por título
-  → tocar la fila → editar campos o el **`Cuerpo del contenido (HTML)`** → **Save**.
+  → tocar la fila → editar campos o el **`Cuerpo del contenido`** (editor visual) → **Save**.
 - **Tarjeta**: `Fecha` (se muestra formateada), `Título`, `Categorías` (chips),
   `Miniatura` (opcional) y el enlace `/articulos/<slug>/` son automáticos.
 
@@ -93,7 +95,7 @@ apoyo`, `Texto del botón`).
   categorías, extracto, miniatura, video, `Mostrar en Últimos artículos`,
   `Posición en Últimos artículos` y `Cuerpo del contenido (HTML)` editable.
 - **Cursos** (`/collection/courses`): título, familia, slug y temario en
-  `Cuerpo del contenido (HTML)` editable.
+  `Cuerpo del contenido` editable con editor visual.
 - **Páginas** (`/collection/pages`): `practicas` y `contacto` (campos `page`,
   `contact`, `homePreview`).
 - **Datos del sitio** (`site.json`): eslogan, sitio original y datos del
