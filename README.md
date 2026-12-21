@@ -1,12 +1,40 @@
+# Prixline
 
-  # Prixline
+Sitio de Prixline (`https://prixline.rincom.es`): Astro + Keystatic CMS desplegado en Vercel.
 
-  This is a code bundle for Prixline. The original project is available at https://www.figma.com/design/Wdtu3IdsVSzgTyMxNGZKd4/Prixline.
+## Estructura
 
-  ## Running the code
+| Ruta | Qué es |
+|---|---|
+| `site/` | Aplicación Astro: páginas públicas, CMS Keystatic en `/keystatic` y gate de admin en `/admin/login`. |
+| `content/` | Contenido gestionado por Keystatic (cursos, artículos, páginas, settings). Generado desde `prixline.blog`. |
+| `scripts/` | Importadores WordPress → `content/` y sus tests. Usan solo builtins de Node. |
+| `odd/tasks/` | Documentos de tareas y estado del trabajo (ODD). |
 
-  Run `npm i` to install the dependencies.
+El prototipo Figma original de la raíz fue eliminado; ya no forma parte del proyecto.
 
-  Run `npm run dev` to start the development server.
-  # prototipo_prixline
-# prototipo_prixline
+## Desarrollo
+
+```bash
+cd site && pnpm install
+pnpm dev:site              # desde la raíz; ver site/ADMIN-SETUP.md para el admin
+```
+
+Setup del CMS y variables de entorno: `site/ADMIN-SETUP.md`.
+
+## Pipeline de contenido
+
+```bash
+pnpm pipeline:courses    # content/courses/**
+pnpm pipeline:posts      # content/posts/**
+pnpm pipeline:pages      # content/pages/**
+pnpm pipeline:settings   # content/settings/**
+pnpm pipeline:fixture    # los cuatro contra fixtures, sin red
+pnpm test:scripts        # tests de scripts/
+```
+
+No re-ejecutes los importadores sobre contenido ya editado desde el admin: pisan las ediciones. Detalle en `content/README.md`.
+
+## Deploy
+
+Vercel usa `vercel.json`: instala y construye `site/` y copia `.vercel/output` a la raíz.
