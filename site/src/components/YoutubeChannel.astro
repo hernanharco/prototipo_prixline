@@ -13,15 +13,15 @@ import { decodeEntities } from '../lib/format';
 import LiveBadge from './LiveBadge.astro';
 import siteSettings from '../../../content/settings/site.json';
 import videosSettings from '../../../content/settings/videos.json';
-import homeSettings from '../../../content/settings/home.json';
+import homeSettings from '../../../content/settings/home-youtube.json';
 
 const handle = siteSettings.live.youtubeHandle;
 const channelUrl = `https://youtube.com/${handle.replace(/^@/, '@')}`;
 
 // Eyebrow, H2, prefijo del handle y label del CTA salen del singleton
-// home (content/settings/home.json); el handle y la URL del canal
+// home (content/settings/home-youtube.json); el handle y la URL del canal
 // siguen siendo datos reales.
-const copy = homeSettings.sections.youtube;
+const copy = homeSettings;
 
 interface YoutubeVideo {
   videoId: string;

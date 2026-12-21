@@ -23,13 +23,15 @@
 // T26; el endpoint propio site/src/pages/api/keystatic/[...params].js que
 // decía este comentario NUNCA existió — verificar con git log).
 //
-// Etiquetas (fase prixline-cms-ux, S3): `label` es SÓLO texto de UI (nunca
-// se serializa en los JSON/MD); `description` explica qué hace el campo y
-// conserva la clave técnica entre corchetes para quien edite el repo a mano.
+// Etiquetas y descripciones son SÓLO texto de UI en español (nunca se
+// serializan en los JSON/MD). Los schemas de la portada viven en
+// site/keystatic/home.ts (una entrada por sección) y los helpers de enlace
+// en site/keystatic/shared.ts.
 import { config, fields, singleton } from '@keystatic/core';
 
-import { LINK_TARGETS } from './keystatic/linkTargets.ts';
 import { courses } from './keystatic/courses.ts';
+import { homeSingletons } from './keystatic/home.ts';
+import { linkObject } from './keystatic/shared.ts';
 import { pages } from './keystatic/pages.ts';
 import { posts } from './keystatic/posts.ts';
 import { brandMark } from './keystatic/brand.ts';
@@ -46,33 +48,6 @@ const sourceMeta = {
     description: 'Fecha de la importación (ISO 8601).',
   }),
 };
-
-// Enlace {href,label} reutilizable (nav, CTA, footer). Instancia nueva
-// por uso: los descriptores de campo no se comparten entre objetos.
-const linkObject = (
-  label: string,
-  descriptions: { href?: string; label?: string } = {},
-) =>
-  fields.object(
-    {
-      href: fields.select({
-        label: 'Adónde lleva',
-        description:
-          descriptions.href ??
-          'Elegí una sección de la portada o una página del sitio en el desplegable.',
-        options: LINK_TARGETS.map((target) => ({
-          value: target.value,
-          label: target.label,
-        })),
-        defaultValue: '/',
-      }),
-      label: fields.text({
-        label: 'Texto visible',
-        description: descriptions.label ?? 'Texto que se lee en el enlace.',
-      }),
-    },
-    { label },
-  );
 
 const channelSchema = {
   platform: fields.text({
@@ -101,9 +76,18 @@ export default config({
     // theming oficial de Keystatic (ver site/keystatic/brand.ts).
     brand: { name: 'Prixline', mark: brandMark },
     navigation: {
+      // Cada sección de la portada es una entrada propia, en orden visual.
+      Portada: [
+        'home',
+        'homeTrust',
+        'homeLatest',
+        'homeCourses',
+        'homeYoutube',
+        'homePractices',
+        'homeCommunity',
+      ],
       Contenido: ['posts', 'courses', 'pages'],
-      // Orden visual de la página: cabecera/pie → portada → ajustes globales.
-      'Ajustes del sitio': ['nav', 'home', 'site', 'seo', 'social', 'videos'],
+      'Ajustes del sitio': ['nav', 'site', 'seo', 'social', 'videos'],
     },
   },
   collections: {
@@ -147,7 +131,7 @@ export default config({
       },
     }),
     social: singleton({
-      label: 'Comunidad',
+      label: 'Redes y canales',
       path: 'content/settings/social',
       format: 'json',
       schema: {
@@ -262,223 +246,7 @@ export default config({
         ),
       },
     }),
-    home: singleton({
-      label: 'Portada',
-      path: 'content/settings/home',
-      format: 'json',
-      schema: {
-        hero: fields.object(
-          {
-            eyebrow: fields.text({
-              label: 'Texto pequeño sobre el titular',
-              description:
-                'Línea en mayúsculas arriba del título grande de la portada.',
-            }),
-            heading: fields.text({
-              label: 'Título principal',
-              description: 'Título grande de la portada.',
-              multiline: true,
-            }),
-            subcopy: fields.text({
-              label: 'Texto de apoyo',
-              description:
-                'Párrafo gris debajo del eslogan dorado.',
-              multiline: true,
-            }),
-            primaryCta: linkObject('Botón principal (izquierda)', {
-              href: 'Elegí a dónde lleva el botón en el desplegable.',
-              label: 'Texto del botón oscuro.',
-            }),
-            secondaryCta: linkObject('Botón secundario (derecha)', {
-              href: 'Elegí a dónde lleva el botón en el desplegable.',
-              label: 'Texto del botón con borde.',
-            }),
-          },
-          { label: 'Cabecera de la portada' },
-        ),
-        // Orden de render de las secciones (index.astro lo respeta).
-        sectionOrder: fields.array(
-          fields.select({
-            options: [
-              { label: 'Banda de datos (números reales)', value: 'trust' },
-              { label: 'Últimos artículos', value: 'latest' },
-              { label: 'Cursos destacados', value: 'courses' },
-              { label: 'Banda de YouTube', value: 'youtube' },
-              { label: 'Prácticas', value: 'practices' },
-              { label: 'Comunidad', value: 'community' },
-            ],
-            defaultValue: 'trust',
-            label: 'Sección',
-          }),
-          {
-            label: 'Orden de las secciones',
-            description:
-              'Arrastrá las filas para cambiar el orden de las secciones de la portada. Para ocultar una sección, abrí su bloque más abajo y desmarcá «Sección activa».',
-          },
-        ),
-        sections: fields.object(
-          {
-            trust: fields.object(
-              {
-                enabled: fields.checkbox({
-                  label: 'Sección activa',
-                  description:
-                    'Si la desmarcás, la banda de datos no aparece en la portada.',
-                }),
-                heading: fields.text({
-                  label: 'Título oculto (sólo lectores de pantalla)',
-                  description:
-                    'No se ve en la página: lo leen los lectores de pantalla.',
-                }),
-                contentSince: fields.object(
-                  {
-                    label: fields.text({
-                      label: 'Etiqueta debajo del año',
-                      description:
-                        'Texto bajo el número de año (el número se calcula solo con el post más antiguo).',
-                    }),
-                    detail: fields.text({
-                      label: 'Detalle gris de la métrica',
-                      description: 'Frase de apoyo bajo la etiqueta.',
-                    }),
-                  },
-                  { label: 'Año más antiguo (automático)' },
-                ),
-                articles: fields.object(
-                  {
-                    label: fields.text({
-                      label: 'Etiqueta debajo del contador',
-                      description:
-                        'Texto bajo el número de artículos publicados (el número se calcula solo).',
-                    }),
-                    detail: fields.text({
-                      label: 'Detalle gris de la métrica',
-                      description: 'Frase de apoyo bajo la etiqueta.',
-                    }),
-                  },
-                  { label: 'Artículos publicados (automático)' },
-                ),
-                channels: fields.object(
-                  {
-                    label: fields.text({
-                      label: 'Etiqueta debajo del contador',
-                      description:
-                        'Texto bajo el número de canales abiertos (el número se calcula solo).',
-                    }),
-                    detail: fields.text({
-                      label: 'Detalle gris de la métrica',
-                      description: 'Frase de apoyo bajo la etiqueta.',
-                    }),
-                  },
-                  { label: 'Canales abiertos (automático)' },
-                ),
-              },
-              { label: 'Banda de datos' },
-            ),
-            latest: fields.object(
-              {
-                enabled: fields.checkbox({
-                  label: 'Sección activa',
-                }),
-                eyebrow: fields.text({
-                  label: 'Texto pequeño superior',
-                }),
-                heading: fields.text({
-                  label: 'Título de la sección',
-                }),
-                intro: fields.text({
-                  label: 'Texto de apoyo',
-                  multiline: true,
-                }),
-                ctaLabel: fields.text({
-                  label: 'Texto del botón',
-                }),
-              },
-              { label: 'Últimos artículos' },
-            ),
-            courses: fields.object(
-              {
-                enabled: fields.checkbox({
-                  label: 'Sección activa',
-                }),
-                eyebrow: fields.text({
-                  label: 'Texto pequeño superior',
-                }),
-                heading: fields.text({
-                  label: 'Título de la sección',
-                }),
-                intro: fields.text({
-                  label: 'Texto de apoyo',
-                  multiline: true,
-                }),
-                ctaLabel: fields.text({
-                  label: 'Texto del botón',
-                  description: 'Sin el contador (se agrega automáticamente).',
-                }),
-              },
-              { label: 'Cursos destacados' },
-            ),
-            youtube: fields.object(
-              {
-                enabled: fields.checkbox({
-                  label: 'Sección activa',
-                }),
-                eyebrow: fields.text({
-                  label: 'Texto pequeño superior',
-                }),
-                heading: fields.text({
-                  label: 'Título de la sección',
-                }),
-                handlePrefix: fields.text({
-                  label: 'Texto antes del usuario de YouTube',
-                }),
-                ctaLabel: fields.text({
-                  label: 'Texto del botón',
-                }),
-              },
-              { label: 'Banda de YouTube' },
-            ),
-            practices: fields.object(
-              {
-                enabled: fields.checkbox({
-                  label: 'Sección activa',
-                }),
-                eyebrow: fields.text({
-                  label: 'Texto pequeño superior',
-                }),
-                heading: fields.text({
-                  label: 'Título de la sección',
-                }),
-                ctaLabel: fields.text({
-                  label: 'Texto del botón',
-                }),
-              },
-              { label: 'Prácticas' },
-            ),
-            community: fields.object(
-              {
-                enabled: fields.checkbox({
-                  label: 'Sección activa',
-                }),
-                eyebrow: fields.text({
-                  label: 'Texto pequeño superior',
-                }),
-                heading: fields.text({
-                  label: 'Título de la sección',
-                }),
-                intro: fields.text({
-                  label: 'Texto de apoyo',
-                  description: '{count} se reemplaza por el número real de canales.',
-                  multiline: true,
-                }),
-              },
-              { label: 'Comunidad' },
-            ),
-          },
-          { label: 'Textos por sección' },
-        ),
-      },
-    }),
+    ...homeSingletons,
     seo: singleton({
       label: 'SEO',
       path: 'content/settings/seo',

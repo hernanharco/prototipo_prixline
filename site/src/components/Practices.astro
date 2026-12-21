@@ -6,12 +6,12 @@
 // T15: el CTA apunta a la página interna /practicas/ (antes: originUrl del
 // blog). El texto mostrado NO cambia: solo cambia el destino del CTA.
 import { getEntry } from 'astro:content';
-import homeSettings from '../../../content/settings/home.json';
+import homeSettings from '../../../content/settings/home-practices.json';
 
 // Eyebrow, H2 y label del CTA salen del singleton home
-// (content/settings/home.json); el cuerpo (lead + párrafos) viene de
+// (content/settings/home-practices.json); el cuerpo (lead + párrafos) viene de
 // content/pages/practicas.md (`homePreview`).
-const copy = homeSettings.sections.practices;
+const copy = homeSettings;
 
 const entry = await getEntry('pages', 'practicas');
 const preview = entry?.data.homePreview;

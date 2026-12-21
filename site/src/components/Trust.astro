@@ -2,8 +2,8 @@
 // Banda de confianza: SOLO datos reales derivados de las colecciones
 // importadas y de content/settings/social.json. Sin métricas inventadas.
 // Labels, detalles y el H2 visualmente oculto salen del singleton home
-// (content/settings/home.json); los NÚMEROS siguen siendo datos reales.
-import homeSettings from '../../../content/settings/home.json';
+// (content/settings/home-trust.json); los NÚMEROS siguen siendo datos reales.
+import homeSettings from '../../../content/settings/home-trust.json';
 
 interface Props {
   earliestYear: number;
@@ -13,7 +13,7 @@ interface Props {
 
 const { earliestYear, postCount, channelCount } = Astro.props;
 
-const copy = homeSettings.sections.trust;
+const copy = homeSettings;
 
 const points = [
   {

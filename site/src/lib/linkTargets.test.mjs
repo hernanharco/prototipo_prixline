@@ -43,9 +43,9 @@ describe('settings: todos los enlaces usan destinos del desplegable', () => {
     }
   });
 
-  it('home.json (botones del hero)', () => {
+  it('home.json (botones de la cabecera de la portada)', () => {
     const home = readJson('../../../content/settings/home.json');
-    for (const href of [home.hero.primaryCta.href, home.hero.secondaryCta.href]) {
+    for (const href of [home.primaryCta.href, home.secondaryCta.href]) {
       assert.equal(isLinkTarget(href), true, `home href no listado: ${href}`);
     }
   });

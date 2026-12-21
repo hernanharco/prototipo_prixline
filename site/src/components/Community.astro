@@ -4,7 +4,7 @@
 // redes sociales: se muestran en el pie/contacto). Icono = inicial de la
 // etiqueta, sin librerías externas.
 import socialSettings from '../../../content/settings/social.json';
-import homeSettings from '../../../content/settings/home.json';
+import homeSettings from '../../../content/settings/home-community.json';
 import { fillTemplate } from '../lib/template.ts';
 
 const NON_SOCIAL_PLATFORMS = new Set(['sugerencias', 'opiniones']);
@@ -13,10 +13,10 @@ const channels = socialSettings.channels.filter(
   (channel) => !NON_SOCIAL_PLATFORMS.has(channel.platform),
 );
 
-// Eyebrow, H2 e intro salen del singleton home (content/settings/home.json);
+// Eyebrow, H2 e intro salen del singleton home (content/settings/home-community.json);
 // la intro es una plantilla con `{count}` que se rellena en render con el
 // recuento REAL de canales.
-const copy = homeSettings.sections.community;
+const copy = homeSettings;
 const intro = fillTemplate(copy.intro, { count: channels.length });
 ---
 

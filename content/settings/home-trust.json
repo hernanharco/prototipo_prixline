@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "order": 1,
+  "heading": "Prixline en datos reales",
+  "contentSince": {
+    "label": "Contenido desde",
+    "detail": "El archivo de artículos de Prixline llega hasta este año."
+  },
+  "articles": {
+    "label": "Artículos publicados",
+    "detail": "Contenido real importado del blog de origen, sin recuentos inventados."
+  },
+  "channels": {
+    "label": "Canales abiertos",
+    "detail": "Redes, podcasts y plataformas donde Prixline está presente."
+  }
+}

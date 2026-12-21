@@ -9,11 +9,11 @@
 // bloque tipográfico (chip + fecha + título), nunca a una imagen rota ni a
 // un servicio externo de placeholders. T14: el CTA “Ver todos los
 // artículos” enlaza al índice interno /articulos/. Eyebrow, H2, intro y
-// label del CTA salen del singleton home (content/settings/home.json);
+// label del CTA salen del singleton home (content/settings/home-latest.json);
 // el destino del CTA queda fijo en /articulos/.
 import type { CollectionEntry } from 'astro:content';
 import { decodeEntities, formatDateEs, isoDate } from '../lib/format';
-import homeSettings from '../../../content/settings/home.json';
+import homeSettings from '../../../content/settings/home-latest.json';
 
 interface Props {
   posts: CollectionEntry<'posts'>[];
@@ -21,7 +21,7 @@ interface Props {
 
 const { posts } = Astro.props;
 
-const copy = homeSettings.sections.latest;
+const copy = homeSettings;
 ---
 
 <section class="section" id="migracion" aria-labelledby="migracion-title">

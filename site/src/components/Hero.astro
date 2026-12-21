@@ -1,12 +1,12 @@
 ---
-// Hero: promesa de migración responsable + formación en España. El copy
-// y los dos CTA salen del singleton home (content/settings/home.json,
-// editable desde el CMS); el tagline real sigue viniendo de
+// Cabecera de la portada (hero): promesa de migración responsable + formación
+// en España. El copy y los dos CTA salen del singleton `Cabecera de la
+// portada` (content/settings/home.json); el eslogan dorado sigue viniendo de
 // content/settings/site.json.
 import siteSettings from '../../../content/settings/site.json';
 import homeSettings from '../../../content/settings/home.json';
 
-const hero = homeSettings.hero;
+const hero = homeSettings;
 ---
 
 <section class="hero">

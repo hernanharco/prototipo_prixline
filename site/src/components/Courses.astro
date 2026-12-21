@@ -6,7 +6,7 @@
 // en /cursos/.
 import type { CollectionEntry } from 'astro:content';
 import { decodeEntities } from '../lib/format';
-import homeSettings from '../../../content/settings/home.json';
+import homeSettings from '../../../content/settings/home-courses.json';
 
 interface Props {
   courses: CollectionEntry<'courses'>[];
@@ -16,9 +16,9 @@ interface Props {
 const { courses, totalCourses } = Astro.props;
 
 // Eyebrow, H2, intro y label del CTA salen del singleton home
-// (content/settings/home.json); el sufijo con el número REAL de cursos
+// (content/settings/home-courses.json); el sufijo con el número REAL de cursos
 // se conserva tal cual.
-const copy = homeSettings.sections.courses;
+const copy = homeSettings;
 ---
 
 <section class="section section--surface" id="cursos" aria-labelledby="cursos-title">

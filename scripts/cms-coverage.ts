@@ -36,75 +36,81 @@ export const navDefault = {
 };
 
 export const homeDefault = {
-  hero: {
-    eyebrow: 'Prixline — orientación y formación',
-    heading: 'Migra con responsabilidad y prepárate para estudiar y trabajar en España',
-    subcopy:
-      'Cursos de calidad, apoyo en las prácticas y canales abiertos para que ' +
-      'des el paso con información real y sin sorpresas.',
-    primaryCta: { href: '#migracion', label: 'Quiero migrar con responsabilidad' },
-    secondaryCta: { href: '#cursos', label: 'Ver los cursos' },
+  eyebrow: 'Prixline — orientación y formación',
+  heading: 'Migra con responsabilidad y prepárate para estudiar y trabajar en España',
+  subcopy:
+    'Cursos de calidad, apoyo en las prácticas y canales abiertos para que ' +
+    'des el paso con información real y sin sorpresas.',
+  primaryCta: { href: '#migracion', label: 'Quiero migrar con responsabilidad' },
+  secondaryCta: { href: '#cursos', label: 'Ver los cursos' },
+};
+
+export const homeTrustDefault = {
+  enabled: true,
+  order: 1,
+  heading: 'Prixline en datos reales',
+  contentSince: {
+    label: 'Contenido desde',
+    detail: 'El archivo de artículos de Prixline llega hasta este año.',
   },
-  // Orden de render de las secciones de la home (index.astro lo respeta).
-  sectionOrder: ['trust', 'latest', 'courses', 'youtube', 'practices', 'community'],
-  sections: {
-    trust: {
-      enabled: true,
-      heading: 'Prixline en datos reales',
-      contentSince: {
-        label: 'Contenido desde',
-        detail: 'El archivo de artículos de Prixline llega hasta este año.',
-      },
-      articles: {
-        label: 'Artículos publicados',
-        detail: 'Contenido real importado del blog de origen, sin recuentos inventados.',
-      },
-      channels: {
-        label: 'Canales abiertos',
-        detail: 'Redes, podcasts y plataformas donde Prixline está presente.',
-      },
-    },
-    latest: {
-      enabled: true,
-      eyebrow: 'Migración',
-      heading: 'Últimos artículos',
-      intro:
-        'Información práctica sobre migrar, formarse y encontrar trabajo, tal y ' +
-        'como se publicó en el blog de Prixline.',
-      ctaLabel: 'Ver todos los artículos',
-    },
-    courses: {
-      enabled: true,
-      eyebrow: 'Cursos',
-      heading: 'Empieza por aquí',
-      intro:
-        'Una selección del catálogo de cursos de Prixline. La lista completa ' +
-        'está disponible en la página de cursos.',
-      ctaLabel: 'Ver el catálogo completo',
-    },
-    youtube: {
-      enabled: true,
-      eyebrow: 'Canal de YouTube',
-      heading: 'Videoclases y charlas de Prixline',
-      handlePrefix: 'Encuéntranos como',
-      ctaLabel: 'Ver canal completo',
-    },
-    practices: {
-      enabled: true,
-      eyebrow: 'Prácticas',
-      heading: 'Prácticas y trabajo',
-      ctaLabel: 'Más información sobre prácticas',
-    },
-    community: {
-      enabled: true,
-      eyebrow: 'Comunidad',
-      heading: 'Sigue a Prixline',
-      // {count} = nº real de canales de comunidad (se rellena en render).
-      intro:
-        '{count} canales abiertos donde publicamos contenido, avisos y ' +
-        'recursos para la comunidad.',
-    },
+  articles: {
+    label: 'Artículos publicados',
+    detail: 'Contenido real importado del blog de origen, sin recuentos inventados.',
   },
+  channels: {
+    label: 'Canales abiertos',
+    detail: 'Redes, podcasts y plataformas donde Prixline está presente.',
+  },
+};
+
+export const homeLatestDefault = {
+  enabled: true,
+  order: 2,
+  eyebrow: 'Migración',
+  heading: 'Últimos artículos',
+  intro:
+    'Información práctica sobre migrar, formarse y encontrar trabajo, tal y ' +
+    'como se publicó en el blog de Prixline.',
+  ctaLabel: 'Ver todos los artículos',
+};
+
+export const homeCoursesDefault = {
+  enabled: true,
+  order: 3,
+  eyebrow: 'Cursos',
+  heading: 'Empieza por aquí',
+  intro:
+    'Una selección del catálogo de cursos de Prixline. La lista completa ' +
+    'está disponible en la página de cursos.',
+  ctaLabel: 'Ver el catálogo completo',
+};
+
+export const homeYoutubeDefault = {
+  enabled: true,
+  order: 4,
+  eyebrow: 'Canal de YouTube',
+  heading: 'Videoclases y charlas de Prixline',
+  handlePrefix: 'Encuéntranos como',
+  ctaLabel: 'Ver canal completo',
+};
+
+export const homePracticesDefault = {
+  enabled: true,
+  order: 5,
+  eyebrow: 'Prácticas',
+  heading: 'Prácticas y trabajo',
+  ctaLabel: 'Más información sobre prácticas',
+};
+
+export const homeCommunityDefault = {
+  enabled: true,
+  order: 6,
+  eyebrow: 'Comunidad',
+  heading: 'Sigue a Prixline',
+  // {count} = nº real de canales de comunidad (se rellena en render).
+  intro:
+    '{count} canales abiertos donde publicamos contenido, avisos y ' +
+    'recursos para la comunidad.',
 };
 
 // Placeholders dinámicos permitidos por página (se rellenan en render con
@@ -197,7 +203,7 @@ export function patchFrontmatter(md: string, block: string): { content: string; 
 }
 
 /**
- * Escribe content/settings/{nav,home,seo}.json (sólo si no existen) y
+ * Escribe content/settings/*.json (nav, portada por secciones, seo; sólo si no existen) y
  * añade el bloque `contact:` a content/pages/contacto.md (sólo si falta).
  */
 export function seed(baseDir: string): SeedResult {
@@ -206,6 +212,12 @@ export function seed(baseDir: string): SeedResult {
   const settings: Array<[string, unknown]> = [
     ['nav.json', navDefault],
     ['home.json', homeDefault],
+    ['home-trust.json', homeTrustDefault],
+    ['home-latest.json', homeLatestDefault],
+    ['home-courses.json', homeCoursesDefault],
+    ['home-youtube.json', homeYoutubeDefault],
+    ['home-practices.json', homePracticesDefault],
+    ['home-community.json', homeCommunityDefault],
     ['seo.json', seoDefault],
   ];
   for (const [name, data] of settings) {

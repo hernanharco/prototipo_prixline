@@ -1,60 +1,77 @@
 # Guía del CMS — qué parte de la web se edita dónde
 
-Mapa en orden visual: de arriba hacia abajo de la página, qué campo del CMS
-(`/keystatic`) alimenta cada cosa. Si una pieza no existe como campo, se anota
-como **pendiente de crear**.
+Mapa en orden visual: de arriba hacia abajo de la página, qué entrada del CMS
+(`/keystatic`) alimenta cada cosa.
 
 Regla general: guardar en el CMS = commit a `main` en GitHub ⇒ Vercel
 redespliega (~35–45 s) y recién ahí cambia la web pública.
 El **cuerpo HTML** de posts, cursos y páginas no se edita desde la UI (sólo
-frontmatter/campos); las imágenes se suben como archivos dentro de `content` y
-`site/public/media/uploads/`.
+frontmatter/campos); las imágenes viven en `site/public/media/uploads/`.
+
+El sidebar está agrupado como la página:
+- **Portada**: una entrada por sección (Cabecera, Banda de datos, Últimos
+  artículos, Cursos destacados, Banda de YouTube, Prácticas, Comunidad).
+  Cada sección tiene `Mostrar en la portada` y `Posición en la portada`
+  (1 = arriba, 6 = abajo; se ordena de menor a mayor).
+- **Contenido**: Entradas del blog · Cursos · Páginas.
+- **Ajustes del sitio**: Navegación (cabecera y pie) · Datos del sitio · SEO ·
+  Redes y canales · Vídeos de YouTube.
 
 ## 1. Cabecera, hero y banda de datos (portada, parte superior)
 
-### Cabecera (`Header.astro`)
+### Cabecera y pie (`Navegación (cabecera y pie)`)
 | En la web | Dónde en el CMS | Campo |
 |---|---|---|
-| Marca "Prixline" (izquierda) | **Navegación (cabecera y pie)** | `wordmark` — Marca del sitio (cabecera y pie) |
-| Enlaces Migración · Cursos · Prácticas · Comunidad | **Navegación (cabecera y pie)** | `items[]` — Enlaces de la cabecera: `Texto visible` + desplegable `Adónde lleva`; tocá una fila para editarla o arrastrala para reordenar |
-| Botón dorado "Contacto" | **Navegación (cabecera y pie)** | `cta` — Botón destacado de la cabecera (`Texto visible` + desplegable `Adónde lleva`) |
-| Botón "Menú" en móvil | **Navegación (cabecera y pie)** | `menuLabel` |
+| Marca "Prixline" | **Ajustes del sitio → Navegación (cabecera y pie)** | `Marca del sitio (cabecera y pie)` |
+| Enlaces Migración · Cursos · Prácticas · Comunidad | **Navegación (cabecera y pie)** | `Enlaces de la cabecera`: cada fila se toca para editar (`Texto visible` + desplegable `Adónde lleva`) y se arrastra para reordenar |
+| Botón dorado "Contacto" | **Navegación (cabecera y pie)** | `Botón destacado de la cabecera` |
+| Botón "Menú" en móvil | **Navegación (cabecera y pie)** | `Texto del botón de menú (móvil)` |
+| Pie: Blog, sugerencias, opiniones, copyright | **Navegación (cabecera y pie)** | bloque `Pie de página` |
 
-### Hero (`Hero.astro`)
-| En la web | Dónde en el CMS | Campo |
+### Cabecera de la portada (`/keystatic/singleton/home`)
+| En la web | Campo |
+|---|---|
+| Línea pequeña en mayúsculas | `Texto pequeño sobre el titular` |
+| Título grande | `Título principal` |
+| Frase dorada "Cursos -> prácticas -> trabajo" | Se edita en **Datos del sitio → Eslogan** (también sale en el pie) |
+| Párrafo gris | `Texto de apoyo` |
+| Botón oscuro principal | `Botón principal (izquierda)` (`Texto visible` + desplegable `Adónde lleva`) |
+| Botón con borde secundario | `Botón secundario (derecha)` |
+
+### Banda de datos (`/keystatic/singleton/homeTrust`)
+| En la web | Campo |
+|---|---|
+| `2012` (año del post más antiguo) | **Automático**, no se edita |
+| "Contenido desde" + detalle gris | `Año más antiguo (automático)` → `Etiqueta debajo del año` / `Detalle gris de la métrica` |
+| `813` (artículos) | **Automático** |
+| "Artículos publicados" + detalle | `Artículos publicados (automático)` |
+| `11` (canales abiertos = `Redes y canales` menos `sugerencias` y `opiniones`) | **Automático** |
+| "Canales abiertos" + detalle | `Canales abiertos (automático)` |
+| Título oculto de accesibilidad | `Título oculto (sólo lectores de pantalla)` |
+| Mostrar/ocultar y posición | `Mostrar en la portada` · `Posición en la portada` |
+
+## Resto de secciones de la portada (una entrada cada una)
+| Sección | Entrada CMS | Posición inicial |
 |---|---|---|
-| Línea pequeña mayúscula "PRIXLINE — ORIENTACIÓN Y FORMACIÓN" | **Portada** → Hero | `hero.eyebrow` |
-| Título grande (H1) | **Portada** → Hero | `hero.heading` |
-| Frase dorada "Cursos -> prácticas -> trabajo" | **Datos del sitio** | `tagline` — Eslogan (también sale en el pie) |
-| Párrafo gris de apoyo | **Portada** → Hero | `hero.subcopy` |
-| Botón oscuro "Quiero migrar con responsabilidad" | **Portada** → Hero | `hero.primaryCta` (`Texto visible` + desplegable `Adónde lleva`) |
-| Botón con borde "Ver los cursos" | **Portada** → Hero | `hero.secondaryCta` (`Texto visible` + desplegable `Adónde lleva`) |
+| Últimos artículos | **Portada → Últimos artículos** (`home-latest.json`) | 2 |
+| Cursos destacados | **Portada → Cursos destacados** (`home-courses.json`) | 3 |
+| Banda de YouTube | **Portada → Banda de YouTube** (`home-youtube.json`) | 4 |
+| Prácticas | **Portada → Prácticas** (`home-practices.json`) | 5 |
+| Comunidad | **Portada → Comunidad** (`home-community.json`) | 6 |
 
-### Banda de datos (`Trust.astro`)
-| En la web | Dónde en el CMS | Campo |
-|---|---|---|
-| Número `2012` (año del post más antiguo) | — | **Calculado automático** (no editable) |
-| Texto "Contenido desde" | **Portada** → Sección `Banda de datos (trust)` | `sections.trust.contentSince.label` |
-| Detalle gris de esa métrica | ídem | `sections.trust.contentSince.detail` |
-| Número `813` (artículos) | — | **Calculado automático** (no editable) |
-| Texto "Artículos publicados" + detalle | **Portada** → `trust` | `sections.trust.articles.label` / `.detail` |
-| Número `11` (canales abiertos) | — | **Calculado automático** (canales de `social.json` menos `sugerencias` y `opiniones`) |
-| Texto "Canales abiertos" + detalle | **Portada** → `trust` | `sections.trust.channels.label` / `.detail` |
-| Título oculto "Prixline en datos reales" | **Portada** → `trust` | `sections.trust.heading` (sólo accesibilidad, no se ve) |
-| Activar/ocultar la banda | **Portada** → `trust` | `sections.trust.enabled` |
-| Posición de la banda | **Portada** | `sectionOrder` |
+Todas comparten `Mostrar en la portada` + `Posición en la portada` y sus
+textos propios (`Texto pequeño superior`, `Título de la sección`, `Texto de
+apoyo`, `Texto del botón`).
 
-> Todo lo visible en esta parte **ya existe en el CMS** (no falta crear
-> campos). La marca vive en `Navegación → Marca del sitio`; el `name` muerto
-> de `site.json` (que no se leía) se eliminó. Además el CMS tiene un botón
-> flotante **«← Volver a la web»** en todas las pantallas y el Panel se adapta
-> a móviles.
-
-## Próximas partes (a recorrer en el mismo orden)
-2. Últimos artículos (portada) → `sections.latest` + colección `posts`
-3. Cursos destacados (portada) y catálogo `/cursos` → `sections.courses` + colección `courses`
-4. Banda de YouTube (portada) → `sections.youtube` + `site.live` + singleton `videos`
-5. Prácticas (portada) y `/practicas` → `sections.practices` + `pages/practicas.md`
-6. Comunidad (portada), footer y `/contacto` → `sections.community` + `social.json` + `nav.footer` + `pages/contacto.md`
-7. SEO por página → singleton `seo`
-8. Páginas internas (`/articulos`, `/cursos`) y estados vacíos
+## Contenido y ajustes globales
+- **Entradas del blog** (`/collection/posts`): artículos (título, fecha,
+  categorías, extracto, miniatura, video). Cuerpo HTML no editable en la UI.
+- **Cursos** (`/collection/courses`): título, familia y slug; el temario es
+  cuerpo HTML no editable.
+- **Páginas** (`/collection/pages`): `practicas` y `contacto` (campos `page`,
+  `contact`, `homePreview`).
+- **Datos del sitio** (`site.json`): eslogan, sitio original y datos del
+  directo/YouTube.
+- **SEO** (`seo.json`): título y meta descripción por página.
+- **Redes y canales** (`social.json`): canales sociales de la web.
+- **Vídeos de YouTube** (`videos.json`): lista sincronizada de la portada.

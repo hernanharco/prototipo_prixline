@@ -5,7 +5,12 @@
 // el copy de las secciones, su ORDEN y su presencia (`enabled`), y el
 // singleton `seo` el title/meta de esta página (T4/T6).
 import { getCollection } from 'astro:content';
-import homeSettings from '../../../content/settings/home.json';
+import homeTrust from '../../../content/settings/home-trust.json';
+import homeLatest from '../../../content/settings/home-latest.json';
+import homeCourses from '../../../content/settings/home-courses.json';
+import homeYoutube from '../../../content/settings/home-youtube.json';
+import homePractices from '../../../content/settings/home-practices.json';
+import homeCommunity from '../../../content/settings/home-community.json';
 import seoSettings from '../../../content/settings/seo.json';
 import socialSettings from '../../../content/settings/social.json';
 import '../styles/global.css';
@@ -41,25 +46,22 @@ const earliestYear = posts.length > 0
   ? posts.reduce((min, post) => Math.min(min, post.data.date.getFullYear()), Number.POSITIVE_INFINITY)
   : new Date().getFullYear();
 
-// Orden y presencia de las secciones de la home. Este array es el mapa
-// id→componente; el ORDEN real lo manda homeSettings.sectionOrder (CMS)
-// y `enabled: false` en el singleton retira la sección del render.
-// Hero va siempre primero (fuera del map) y Footer siempre al final.
+// Orden y presencia de las secciones de la portada: cada sección tiene su
+// propio JSON en content/settings (editable por separado en el CMS) con
+// `order` (1 = arriba) y `enabled`. Hero va siempre primero y Footer al final.
 const sectionDefs = [
-  { id: 'trust', Component: Trust },
-  { id: 'latest', Component: LatestArticles },
-  { id: 'courses', Component: Courses },
-  { id: 'youtube', Component: YoutubeChannel },
-  { id: 'practices', Component: Practices },
-  { id: 'community', Component: Community },
+  { id: 'trust', Component: Trust, settings: homeTrust },
+  { id: 'latest', Component: LatestArticles, settings: homeLatest },
+  { id: 'courses', Component: Courses, settings: homeCourses },
+  { id: 'youtube', Component: YoutubeChannel, settings: homeYoutube },
+  { id: 'practices', Component: Practices, settings: homePractices },
+  { id: 'community', Component: Community, settings: homeCommunity },
 ] as const;
 
-const orderedSections = homeSettings.sectionOrder
-  .map((id) => sectionDefs.find((section) => section.id === id))
-  .filter(
-    (section): section is (typeof sectionDefs)[number] =>
-      section !== undefined && homeSettings.sections[section.id].enabled !== false,
-  );
+const orderedSections = sectionDefs
+  .slice()
+  .sort((a, b) => a.settings.order - b.settings.order)
+  .filter((section) => section.settings.enabled !== false);
 ---
 
 <!doctype html>

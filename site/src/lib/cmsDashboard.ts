@@ -203,14 +203,20 @@ export const CMS_DASHBOARD_SCRIPT = `(function () {
     }
   };
   var GUIDE = [
-    ['/keystatic/singleton/nav', 'Navegación (cabecera y pie)', 'Menú superior, botón de contacto y enlaces del pie.'],
-    ['/keystatic/singleton/home', 'Portada', 'Hero, orden y textos de las secciones de la portada.'],
-    ['/keystatic/singleton/site', 'Datos del sitio', 'Nombre de la marca, eslogan y datos del directo de YouTube.'],
+    ['/keystatic/singleton/nav', 'Navegación (cabecera y pie)', 'Marca, menú superior, botón de contacto y pie.'],
+    ['/keystatic/singleton/home', 'Cabecera de la portada', 'Texto superior, título, apoyo y botones principales.'],
+    ['/keystatic/singleton/homeTrust', 'Banda de datos', 'Etiquetas y detalles de la banda 2012 · 813 · 11.'],
+    ['/keystatic/singleton/homeLatest', 'Últimos artículos', 'Textos de la sección de últimos artículos.'],
+    ['/keystatic/singleton/homeCourses', 'Cursos destacados', 'Textos de la sección de cursos de la portada.'],
+    ['/keystatic/singleton/homeYoutube', 'Banda de YouTube', 'Textos de la banda de vídeos.'],
+    ['/keystatic/singleton/homePractices', 'Prácticas', 'Textos de la sección de prácticas en la portada.'],
+    ['/keystatic/singleton/homeCommunity', 'Comunidad', 'Textos de la sección de comunidad.'],
+    ['/keystatic/singleton/site', 'Datos del sitio', 'Eslogan y datos del directo de YouTube.'],
     ['/keystatic/collection/posts', 'Entradas del blog', 'Artículos: título, fecha, categorías, extracto, miniatura y vídeo.'],
     ['/keystatic/collection/courses', 'Cursos', 'Título, familia y temario de cada curso.'],
     ['/keystatic/collection/pages', 'Páginas', 'Prácticas y contacto: copy y metadatos.'],
     ['/keystatic/singleton/seo', 'SEO', 'Títulos y meta descripciones por página.'],
-    ['/keystatic/singleton/social', 'Comunidad', 'Redes y canales que se muestran en el sitio.'],
+    ['/keystatic/singleton/social', 'Redes y canales', 'Redes y canales que se muestran en el sitio.'],
     ['/keystatic/singleton/videos', 'Vídeos de YouTube', 'Vídeos sincronizados que muestra la portada.'],
   ];
   var build = function () {

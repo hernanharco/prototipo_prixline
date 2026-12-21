@@ -19,7 +19,13 @@ import { describe, it } from 'node:test';
 
 import {
   contactoContactDefault,
+  homeCommunityDefault,
+  homeCoursesDefault,
   homeDefault,
+  homeLatestDefault,
+  homePracticesDefault,
+  homeTrustDefault,
+  homeYoutubeDefault,
   navDefault,
   patchFrontmatter,
   seed,
@@ -41,39 +47,37 @@ describe('defaults de cobertura CMS — paridad con el copy actual (S4)', () => 
     assert.equal(navDefault.footer.copyright, 'Todos los derechos reservados.');
   });
 
-  it('home: hero = Hero.astro actual (tagline vive en site.json, no acá)', () => {
+  it('home: cabecera de la portada = Hero.astro actual (tagline vive en site.json)', () => {
     assert.equal(
-      homeDefault.hero.heading,
+      homeDefault.heading,
       'Migra con responsabilidad y prepárate para estudiar y trabajar en España',
     );
-    assert.equal(homeDefault.hero.primaryCta.label, 'Quiero migrar con responsabilidad');
-    assert.equal(homeDefault.hero.secondaryCta.label, 'Ver los cursos');
+    assert.equal(homeDefault.primaryCta.label, 'Quiero migrar con responsabilidad');
+    assert.equal(homeDefault.secondaryCta.label, 'Ver los cursos');
   });
 
-  it('home: sectionOrder cubre exactamente las secciones declaradas', () => {
-    assert.deepEqual(homeDefault.sectionOrder, [
-      'trust',
-      'latest',
-      'courses',
-      'youtube',
-      'practices',
-      'community',
-    ]);
-    assert.deepEqual(
-      [...homeDefault.sectionOrder].sort(),
-      Object.keys(homeDefault.sections).sort(),
-    );
+  it('home: cada sección es su propio JSON, con orden 1..6 y enabled', () => {
+    const sections = [
+      homeTrustDefault,
+      homeLatestDefault,
+      homeCoursesDefault,
+      homeYoutubeDefault,
+      homePracticesDefault,
+      homeCommunityDefault,
+    ];
+    assert.deepEqual(sections.map((section) => section.order), [1, 2, 3, 4, 5, 6]);
+    assert.ok(sections.every((section) => section.enabled === true));
   });
 
   it('home: copy de secciones = componentes actuales', () => {
-    assert.equal(homeDefault.sections.trust.heading, 'Prixline en datos reales');
-    assert.equal(homeDefault.sections.latest.heading, 'Últimos artículos');
-    assert.equal(homeDefault.sections.courses.heading, 'Empieza por aquí');
-    assert.equal(homeDefault.sections.youtube.heading, 'Videoclases y charlas de Prixline');
-    assert.equal(homeDefault.sections.youtube.handlePrefix, 'Encuéntranos como');
-    assert.equal(homeDefault.sections.practices.heading, 'Prácticas y trabajo');
-    assert.equal(homeDefault.sections.community.heading, 'Sigue a Prixline');
-    assert.ok(homeDefault.sections.community.intro.startsWith('{count} canales abiertos'));
+    assert.equal(homeTrustDefault.heading, 'Prixline en datos reales');
+    assert.equal(homeLatestDefault.heading, 'Últimos artículos');
+    assert.equal(homeCoursesDefault.heading, 'Empieza por aquí');
+    assert.equal(homeYoutubeDefault.heading, 'Videoclases y charlas de Prixline');
+    assert.equal(homeYoutubeDefault.handlePrefix, 'Encuéntranos como');
+    assert.equal(homePracticesDefault.heading, 'Prácticas y trabajo');
+    assert.equal(homeCommunityDefault.heading, 'Sigue a Prixline');
+    assert.ok(homeCommunityDefault.intro.startsWith('{count} canales abiertos'));
   });
 
   it('seo: títulos actuales de home/cursos/articulos/contacto', () => {
@@ -138,10 +142,10 @@ describe('seed(baseDir) — idempotente sobre un repo temporal', () => {
     return base;
   }
 
-  it('crea los 3 settings y parchea contacto.md; segunda corrida no toca nada', () => {
+  it('crea los 9 settings y parchea contacto.md; segunda corrida no toca nada', () => {
     const base = fixtureRepo();
     const first = seed(base);
-    assert.equal(first.written.length, 3);
+    assert.equal(first.written.length, 9);
     assert.equal(first.patched.length, 1);
 
     const nav = JSON.parse(readFileSync(join(base, 'content', 'settings', 'nav.json'), 'utf8'));
