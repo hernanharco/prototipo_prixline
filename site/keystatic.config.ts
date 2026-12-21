@@ -313,7 +313,7 @@ export default config({
           {
             label: 'Orden de las secciones',
             description:
-              'Arrastrá para cambiar el orden de las secciones en la portada y desmarcá una para ocultarla.',
+              'Arrastrá las filas para cambiar el orden de las secciones de la portada. Para ocultar una sección, abrí su bloque más abajo y desmarcá «Sección activa».',
           },
         ),
         sections: fields.object(
