@@ -86,7 +86,20 @@ export const posts = collection({
     thumbnailAlt: persistText('Texto alternativo de la miniatura', {
       description: 'Accesibilidad (alt) de la imagen.',
     }),
-    // Cuerpo HTML crudo: ver helpers.ts (rawHtmlContent).
+    // Fase prixline-cms-post-body: elegir a mano los artículos de
+    // «Últimos artículos» de la portada. Si ningún post está marcado,
+    // la portada muestra los 6 más recientes por fecha.
+    featured: fields.checkbox({
+      label: 'Mostrar en Últimos artículos (portada)',
+      description:
+        'Marcalo para que este artículo aparezca en la sección Últimos artículos de la portada.',
+    }),
+    featuredOrder: fields.integer({
+      label: 'Posición en Últimos artículos',
+      description:
+        'Sólo si está marcado arriba: 1 = primero, 2 = segundo… (0 o vacío = después de los numerados).',
+    }),
+    // Cuerpo HTML crudo editable en textarea: ver helpers.ts (rawHtmlContent).
     content: rawHtmlContent(),
   },
 });

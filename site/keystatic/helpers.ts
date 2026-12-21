@@ -4,6 +4,7 @@
 // cualquier clave real no mapeada se BORRA. Antes de escribir estos módulos se
 // inventarió la corpus completa (813 posts, 302 cursos, 4 páginas) clave a
 // clave; cada clave real está mapeada en las colecciones de este directorio.
+import { createElement } from 'react';
 import { fields } from '@keystatic/core';
 import type { ContentFormField } from '@keystatic/core';
 
@@ -12,19 +13,14 @@ import type { ContentFormField } from '@keystatic/core';
 // Keystatic NO trae un campo de contenido de texto plano: los disponibles
 // (fields.document / fields.markdoc / fields.mdx) son editores ricos que
 // REESCRIBEN el cuerpo al guardar y corromperían nuestro HTML (se renderiza en
-// build con set:html + sanitizer). fields.text tampoco sirve: su formKind es
-// 'slug', no 'content', y `format.contentField` exige un campo con
-// formKind 'content' — si no, la carga del config lanza
-// ContentFieldLocationError ("does not point to a content field").
+// build con set:html + sanitizer). Este campo cumple el contrato
+// ContentFormField con el cuerpo como bytes crudos y expone un textarea
+// sencillo para editar el HTML tal cual (fase prixline-cms-post-body).
 //
-// Este campo cumple el contrato ContentFormField:
-//  - Lee el cuerpo del .md tal cual (bytes crudos) y lo expone como string.
-//  - Al guardar devuelve exactamente esos bytes como contenido (round-trip),
-//    de modo que una escritura futura (T29) no toca el HTML.
-//  - Input() devuelve null A PROPÓSITO: el cuerpo NO es editable desde la UI
-//    de Keystatic. Un editor rico lo reescribiría y corruptiría el HTML.
-// El tipo ContentFormField de esta versión de Keystatic no admite `label`
-// (a diferencia de los campos básicos), así que el campo va sin etiqueta UI.
+//  - parse: decodifica `extra.content` (bytes del .md) a string; sin cuerpo → ''.
+//  - serialize: devuelve exactamente los bytes del string como contenido.
+//  - Input: textarea controlado (sin editor rico) con etiqueta y ayuda.
+//  - reader.parse: devuelve el cuerpo crudo (smoke de lectura).
 export function rawHtmlContent(): ContentFormField<string | null, string | null, string | null> {
   const encoder = new TextEncoder();
   const decoder = new TextDecoder();
@@ -32,17 +28,59 @@ export function rawHtmlContent(): ContentFormField<string | null, string | null,
     kind: 'form',
     formKind: 'content',
     contentExtension: '.md',
-    // Sin UI a propósito: ver comentario superior.
-    Input() {
-      return null;
+    Input(props) {
+      const value = props.value ?? '';
+      return createElement(
+        'div',
+        {
+          style: {
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '6px',
+            marginBottom: '16px',
+            maxWidth: '100%',
+          },
+        },
+        createElement(
+          'label',
+          { style: { fontWeight: 700, fontSize: '15px', color: '#12314f' } },
+          'Cuerpo del contenido (HTML)',
+        ),
+        createElement(
+          'p',
+          { style: { margin: 0, fontSize: '12px', color: '#5b6773', lineHeight: 1.4 } },
+          'Se muestra tal cual en la web (se sanea al compilar). Escribí HTML: <p>, <h2>, <ul>, <img src="/media/uploads/...">. No hace falta tocar el resto de campos.',
+        ),
+        createElement('textarea', {
+          value,
+          onChange: (event: { currentTarget: { value: string } }) =>
+            props.onChange(event.currentTarget.value),
+          autoFocus: props.autoFocus,
+          spellCheck: false,
+          rows: 18,
+          style: {
+            width: '100%',
+            minHeight: '320px',
+            padding: '12px',
+            border: '1px solid #cfd6df',
+            borderRadius: '8px',
+            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+            fontSize: '13px',
+            lineHeight: 1.45,
+            color: '#1b2733',
+            background: '#ffffff',
+            resize: 'vertical',
+            boxSizing: 'border-box',
+          },
+        }),
+      );
     },
     defaultValue() {
-      return null;
+      return '';
     },
-    // El cuerpo no vive en el frontmatter: el valor frontmatter de esta clave
-    // es siempre undefined y el contenido real llega por args.content.
-    parse() {
-      return null;
+    // El cuerpo no vive en el frontmatter: llega por args.content (bytes).
+    parse(_value, extra) {
+      return extra.content === undefined ? '' : decoder.decode(extra.content);
     },
     serialize(value: string | null) {
       return {
@@ -52,7 +90,7 @@ export function rawHtmlContent(): ContentFormField<string | null, string | null,
         other: new Map<string, Uint8Array>(),
       };
     },
-    validate(value: string | null) {
+    validate(value) {
       return value;
     },
     reader: {

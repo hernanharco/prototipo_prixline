@@ -11,6 +11,7 @@ import homeCourses from '../../../content/settings/home-courses.json';
 import homeYoutube from '../../../content/settings/home-youtube.json';
 import homePractices from '../../../content/settings/home-practices.json';
 import homeCommunity from '../../../content/settings/home-community.json';
+import { selectLatestPosts } from '../lib/featured.ts';
 import seoSettings from '../../../content/settings/seo.json';
 import socialSettings from '../../../content/settings/social.json';
 import '../styles/global.css';
@@ -27,11 +28,9 @@ import Footer from '../components/Footer.astro';
 const posts = await getCollection('posts');
 const courses = await getCollection('courses');
 
-// 6 artículos más recientes (orden descendente por fecha real).
-const latestPosts = posts
-  .slice()
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 6);
+// Últimos artículos: si hay posts marcados `featured` se muestran esos (en
+// orden `featuredOrder`); si no, los 6 con fecha más reciente.
+const latestPosts = selectLatestPosts(posts, 6);
 
 // Regla de selección de cursos destacados (documentada también en
 // Courses.astro): los 9 títulos alfabéticamente primeros con ordenación

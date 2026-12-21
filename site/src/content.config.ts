@@ -71,6 +71,9 @@ const posts = defineCollection({
     // El importador lo emite SIEMPRE ("" por defecto); el editor lo rellena
     // desde el panel y el panel puede sobreescribirlo después sin tocar código.
     thumbnailAlt: z.string().optional(),
+    // Fase prixline-cms-post-body: selección manual de «Últimos artículos».
+    featured: z.boolean().optional(),
+    featuredOrder: z.number().optional(),
   }),
 });
 

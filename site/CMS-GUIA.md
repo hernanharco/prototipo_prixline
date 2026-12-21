@@ -5,8 +5,9 @@ Mapa en orden visual: de arriba hacia abajo de la página, qué entrada del CMS
 
 Regla general: guardar en el CMS = commit a `main` en GitHub ⇒ Vercel
 redespliega (~35–45 s) y recién ahí cambia la web pública.
-El **cuerpo HTML** de posts, cursos y páginas no se edita desde la UI (sólo
-frontmatter/campos); las imágenes viven en `site/public/media/uploads/`.
+El **cuerpo HTML** de posts, cursos y páginas se edita en el CMS en el textarea
+**`Cuerpo del contenido (HTML)`** (HTML crudo, se sanea al compilar). Las
+imágenes viven en `site/public/media/uploads/`.
 
 El sidebar está agrupado como la página:
 - **Portada**: una entrada por sección (Cabecera, Banda de datos, Últimos
@@ -50,6 +51,24 @@ El sidebar está agrupado como la página:
 | Título oculto de accesibilidad | `Título oculto (sólo lectores de pantalla)` |
 | Mostrar/ocultar y posición | `Mostrar en la portada` · `Posición en la portada` |
 
+## Últimos artículos: textos, selección y creación de artículos
+- **Textos de la sección**: **Portada → Últimos artículos** (`home-latest.json`):
+  `Texto pequeño superior` (eyebrow), `Título de la sección`, `Texto de apoyo`,
+  `Texto del botón`, `Mostrar en la portada`, `Posición en la portada`.
+- **Qué 6 artículos se muestran**: por defecto, los 6 con `Fecha` más reciente.
+  Para elegirlos a mano: abrí cada artículo en **Contenido → Entradas del blog**,
+  marcá **`Mostrar en Últimos artículos (portada)`** y, si querés ordenarlo,
+  poné **`Posición en Últimos artículos`** (1 = primero; 0/vacío = después de los
+  numerados). Si hay al menos uno marcado, se muestran sólo los marcados (máx. 6);
+  si no hay ninguno, sigue el automático por fecha.
+- **Crear un artículo**: **Contenido → Entradas del blog** → botón **Agregar**
+  (arriba a la derecha) → completar `Slug` (URL), `Título`, `Fecha`, `Categorías`,
+  `Extracto`, `Miniatura` si querés y **`Cuerpo del contenido (HTML)`** → **Save**.
+- **Modificar un artículo**: **Contenido → Entradas del blog** → buscar por título
+  → tocar la fila → editar campos o el **`Cuerpo del contenido (HTML)`** → **Save**.
+- **Tarjeta**: `Fecha` (se muestra formateada), `Título`, `Categorías` (chips),
+  `Miniatura` (opcional) y el enlace `/articulos/<slug>/` son automáticos.
+
 ## Resto de secciones de la portada (una entrada cada una)
 | Sección | Entrada CMS | Posición inicial |
 |---|---|---|
@@ -65,9 +84,10 @@ apoyo`, `Texto del botón`).
 
 ## Contenido y ajustes globales
 - **Entradas del blog** (`/collection/posts`): artículos (título, fecha,
-  categorías, extracto, miniatura, video). Cuerpo HTML no editable en la UI.
-- **Cursos** (`/collection/courses`): título, familia y slug; el temario es
-  cuerpo HTML no editable.
+  categorías, extracto, miniatura, video, `Mostrar en Últimos artículos`,
+  `Posición en Últimos artículos` y `Cuerpo del contenido (HTML)` editable.
+- **Cursos** (`/collection/courses`): título, familia, slug y temario en
+  `Cuerpo del contenido (HTML)` editable.
 - **Páginas** (`/collection/pages`): `practicas` y `contacto` (campos `page`,
   `contact`, `homePreview`).
 - **Datos del sitio** (`site.json`): eslogan, sitio original y datos del
