@@ -28,7 +28,8 @@ import {
 } from './cms-coverage.ts';
 
 describe('defaults de cobertura CMS — paridad con el copy actual (S4)', () => {
-  it('nav: menú, CTA y footer = Header.astro/Footer.astro actuales', () => {
+  it('nav: marca, menú, CTA y footer = Header.astro/Footer.astro actuales', () => {
+    assert.equal(navDefault.wordmark, 'Prixline');
     assert.equal(navDefault.menuLabel, 'Menú');
     assert.deepEqual(
       navDefault.items.map((item) => item.label),
@@ -144,7 +145,7 @@ describe('seed(baseDir) — idempotente sobre un repo temporal', () => {
     assert.equal(first.patched.length, 1);
 
     const nav = JSON.parse(readFileSync(join(base, 'content', 'settings', 'nav.json'), 'utf8'));
-    assert.equal(nav.menuLabel, 'Menú');
+    assert.equal(nav.wordmark, 'Prixline');
     const contacto = readFileSync(join(base, 'content', 'pages', 'contacto.md'), 'utf8');
     assert.ok(contacto.includes('chatProperty: "58f1d6eaf7bbaa72709c64ff"'));
     assert.ok(contacto.endsWith('<p>body original</p>\n'));
@@ -152,13 +153,13 @@ describe('seed(baseDir) — idempotente sobre un repo temporal', () => {
     // Edición del usuario (simulada): el seed no la pisa.
     writeFileSync(
       join(base, 'content', 'settings', 'nav.json'),
-      JSON.stringify({ ...nav, menuLabel: 'Abrir menú' }, null, 2),
+      JSON.stringify({ ...nav, wordmark: 'Prixline Editado' }, null, 2),
       'utf8',
     );
     const second = seed(base);
     assert.deepEqual(second, { written: [], patched: [] });
     const navAfter = JSON.parse(readFileSync(join(base, 'content', 'settings', 'nav.json'), 'utf8'));
-    assert.equal(navAfter.menuLabel, 'Abrir menú');
+    assert.equal(navAfter.wordmark, 'Prixline Editado');
     assert.ok(!existsSync(join(base, 'content', 'settings', 'home.json.bak')));
   });
 });

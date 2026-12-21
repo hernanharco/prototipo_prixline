@@ -15,8 +15,8 @@ frontmatter/campos); las imágenes se suben como archivos dentro de `content` y
 ### Cabecera (`Header.astro`)
 | En la web | Dónde en el CMS | Campo |
 |---|---|---|
-| Marca "Prixline" (izquierda) | **Datos del sitio** | `name` — Nombre del sitio (cabecera y pie) |
-| Enlaces Migración · Cursos · Comunidad · Prácticas | **Navegación (cabecera y pie)** | `items[]` — Enlaces de la cabecera (`label` + `href`) |
+| Marca "Prixline" (izquierda) | **Navegación (cabecera y pie)** | `wordmark` — Marca del sitio (cabecera y pie) |
+| Enlaces Migración · Cursos · Prácticas · Comunidad | **Navegación (cabecera y pie)** | `items[]` — Enlaces de la cabecera (`label` + `href`); tocá una fila para editarla o arrastrala para reordenar |
 | Botón dorado "Contacto" | **Navegación (cabecera y pie)** | `cta` — Botón destacado de la cabecera |
 | Botón "Menú" en móvil | **Navegación (cabecera y pie)** | `menuLabel` |
 
@@ -45,9 +45,10 @@ frontmatter/campos); las imágenes se suben como archivos dentro de `content` y
 | Posición de la banda | **Portada (Home)** | `sectionOrder` |
 
 > Todo lo visible en esta parte **ya existe en el CMS** (no falta crear
-> campos). Lo que se corrigió en la fase `prixline-cms-orden` fue el nombre/
-> descripción de cada campo y que la marca de cabecera use `Datos del sitio →
-> Nombre del sitio` en lugar de un `wordmark` duplicado en Navegación.
+> campos). La marca vive en `Navegación → Marca del sitio`; el `name` muerto
+> de `site.json` (que no se leía) se eliminó. Además el CMS tiene un botón
+> flotante **«← Volver a la web»** en todas las pantallas y el Panel se adapta
+> a móviles.
 
 ## Próximas partes (a recorrer en el mismo orden)
 2. Últimos artículos (portada) → `sections.latest` + colección `posts`

@@ -109,11 +109,6 @@ export default config({
       path: 'content/settings/site',
       format: 'json',
       schema: {
-        name: fields.text({
-          label: 'Nombre del sitio (cabecera y pie)',
-          description:
-            'Marca que se ve en la cabecera y en el pie de todas las páginas. Clave [name].',
-        }),
         tagline: fields.text({
           label: 'Eslogan',
           description:
@@ -215,6 +210,11 @@ export default config({
       path: 'content/settings/nav',
       format: 'json',
       schema: {
+        wordmark: fields.text({
+          label: 'Marca del sitio (cabecera y pie)',
+          description:
+            'Texto de la marca que se ve arriba a la izquierda y en el pie de todas las páginas. Clave [wordmark].',
+        }),
         menuLabel: fields.text({
           label: 'Texto del botón de menú (móvil)',
           description:
@@ -228,7 +228,7 @@ export default config({
           {
             label: 'Enlaces de la cabecera',
             description:
-              'Menú superior, en orden de izquierda a derecha. Clave [items].',
+              'Menú superior, en orden de izquierda a derecha. Tocá una fila para editar su texto y enlace, o arrastrala para reordenar. Clave [items].',
             itemLabel: (props) => props.fields.label.value,
           },
         ),

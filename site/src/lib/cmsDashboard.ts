@@ -137,6 +137,48 @@ export const CMS_DASHBOARD_CSS = `
   color: #5b6773;
   font-size: 12px;
 }
+.prx-dash, .prx-dash *, .prx-back { box-sizing: border-box; }
+.prx-dash { max-width: 100%; min-width: 0; }
+.prx-dash__commit, .prx-dash__alert, .prx-dash__guide span { overflow-wrap: anywhere; }
+
+/* Botón flotante para volver a la web pública (desde cualquier pantalla del CMS). */
+.prx-back {
+  position: fixed;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #12314f;
+  color: #ffffff !important;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid #c8a24a;
+  box-shadow: 0 6px 18px rgba(12, 35, 57, 0.28);
+}
+.prx-back:hover { background: #0c2339; color: #ffffff !important; }
+
+/* UI móvil: panel en una columna, métricas en 2 columnas y botón compacto. */
+@media (max-width: 720px) {
+  .prx-dash { gap: 12px; }
+  .prx-dash h2 { font-size: 18px; }
+  .prx-dash__head { align-items: flex-start; }
+  .prx-dash__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .prx-dash__stat { padding: 10px 12px; }
+  .prx-dash__stat strong { font-size: 21px; }
+  .prx-dash__guide { grid-template-columns: 1fr; gap: 8px; }
+  .prx-back {
+    left: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
 `.trim();
 
 export const CMS_DASHBOARD_SCRIPT = `(function () {
@@ -304,7 +346,22 @@ export const CMS_DASHBOARD_SCRIPT = `(function () {
         fail(panel, 'no se pudo contactar al servidor');
       });
   };
+  var ensureBack = function () {
+    if (location.pathname.indexOf('/keystatic') !== 0) return;
+    if (document.getElementById('prx-back-to-site')) return;
+    if (!document.body) return;
+    var link = document.createElement('a');
+    link.id = 'prx-back-to-site';
+    link.className = 'prx-back';
+    link.href = '/';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = '← Volver a la web';
+    link.setAttribute('aria-label', 'Volver a la página web (abre en una pestaña nueva)');
+    document.body.appendChild(link);
+  };
   var ensure = function () {
+    ensureBack();
     var existing = document.getElementById(PANEL_ID);
     if (!isDash()) {
       if (existing) existing.remove();

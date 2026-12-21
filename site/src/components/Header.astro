@@ -4,12 +4,11 @@
 // (sin dependencias). Sin JS la navegación permanece visible (clase `js`
 // añadida al <html> solo cuando el script de conmutación está disponible).
 import navSettings from '../../../content/settings/nav.json';
-import siteSettings from '../../../content/settings/site.json';
 
 // Anclas ancladas a la home (`/#seccion`): los fragmentos a secas
 // (`#comunidad`) solo resuelven en `/`, así que fuera de la home serían
-// enlaces muertos. Menú y CTA vienen del singleton `nav`; la marca (wordmark)
-// sale de `site.json` (`Datos del sitio → Nombre del sitio`).
+// enlaces muertos. Marca, menú y CTA vienen del singleton `nav`
+// (`Navegación → Marca del sitio`).
 ---
 
 <header class="site-header">
@@ -17,7 +16,7 @@ import siteSettings from '../../../content/settings/site.json';
     document.documentElement.classList.add('js');
   </script>
   <div class="container site-header__inner">
-    <a class="wordmark" href="/">{siteSettings.name}</a>
+    <a class="wordmark" href="/">{navSettings.wordmark}</a>
 
     <button
       class="nav-toggle"

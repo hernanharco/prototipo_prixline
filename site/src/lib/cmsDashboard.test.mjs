@@ -71,4 +71,15 @@ describe('CMS_DASHBOARD_SCRIPT / CSS', () => {
   it('el mensaje de token ausente es explícito', () => {
     assert.ok(CMS_DASHBOARD_SCRIPT.includes('KEYSTATIC_GITHUB_SERVICE_TOKEN'));
   });
+
+  it('incluye el botón flotante Volver a la web', () => {
+    assert.ok(CMS_DASHBOARD_SCRIPT.includes('prx-back-to-site'));
+    assert.ok(CMS_DASHBOARD_SCRIPT.includes('Volver a la web'));
+    assert.ok(CMS_DASHBOARD_CSS.includes('.prx-back'));
+  });
+
+  it('tiene reglas de UI para móviles', () => {
+    assert.ok(CMS_DASHBOARD_CSS.includes('@media (max-width: 720px)'));
+    assert.ok(CMS_DASHBOARD_CSS.includes('grid-template-columns: repeat(2'));
+  });
 });
