@@ -6,20 +6,24 @@
 // clave; cada clave real está mapeada en las colecciones de este directorio.
 import { createElement } from 'react';
 import { fields } from '@keystatic/core';
+
+import { RawHtmlEditor } from './rawHtmlEditor.ts';
 import type { ContentFormField } from '@keystatic/core';
 
-// Campo de contenido "texto crudo" para cuerpos HTML (posts, cursos, páginas).
+// Campo de contenido para el cuerpo HTML de posts, cursos y páginas.
 //
-// Keystatic NO trae un campo de contenido de texto plano: los disponibles
-// (fields.document / fields.markdoc / fields.mdx) son editores ricos que
-// REESCRIBEN el cuerpo al guardar y corromperían nuestro HTML (se renderiza en
-// build con set:html + sanitizer). Este campo cumple el contrato
-// ContentFormField con el cuerpo como bytes crudos y expone un textarea
-// sencillo para editar el HTML tal cual (fase prixline-cms-post-body).
+// Keystatic NO trae un campo de contenido que preserve HTML crudo: los
+// disponibles (fields.document / fields.markdoc / fields.mdx) son editores
+// ricos que REESCRIBEN el cuerpo al guardar y corromperían nuestro HTML (se
+// renderiza en build con set:html + sanitizer). Este campo cumple el contrato
+// ContentFormField guardando exactamente los bytes del cuerpo y expone un
+// EDITOR VISUAL (RawHtmlEditor: contenteditable + barra de herramientas) que
+// trabaja sobre ese mismo HTML — lo que se ve es lo que se publica
+// (fase prixline-cms-rich-editor).
 //
 //  - parse: decodifica `extra.content` (bytes del .md) a string; sin cuerpo → ''.
 //  - serialize: devuelve exactamente los bytes del string como contenido.
-//  - Input: textarea controlado (sin editor rico) con etiqueta y ayuda.
+//  - Input: editor visual RawHtmlEditor (con botón HTML para ver/editar fuente).
 //  - reader.parse: devuelve el cuerpo crudo (smoke de lectura).
 export function rawHtmlContent(): ContentFormField<string | null, string | null, string | null> {
   const encoder = new TextEncoder();
@@ -29,51 +33,7 @@ export function rawHtmlContent(): ContentFormField<string | null, string | null,
     formKind: 'content',
     contentExtension: '.md',
     Input(props) {
-      const value = props.value ?? '';
-      return createElement(
-        'div',
-        {
-          style: {
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '6px',
-            marginBottom: '16px',
-            maxWidth: '100%',
-          },
-        },
-        createElement(
-          'label',
-          { style: { fontWeight: 700, fontSize: '15px', color: '#12314f' } },
-          'Cuerpo del contenido (HTML)',
-        ),
-        createElement(
-          'p',
-          { style: { margin: 0, fontSize: '12px', color: '#5b6773', lineHeight: 1.4 } },
-          'Se muestra tal cual en la web (se sanea al compilar). Escribí HTML: <p>, <h2>, <ul>, <img src="/media/uploads/...">. No hace falta tocar el resto de campos.',
-        ),
-        createElement('textarea', {
-          value,
-          onChange: (event: { currentTarget: { value: string } }) =>
-            props.onChange(event.currentTarget.value),
-          autoFocus: props.autoFocus,
-          spellCheck: false,
-          rows: 18,
-          style: {
-            width: '100%',
-            minHeight: '320px',
-            padding: '12px',
-            border: '1px solid #cfd6df',
-            borderRadius: '8px',
-            fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
-            fontSize: '13px',
-            lineHeight: 1.45,
-            color: '#1b2733',
-            background: '#ffffff',
-            resize: 'vertical',
-            boxSizing: 'border-box',
-          },
-        }),
-      );
+      return createElement(RawHtmlEditor, props);
     },
     defaultValue() {
       return '';

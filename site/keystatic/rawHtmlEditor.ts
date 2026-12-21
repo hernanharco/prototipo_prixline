@@ -1,0 +1,212 @@
+/**
+ * site/src/keystatic/rawHtmlEditor.ts — editor visual (WYSIWYG) del cuerpo
+ * HTML de posts/cursos/páginas (fase prixline-cms-rich-editor).
+ *
+ * Es un `contenteditable` con barra de herramientas (párrafo, H2, H3,
+ * negrita, cursiva, listas, enlace, imagen, YouTube, cita) que trabaja sobre
+ * el MISMO HTML que se guarda en el .md: lo que ves es lo que se publica.
+ * Los estilos del área editable replican la prosa de la ficha del artículo
+ * (ver `.prx-editor__surface` en `cmsPalette.ts`).
+ *
+ * Botón "HTML" alterna a un textarea con el HTML crudo para casos avanzados.
+ * El pegado se normaliza a párrafos simples (evita estilos de Word/web).
+ */
+import { createElement, useEffect, useRef, useState } from 'react';
+
+import { escapeHtml, plainTextToParagraphHtml, youtubeEmbedHtml } from '../src/lib/richText.ts';
+
+type EditorProps = {
+  value: string | null;
+  onChange: (value: string | null) => void;
+  autoFocus?: boolean;
+  forceValidation?: boolean;
+};
+
+const h = createElement;
+
+function toolButton(label: string, title: string, onClick: () => void) {
+  return h(
+    'button',
+    {
+      type: 'button',
+      title,
+      'aria-label': title,
+      onMouseDown: (event: { preventDefault: () => void }) => event.preventDefault(),
+      onClick,
+    },
+    label,
+  );
+}
+
+function escapeAttribute(value: string): string {
+  return escapeHtml(value);
+}
+
+export function RawHtmlEditor(props: EditorProps) {
+  const editorRef = useRef<HTMLDivElement | null>(null);
+  const lastHtmlRef = useRef<string>(props.value ?? '');
+  const [mode, setMode] = useState<'visual' | 'source'>('visual');
+
+  // Carga inicial y cambios externos (modo HTML o entrada nueva).
+  useEffect(() => {
+    if (mode !== 'visual') return;
+    const el = editorRef.current;
+    if (!el) return;
+    const value = props.value ?? '';
+    if (el.innerHTML !== value) el.innerHTML = value;
+    lastHtmlRef.current = value;
+  }, [props.value, mode]);
+
+  useEffect(() => {
+    if (props.autoFocus && mode === 'visual') editorRef.current?.focus();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const emit = () => {
+    const el = editorRef.current;
+    if (!el) return;
+    const html = el.innerHTML;
+    lastHtmlRef.current = html;
+    props.onChange(html);
+  };
+
+  const exec = (command: string, value?: string) => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.focus();
+    document.execCommand(command, false, value);
+    emit();
+  };
+
+  const insertHtml = (html: string) => {
+    const el = editorRef.current;
+    if (!el) return;
+    el.focus();
+    const selection = window.getSelection();
+    if (selection) {
+      if (
+        selection.rangeCount === 0 ||
+        !el.contains(selection.getRangeAt(0).commonAncestorContainer)
+      ) {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        range.collapse(false);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+    }
+    document.execCommand('insertHTML', false, html);
+    emit();
+  };
+
+  const addLink = () => {
+    const url = window.prompt('URL del enlace (https://…, /ruta o mailto:):', 'https://');
+    if (!url) return;
+    const trimmed = url.trim();
+    if (!trimmed || /^javascript:/i.test(trimmed)) return;
+    const selection = window.getSelection();
+    if (selection && selection.isCollapsed) {
+      const text = window.prompt('Texto visible del enlace:', trimmed);
+      if (!text) return;
+      insertHtml(`<a href="${escapeAttribute(trimmed)}">${escapeHtml(text)}</a>`);
+      return;
+    }
+    exec('createLink', trimmed);
+  };
+
+  const addImage = () => {
+    const url = window.prompt('URL de la imagen (/media/uploads/… o https://…):', '');
+    if (!url) return;
+    const trimmed = url.trim();
+    if (!trimmed || /^javascript:/i.test(trimmed)) return;
+    const alt = window.prompt('Texto alternativo (accesibilidad):', '') ?? '';
+    insertHtml(
+      `<img src="${escapeAttribute(trimmed)}" alt="${escapeAttribute(alt)}" loading="lazy">`,
+    );
+  };
+
+  const addYoutube = () => {
+    const url = window.prompt('Pegá el enlace de YouTube:', '');
+    if (!url) return;
+    const html = youtubeEmbedHtml(url);
+    if (html === null) {
+      window.alert('No pude reconocer ese enlace de YouTube.');
+      return;
+    }
+    insertHtml(html);
+  };
+
+  const handlePaste = (event: {
+    clipboardData: { getData: (format: string) => string } | null;
+    preventDefault: () => void;
+  }) => {
+    const text = event.clipboardData?.getData('text/plain') ?? '';
+    if (!text) return;
+    event.preventDefault();
+    if (!/\r?\n/.test(text)) {
+      document.execCommand('insertText', false, text);
+      emit();
+      return;
+    }
+    insertHtml(plainTextToParagraphHtml(text));
+  };
+
+  const formatBlock = (tag: string) => exec('formatBlock', tag);
+  const toggleMode = () => setMode((current) => (current === 'visual' ? 'source' : 'visual'));
+
+  const toolbar = h(
+    'div',
+    { className: 'prx-editor__toolbar', role: 'toolbar', 'aria-label': 'Formato del contenido' },
+    toolButton('Párrafo', 'Párrafo normal', () => formatBlock('<p>')),
+    toolButton('H2', 'Título de sección (H2)', () => formatBlock('<h2>')),
+    toolButton('H3', 'Subtítulo (H3)', () => formatBlock('<h3>')),
+    toolButton('B', 'Negrita', () => exec('bold')),
+    toolButton('I', 'Cursiva', () => exec('italic')),
+    toolButton('• Lista', 'Lista con viñetas', () => exec('insertUnorderedList')),
+    toolButton('1. Lista', 'Lista numerada', () => exec('insertOrderedList')),
+    toolButton('Enlace', 'Insertar enlace', addLink),
+    toolButton('Imagen', 'Insertar imagen por URL', addImage),
+    toolButton('YouTube', 'Insertar vídeo de YouTube', addYoutube),
+    toolButton('Cita', 'Cita', () => formatBlock('<blockquote>')),
+    toolButton(mode === 'visual' ? 'HTML' : 'Visual', 'Alternar edición HTML', toggleMode),
+  );
+
+  const surface =
+    mode === 'visual'
+      ? h('div', {
+          ref: editorRef,
+          className: 'prx-editor__surface',
+          contentEditable: true,
+          suppressContentEditableWarning: true,
+          role: 'textbox',
+          'aria-multiline': 'true',
+          'aria-label': 'Cuerpo del contenido',
+          spellCheck: true,
+          onInput: emit,
+          onBlur: emit,
+          onPaste: handlePaste,
+        })
+      : h('textarea', {
+          className: 'prx-editor__source',
+          value: props.value ?? '',
+          spellCheck: false,
+          rows: 18,
+          onChange: (event: { currentTarget: { value: string } }) => {
+            lastHtmlRef.current = event.currentTarget.value;
+            props.onChange(event.currentTarget.value);
+          },
+        });
+
+  return h(
+    'div',
+    { className: 'prx-editor' },
+    h('label', { className: 'prx-editor__label' }, 'Cuerpo del contenido'),
+    h(
+      'p',
+      { className: 'prx-editor__hint' },
+      'Escribí como en un documento: lo que ves es lo que se publica. Para insertar un vídeo de YouTube, tocá el botón YouTube y pegá el enlace.',
+    ),
+    toolbar,
+    surface,
+  );
+}

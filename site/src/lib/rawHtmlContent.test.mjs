@@ -40,13 +40,11 @@ describe('rawHtmlContent — parse/serialize/reader', () => {
     assert.equal(field.reader.parse(null, { content: undefined }), null);
   });
 
-  it('Input renderiza un textarea controlado con el valor actual', () => {
+  it('Input monta el editor visual con el valor actual', () => {
     const field = rawHtmlContent();
     const element = field.Input({ ...props, value: '<p>hola</p>' });
-    assert.equal(element?.type, 'div');
-    const children = [element?.props?.children].flat().filter(Boolean);
-    const textarea = children.find((child) => child?.type === 'textarea');
-    assert.equal(textarea?.props?.value, '<p>hola</p>');
-    assert.equal(typeof textarea?.props?.onChange, 'function');
+    assert.equal(typeof element?.type, 'function');
+    assert.equal(element?.props?.value, '<p>hola</p>');
+    assert.equal(typeof element?.props?.onChange, 'function');
   });
 });
