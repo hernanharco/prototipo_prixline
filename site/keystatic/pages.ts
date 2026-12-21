@@ -20,15 +20,15 @@ export const pages = collection({
   format: { contentField: 'content' },
   schema: {
     // Realidad: timestamp ISO sin comillas → Date de js-yaml; ver helpers.ts.
-    extractedAt: isoDateField('Extraído el', 'Clave [extractedAt]: fecha de importación (ISO 8601).'),
+    extractedAt: isoDateField('Extraído el', 'Fecha de importación (ISO 8601).'),
     originUrl: persistText('URL original', {
-      description: 'Clave [originUrl]: página original en WordPress (opcional en páginas nuevas).',
+      description: 'Página original en WordPress (opcional en páginas nuevas).',
     }),
-    slug: slugKeyField('Slug', 'Clave [slug]: también es la ruta pública (/…).'),
+    slug: slugKeyField('Slug', 'También es la ruta pública (/…).'),
     sourceUrl: persistText('URL de la API (WordPress)', {
-      description: 'Clave [sourceUrl]: endpoint del que vino la página (opcional en páginas nuevas).',
+      description: 'Endpoint del que vino la página (opcional en páginas nuevas).',
     }),
-    title: persistText('Título', { required: true, description: 'Clave [title].' }),
+    title: persistText('Título', { required: true, description: '' }),
     // ── Fase 10 (cms-coverage, S2): copy de la página de contacto.
     // Usado SOLO por content/pages/contacto.md (cableado en
     // site/src/pages/contacto/index.astro); el resto de páginas lo
@@ -37,47 +37,40 @@ export const pages = collection({
     contact: fields.object(
       {
         eyebrow: fields.text({
-          label: 'Texto pequeño (eyebrow)',
-          description: 'Clave [contact.eyebrow]: texto sobre el titular.',
+          label: 'Texto pequeño superior',
+          description: 'Texto sobre el titular.',
         }),
         heading: fields.text({
-          label: 'Titular (H1)',
-          description: 'Clave [contact.heading].',
+          label: 'Título principal',
         }),
         intro: fields.text({
           label: 'Texto de apoyo',
-          description: 'Clave [contact.intro]: {channels} = nº de canales (se rellena solo).',
+          description: '{channels} = nº de canales (se rellena solo).',
           multiline: true,
         }),
         chatTitle: fields.text({
-          label: 'Titular del chat (H2)',
-          description: 'Clave [contact.chatTitle].',
+          label: 'Título del chat',
         }),
         chatBody: fields.text({
           label: 'Texto del chat',
-          description: 'Clave [contact.chatBody].',
           multiline: true,
         }),
         chatCta: fields.text({
           label: 'Botón del chat',
-          description: 'Clave [contact.chatCta].',
         }),
         chatProperty: fields.text({
-          label: 'ID de tawk.to',
-          description: 'Clave [contact.chatProperty]: identificador de la propiedad de chat.',
+          label: 'ID del chat (tawk.to)',
+          description: 'Identificador de la propiedad de chat.',
         }),
         channelsTitle: fields.text({
-          label: 'Titular de canales (H2)',
-          description: 'Clave [contact.channelsTitle].',
+          label: 'Título de canales',
         }),
         channelsIntro: fields.text({
           label: 'Texto de canales',
-          description: 'Clave [contact.channelsIntro].',
           multiline: true,
         }),
         opinionsLine: fields.text({
           label: 'Línea de opiniones',
-          description: 'Clave [contact.opinionsLine].',
         }),
       },
       { label: 'Contacto (sólo lo usa la página contacto)' },
@@ -87,20 +80,16 @@ export const pages = collection({
     page: fields.object(
       {
         eyebrow: fields.text({
-          label: 'Texto pequeño (eyebrow)',
-          description: 'Clave [page.eyebrow].',
+          label: 'Texto pequeño superior',
         }),
         ctaTitle: fields.text({
-          label: 'Titular del CTA',
-          description: 'Clave [page.ctaTitle].',
+          label: 'Título del recuadro',
         }),
         ctaBody: fields.text({
-          label: 'Texto del CTA',
-          description: 'Clave [page.ctaBody].',
+          label: 'Texto del recuadro',
         }),
         ctaLabel: fields.text({
-          label: 'Botón del CTA',
-          description: 'Clave [page.ctaLabel].',
+          label: 'Texto del botón',
         }),
       },
       { label: 'Página /practicas (sólo lo usa practicas.md)' },
@@ -111,12 +100,10 @@ export const pages = collection({
       {
         lead: fields.text({
           label: 'Entradilla',
-          description: 'Clave [homePreview.lead].',
           multiline: true,
         }),
         details: fields.array(fields.text({ label: 'Párrafo', multiline: true }), {
           label: 'Párrafos de apoyo',
-          description: 'Clave [homePreview.details].',
           itemLabel: (props) => props.value ?? '',
         }),
       },

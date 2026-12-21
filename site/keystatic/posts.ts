@@ -30,41 +30,40 @@ export const posts = collection({
   format: { contentField: 'content' },
   schema: {
     id: fields.integer({
-      label: 'ID (WordPress)',
-      description: 'Clave [id]: identificador del artículo en WordPress.',
+      label: 'ID de origen (WordPress)',
+      description: 'Identificador del artículo en WordPress.',
       validation: { isRequired: true },
     }),
     // Realidad: vacío ('') en 9/813 → persistText conserva la clave al guardar.
-    title: persistText('Título', { description: 'Clave [title].' }),
+    title: persistText('Título', { description: '' }),
     // Realidad: timestamp ISO sin comillas → Date de js-yaml; ver helpers.ts.
-    date: isoDateField('Fecha', 'Clave [date]: fecha de publicación.'),
-    slug: slugKeyField('Slug', 'Clave [slug]: también es el nombre del fichero.'),
+    date: isoDateField('Fecha', 'Fecha de publicación.'),
+    slug: slugKeyField('Slug', 'También es el nombre del fichero.'),
     sourceUrl: persistText('URL de la API (WordPress)', {
       required: true,
-      description: 'Clave [sourceUrl]: endpoint del que vino la entrada.',
+      description: 'Endpoint del que vino la entrada.',
     }),
     originUrl: persistText('URL original', {
       required: true,
-      description: 'Clave [originUrl]: enlace al artículo en WordPress.',
+      description: 'Enlace al artículo en WordPress.',
     }),
     // Realidad: 1550 items, todos string (sin numéricos ni null).
     categories: fields.array(fields.text({ label: 'Categoría' }), {
       label: 'Categorías',
-      description: 'Clave [categories].',
       itemLabel: (props) => props.value ?? '',
     }),
     originCategories: fields.array(
       fields.text({ label: 'Categoría de origen' }),
       {
-        label: 'Categorías de origen (WordPress)',
-        description: 'Clave [originCategories]: clasificación original del blog.',
+        label: 'Categorías originales (WordPress)',
+        description: 'Clasificación original del blog.',
         itemLabel: (props) => props.value ?? '',
       },
     ),
     // Realidad: vacío ('') en 170/813 → persistText conserva la clave.
     excerpt: persistText('Extracto', {
       multiline: true,
-      description: 'Clave [excerpt]: resumen en las tarjetas; vacío en algunas entradas.',
+      description: 'Resumen en las tarjetas; vacío en algunas entradas.',
     }),
     // Opcional en la realidad (471/813). S4 (fase prixline-cms-ux):
     // campo image — valor serializado = publicPath + slug + '/' +
@@ -81,11 +80,11 @@ export const posts = collection({
     // Opcional en la realidad (94/813).
     videoId: fields.text({
       label: 'ID del vídeo (YouTube)',
-      description: 'Clave [videoId]: vídeo relacionado con la entrada.',
+      description: 'Vídeo relacionado con la entrada.',
     }),
     // Clave que el importador emite SIEMPRE ('' por defecto) → persistText.
     thumbnailAlt: persistText('Texto alternativo de la miniatura', {
-      description: 'Clave [thumbnailAlt]: accesibilidad (alt) de la imagen.',
+      description: 'Accesibilidad (alt) de la imagen.',
     }),
     // Cuerpo HTML crudo: ver helpers.ts (rawHtmlContent).
     content: rawHtmlContent(),

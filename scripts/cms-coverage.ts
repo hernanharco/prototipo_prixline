@@ -22,10 +22,10 @@ export const navDefault = {
   wordmark: 'Prixline',
   menuLabel: 'Menú',
   items: [
-    { href: '/#migracion', label: 'Migración' },
-    { href: '/#cursos', label: 'Cursos' },
-    { href: '/#comunidad', label: 'Comunidad' },
-    { href: '/#practicas', label: 'Prácticas' },
+    { href: '#migracion', label: 'Migración' },
+    { href: '#cursos', label: 'Cursos' },
+    { href: '#comunidad', label: 'Comunidad' },
+    { href: '#practicas', label: 'Prácticas' },
   ],
   cta: { href: '/contacto/', label: 'Contacto' },
   footer: {

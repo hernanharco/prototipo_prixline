@@ -3,19 +3,19 @@
   "menuLabel": "Menú",
   "items": [
     {
-      "href": "/#migracion",
+      "href": "#migracion",
       "label": "Migración"
     },
     {
-      "href": "/#cursos",
+      "href": "#cursos",
       "label": "Cursos"
     },
     {
-      "href": "/#practicas",
+      "href": "#practicas",
       "label": "Prácticas"
     },
     {
-      "href": "/#comunidad",
+      "href": "#comunidad",
       "label": "Comunidad"
     }
   ],

@@ -4,6 +4,7 @@
 // (sin dependencias). Sin JS la navegación permanece visible (clase `js`
 // añadida al <html> solo cuando el script de conmutación está disponible).
 import navSettings from '../../../content/settings/nav.json';
+import { homeAnchorHref } from '../lib/links.ts';
 
 // Anclas ancladas a la home (`/#seccion`): los fragmentos a secas
 // (`#comunidad`) solo resuelven en `/`, así que fuera de la home serían
@@ -34,12 +35,12 @@ import navSettings from '../../../content/settings/nav.json';
         {
           navSettings.items.map((item) => (
             <li>
-              <a href={item.href}>{item.label}</a>
+              <a href={homeAnchorHref(item.href)}>{item.label}</a>
             </li>
           ))
         }
         <li>
-          <a class="btn btn--accent site-nav__cta" href={navSettings.cta.href}>
+          <a class="btn btn--accent site-nav__cta" href={homeAnchorHref(navSettings.cta.href)}>
             {navSettings.cta.label}
           </a>
         </li>

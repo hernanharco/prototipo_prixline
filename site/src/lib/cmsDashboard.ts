@@ -204,7 +204,7 @@ export const CMS_DASHBOARD_SCRIPT = `(function () {
   };
   var GUIDE = [
     ['/keystatic/singleton/nav', 'Navegación (cabecera y pie)', 'Menú superior, botón de contacto y enlaces del pie.'],
-    ['/keystatic/singleton/home', 'Portada (Home)', 'Hero, orden y textos de las secciones de la portada.'],
+    ['/keystatic/singleton/home', 'Portada', 'Hero, orden y textos de las secciones de la portada.'],
     ['/keystatic/singleton/site', 'Datos del sitio', 'Nombre de la marca, eslogan y datos del directo de YouTube.'],
     ['/keystatic/collection/posts', 'Entradas del blog', 'Artículos: título, fecha, categorías, extracto, miniatura y vídeo.'],
     ['/keystatic/collection/courses', 'Cursos', 'Título, familia y temario de cada curso.'],

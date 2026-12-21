@@ -16,33 +16,33 @@ frontmatter/campos); las imágenes se suben como archivos dentro de `content` y
 | En la web | Dónde en el CMS | Campo |
 |---|---|---|
 | Marca "Prixline" (izquierda) | **Navegación (cabecera y pie)** | `wordmark` — Marca del sitio (cabecera y pie) |
-| Enlaces Migración · Cursos · Prácticas · Comunidad | **Navegación (cabecera y pie)** | `items[]` — Enlaces de la cabecera (`label` + `href`); tocá una fila para editarla o arrastrala para reordenar |
-| Botón dorado "Contacto" | **Navegación (cabecera y pie)** | `cta` — Botón destacado de la cabecera |
+| Enlaces Migración · Cursos · Prácticas · Comunidad | **Navegación (cabecera y pie)** | `items[]` — Enlaces de la cabecera: `Texto visible` + desplegable `Adónde lleva`; tocá una fila para editarla o arrastrala para reordenar |
+| Botón dorado "Contacto" | **Navegación (cabecera y pie)** | `cta` — Botón destacado de la cabecera (`Texto visible` + desplegable `Adónde lleva`) |
 | Botón "Menú" en móvil | **Navegación (cabecera y pie)** | `menuLabel` |
 
 ### Hero (`Hero.astro`)
 | En la web | Dónde en el CMS | Campo |
 |---|---|---|
-| Línea pequeña mayúscula "PRIXLINE — ORIENTACIÓN Y FORMACIÓN" | **Portada (Home)** → Hero | `hero.eyebrow` |
-| Título grande (H1) | **Portada (Home)** → Hero | `hero.heading` |
+| Línea pequeña mayúscula "PRIXLINE — ORIENTACIÓN Y FORMACIÓN" | **Portada** → Hero | `hero.eyebrow` |
+| Título grande (H1) | **Portada** → Hero | `hero.heading` |
 | Frase dorada "Cursos -> prácticas -> trabajo" | **Datos del sitio** | `tagline` — Eslogan (también sale en el pie) |
-| Párrafo gris de apoyo | **Portada (Home)** → Hero | `hero.subcopy` |
-| Botón oscuro "Quiero migrar con responsabilidad" | **Portada (Home)** → Hero | `hero.primaryCta` (`label` + `href`) |
-| Botón con borde "Ver los cursos" | **Portada (Home)** → Hero | `hero.secondaryCta` (`label` + `href`) |
+| Párrafo gris de apoyo | **Portada** → Hero | `hero.subcopy` |
+| Botón oscuro "Quiero migrar con responsabilidad" | **Portada** → Hero | `hero.primaryCta` (`Texto visible` + desplegable `Adónde lleva`) |
+| Botón con borde "Ver los cursos" | **Portada** → Hero | `hero.secondaryCta` (`Texto visible` + desplegable `Adónde lleva`) |
 
 ### Banda de datos (`Trust.astro`)
 | En la web | Dónde en el CMS | Campo |
 |---|---|---|
 | Número `2012` (año del post más antiguo) | — | **Calculado automático** (no editable) |
-| Texto "Contenido desde" | **Portada (Home)** → Sección `Banda de datos (trust)` | `sections.trust.contentSince.label` |
+| Texto "Contenido desde" | **Portada** → Sección `Banda de datos (trust)` | `sections.trust.contentSince.label` |
 | Detalle gris de esa métrica | ídem | `sections.trust.contentSince.detail` |
 | Número `813` (artículos) | — | **Calculado automático** (no editable) |
-| Texto "Artículos publicados" + detalle | **Portada (Home)** → `trust` | `sections.trust.articles.label` / `.detail` |
+| Texto "Artículos publicados" + detalle | **Portada** → `trust` | `sections.trust.articles.label` / `.detail` |
 | Número `11` (canales abiertos) | — | **Calculado automático** (canales de `social.json` menos `sugerencias` y `opiniones`) |
-| Texto "Canales abiertos" + detalle | **Portada (Home)** → `trust` | `sections.trust.channels.label` / `.detail` |
-| Título oculto "Prixline en datos reales" | **Portada (Home)** → `trust` | `sections.trust.heading` (sólo accesibilidad, no se ve) |
-| Activar/ocultar la banda | **Portada (Home)** → `trust` | `sections.trust.enabled` |
-| Posición de la banda | **Portada (Home)** | `sectionOrder` |
+| Texto "Canales abiertos" + detalle | **Portada** → `trust` | `sections.trust.channels.label` / `.detail` |
+| Título oculto "Prixline en datos reales" | **Portada** → `trust` | `sections.trust.heading` (sólo accesibilidad, no se ve) |
+| Activar/ocultar la banda | **Portada** → `trust` | `sections.trust.enabled` |
+| Posición de la banda | **Portada** | `sectionOrder` |
 
 > Todo lo visible en esta parte **ya existe en el CMS** (no falta crear
 > campos). La marca vive en `Navegación → Marca del sitio`; el `name` muerto
