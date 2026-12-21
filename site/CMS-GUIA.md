@@ -64,6 +64,8 @@ El sidebar está agrupado como la página:
 - **Crear un artículo**: **Contenido → Entradas del blog** → botón **Agregar**
   (arriba a la derecha) → completar `Slug` (URL), `Título`, `Fecha`, `Categorías`,
   `Extracto`, `Miniatura` si querés y **`Cuerpo del contenido (HTML)`** → **Save**.
+  Los metadatos de WordPress (`ID de origen`, `URL de la API`, `URL original`) son
+  opcionales: en artículos nuevos se dejan vacíos.
 - **Modificar un artículo**: **Contenido → Entradas del blog** → buscar por título
   → tocar la fila → editar campos o el **`Cuerpo del contenido (HTML)`** → **Save**.
 - **Tarjeta**: `Fecha` (se muestra formateada), `Título`, `Categorías` (chips),

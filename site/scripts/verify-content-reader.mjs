@@ -83,10 +83,18 @@ function checkEntryTypes(collection, slug, data) {
   // se acepta también fecha pura (entradas nuevas desde el admin).
   assert(/^\d{4}-\d{2}-\d{2}(T.*)?$/.test(data.date ?? data.extractedAt), `${where}: fecha debería ser ISO (YYYY-MM-DD o timestamp completo)`);
   if (collection === 'posts') {
-    assert(Number.isInteger(data.id), `${where}: id debería ser entero`);
+    // Fase prixline-cms-post-body: metadatos WordPress opcionales (artículos
+    // creados desde el CMS no los tienen); si están, validan tipo/no vacío.
+    if (data.id !== undefined && data.id !== null) {
+      assert(Number.isInteger(data.id), `${where}: id debería ser entero`);
+    }
     assertString(data.title, `${where}: title`);
-    assertString(data.sourceUrl, `${where}: sourceUrl`, { nonEmpty: true });
-    assertString(data.originUrl, `${where}: originUrl`, { nonEmpty: true });
+    if (data.sourceUrl !== undefined && data.sourceUrl !== null) {
+      assertString(data.sourceUrl, `${where}: sourceUrl`, { nonEmpty: true });
+    }
+    if (data.originUrl !== undefined && data.originUrl !== null) {
+      assertString(data.originUrl, `${where}: originUrl`, { nonEmpty: true });
+    }
     assertStringArray(data.categories, `${where}: categories`);
     assertStringArray(data.originCategories, `${where}: originCategories`);
     assertString(data.excerpt, `${where}: excerpt`);

@@ -30,22 +30,19 @@ export const posts = collection({
   format: { contentField: 'content' },
   schema: {
     id: fields.integer({
-      label: 'ID de origen (WordPress)',
-      description: 'Identificador del artículo en WordPress.',
-      validation: { isRequired: true },
+      label: 'ID de origen (WordPress, opcional)',
+      description: 'Sólo para artículos importados; en uno nuevo podés dejarlo vacío.',
     }),
     // Realidad: vacío ('') en 9/813 → persistText conserva la clave al guardar.
     title: persistText('Título', { description: '' }),
     // Realidad: timestamp ISO sin comillas → Date de js-yaml; ver helpers.ts.
     date: isoDateField('Fecha', 'Fecha de publicación.'),
     slug: slugKeyField('Slug', 'También es el nombre del fichero.'),
-    sourceUrl: persistText('URL de la API (WordPress)', {
-      required: true,
-      description: 'Endpoint del que vino la entrada.',
+    sourceUrl: persistText('URL de la API (WordPress, opcional)', {
+      description: 'Sólo para artículos importados; en uno nuevo podés dejarlo vacío.',
     }),
-    originUrl: persistText('URL original', {
-      required: true,
-      description: 'Enlace al artículo en WordPress.',
+    originUrl: persistText('URL original (opcional)', {
+      description: 'Sólo para artículos importados; en uno nuevo podés dejarlo vacío.',
     }),
     // Realidad: 1550 items, todos string (sin numéricos ni null).
     categories: fields.array(fields.text({ label: 'Categoría' }), {

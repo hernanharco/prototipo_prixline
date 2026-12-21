@@ -40,15 +40,16 @@ const posts = defineCollection({
     generateId,
   }),
   schema: z.object({
-    id: z.number(),
+    // Fase prixline-cms-post-body: opcionales para artículos creados en el CMS.
+    id: z.number().optional(),
     title: z.string(),
     // See note on extractedAt above: unquoted ISO timestamps parse as Date.
     date: z.coerce.date(),
     // Deviation from the task's `z.string()`: 55 posts carry numeric YAML
     // slugs (e.g. `slug: 100`) that parse as numbers; coerce to string.
     slug: z.coerce.string(),
-    sourceUrl: z.string(),
-    originUrl: z.string(),
+    sourceUrl: z.string().optional(),
+    originUrl: z.string().optional(),
     // Reality check (verified over all 813 posts): `categories` items are
     // always plain strings (spec schema kept as-is). `originCategories`
     // mixes strings with numeric items — WordPress category IDs such as
