@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container site-footer__grid">
     <div>
-      <p class="site-footer__wordmark">{navSettings.wordmark}</p>
+      <p class="site-footer__wordmark">{siteSettings.name}</p>
       <p class="site-footer__tagline">{siteSettings.tagline}</p>
     </div>
 
@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
 
   <div class="container">
     <p class="site-footer__legal">
-      © {year} {navSettings.wordmark} {navSettings.footer.copyright}
+      © {year} {siteSettings.name} {navSettings.footer.copyright}
     </p>
   </div>
 </footer>

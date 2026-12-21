@@ -1,0 +1,35 @@
+# Prixline — CMS ordenado por partes (parte 1: cabecera, hero, banda de datos)
+
+Objetivo: recorrer la web de arriba hacia abajo y que cada pieza visible tenga
+un lugar claro en el CMS. Parte 1 = cabecera + hero + banda de datos (trust)
+de la portada.
+
+## Specs
+
+- **S1** — La marca de cabecera/pie sale de `content/settings/site.json` →
+  `name` (`Datos del sitio → Nombre del sitio (cabecera y pie)`). Se elimina
+  el `wordmark` duplicado de `nav` (schema, `nav.json`, seed y tests): un solo
+  lugar para la marca.
+- **S2** — Etiquetas y descripciones de `site`, `nav`, `home` explican en
+  español dónde aparece cada campo (hero, banda de datos, menú, pie) y marcan
+  qué es calculado (números de trust) o técnico (origen, channelId).
+- **S3** — Sidebar del CMS en orden visual dentro de `Ajustes del sitio`:
+  `nav`, `home`, `site`, `seo`, `social`, `videos`; el singleton `home` se
+  llama `Portada (Home)`. La guía del Panel usa el mismo orden y nombres.
+- **S4** — `site/CMS-GUIA.md`: mapa web → CMS de la parte 1 + índice de las
+  partes siguientes.
+- **S5** — Tests y build en verde; el HTML construido sigue mostrando la marca
+  "Prixline" en cabecera/pie.
+
+## Tasks
+
+- T1. Documento + cambios en `Header/Footer` (site.name), `nav.json`, schema
+- T2. Descripciones/labels de `site`/`nav`/`home` + orden sidebar
+- T3. Guía `site/CMS-GUIA.md` + guía del Panel
+- T4. Tests + build + commit + push
+
+## Log
+
+- **L1** — Usuario: "comencemos con esta parte [captura portada: header, hero, banda de datos] y este debe ser el primer punto a ver después del panel en el CMS… lo que vemos en la imagen desde el CMS donde se cambia y si no lo tenemos se debe crear".
+- **L2** — Auditoría: header (nav.json), hero (home.hero + site.tagline) y trust (home.sections.trust + números calculados) ya existían; `site.name` estaba muerto y el header usaba `nav.wordmark` duplicado. Corregido.
+- **L3** — Verificación: root 139/139, site 99/99, `astro check` 0 errores/0 warnings/2 hints, `tsc` 0, `astro build` Complete; HTML construido: wordmark de cabecera = `Prixline` (site.name), tagline en hero, banda trust 2012/813/11.

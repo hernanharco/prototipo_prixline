@@ -161,12 +161,12 @@ export const CMS_DASHBOARD_SCRIPT = `(function () {
     }
   };
   var GUIDE = [
-    ['/keystatic/collection/posts', 'Entradas del blog', 'Artículos: título, HTML, categorías, miniatura y vídeo.'],
-    ['/keystatic/collection/courses', 'Cursos', 'Catálogo y temario de cada curso.'],
-    ['/keystatic/collection/pages', 'Páginas', 'Prácticas, contacto y textos de sus páginas.'],
-    ['/keystatic/singleton/site', 'Datos del sitio', 'Nombre, eslogan y datos del directo de YouTube.'],
-    ['/keystatic/singleton/nav', 'Navegación', 'Menú, botón y textos del pie de página.'],
-    ['/keystatic/singleton/home', 'Home', 'Portada: hero, orden y textos de las secciones.'],
+    ['/keystatic/singleton/nav', 'Navegación (cabecera y pie)', 'Menú superior, botón de contacto y enlaces del pie.'],
+    ['/keystatic/singleton/home', 'Portada (Home)', 'Hero, orden y textos de las secciones de la portada.'],
+    ['/keystatic/singleton/site', 'Datos del sitio', 'Nombre de la marca, eslogan y datos del directo de YouTube.'],
+    ['/keystatic/collection/posts', 'Entradas del blog', 'Artículos: título, fecha, categorías, extracto, miniatura y vídeo.'],
+    ['/keystatic/collection/courses', 'Cursos', 'Título, familia y temario de cada curso.'],
+    ['/keystatic/collection/pages', 'Páginas', 'Prácticas y contacto: copy y metadatos.'],
     ['/keystatic/singleton/seo', 'SEO', 'Títulos y meta descripciones por página.'],
     ['/keystatic/singleton/social', 'Comunidad', 'Redes y canales que se muestran en el sitio.'],
     ['/keystatic/singleton/videos', 'Vídeos de YouTube', 'Vídeos sincronizados que muestra la portada.'],

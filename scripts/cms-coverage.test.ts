@@ -28,8 +28,7 @@ import {
 } from './cms-coverage.ts';
 
 describe('defaults de cobertura CMS — paridad con el copy actual (S4)', () => {
-  it('nav: wordmark, menú, CTA y footer = Header.astro/Footer.astro actuales', () => {
-    assert.equal(navDefault.wordmark, 'Prixline');
+  it('nav: menú, CTA y footer = Header.astro/Footer.astro actuales', () => {
     assert.equal(navDefault.menuLabel, 'Menú');
     assert.deepEqual(
       navDefault.items.map((item) => item.label),
@@ -42,7 +41,6 @@ describe('defaults de cobertura CMS — paridad con el copy actual (S4)', () => 
   });
 
   it('home: hero = Hero.astro actual (tagline vive en site.json, no acá)', () => {
-    assert.equal(navDefault.wordmark, 'Prixline');
     assert.equal(
       homeDefault.hero.heading,
       'Migra con responsabilidad y prepárate para estudiar y trabajar en España',
@@ -146,7 +144,7 @@ describe('seed(baseDir) — idempotente sobre un repo temporal', () => {
     assert.equal(first.patched.length, 1);
 
     const nav = JSON.parse(readFileSync(join(base, 'content', 'settings', 'nav.json'), 'utf8'));
-    assert.equal(nav.wordmark, 'Prixline');
+    assert.equal(nav.menuLabel, 'Menú');
     const contacto = readFileSync(join(base, 'content', 'pages', 'contacto.md'), 'utf8');
     assert.ok(contacto.includes('chatProperty: "58f1d6eaf7bbaa72709c64ff"'));
     assert.ok(contacto.endsWith('<p>body original</p>\n'));
@@ -154,13 +152,13 @@ describe('seed(baseDir) — idempotente sobre un repo temporal', () => {
     // Edición del usuario (simulada): el seed no la pisa.
     writeFileSync(
       join(base, 'content', 'settings', 'nav.json'),
-      JSON.stringify({ ...nav, wordmark: 'Prixline Editado' }, null, 2),
+      JSON.stringify({ ...nav, menuLabel: 'Abrir menú' }, null, 2),
       'utf8',
     );
     const second = seed(base);
     assert.deepEqual(second, { written: [], patched: [] });
     const navAfter = JSON.parse(readFileSync(join(base, 'content', 'settings', 'nav.json'), 'utf8'));
-    assert.equal(navAfter.wordmark, 'Prixline Editado');
+    assert.equal(navAfter.menuLabel, 'Abrir menú');
     assert.ok(!existsSync(join(base, 'content', 'settings', 'home.json.bak')));
   });
 });

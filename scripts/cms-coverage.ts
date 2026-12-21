@@ -19,7 +19,6 @@ import { join } from 'node:path';
 // ── Defaults (copy actual, byte a byte) ──────────────────────────────────
 
 export const navDefault = {
-  wordmark: 'Prixline',
   menuLabel: 'Menú',
   items: [
     { href: '/#migracion', label: 'Migración' },

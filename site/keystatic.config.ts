@@ -48,16 +48,19 @@ const sourceMeta = {
 
 // Enlace {href,label} reutilizable (nav, CTA, footer). Instancia nueva
 // por uso: los descriptores de campo no se comparten entre objetos.
-const linkObject = (label: string) =>
+const linkObject = (
+  label: string,
+  descriptions: { href?: string; label?: string } = {},
+) =>
   fields.object(
     {
       href: fields.text({
         label: 'Enlace (URL)',
-        description: 'Clave [href]: URL de destino.',
+        description: descriptions.href ?? 'Clave [href]: a dónde lleva (ruta interna, URL o ancla #seccion).',
       }),
       label: fields.text({
         label: 'Texto visible',
-        description: 'Clave [label]: texto que se muestra en el enlace.',
+        description: descriptions.label ?? 'Clave [label]: texto que se lee en el enlace.',
       }),
     },
     { label },
@@ -91,7 +94,8 @@ export default config({
     brand: { name: 'Prixline', mark: brandMark },
     navigation: {
       Contenido: ['posts', 'courses', 'pages'],
-      'Ajustes del sitio': ['site', 'nav', 'home', 'seo', 'social', 'videos'],
+      // Orden visual de la página: cabecera/pie → portada → ajustes globales.
+      'Ajustes del sitio': ['nav', 'home', 'site', 'seo', 'social', 'videos'],
     },
   },
   collections: {
@@ -106,33 +110,35 @@ export default config({
       format: 'json',
       schema: {
         name: fields.text({
-          label: 'Nombre del sitio',
-          description: 'Clave [name].',
+          label: 'Nombre del sitio (cabecera y pie)',
+          description:
+            'Marca que se ve en la cabecera y en el pie de todas las páginas. Clave [name].',
         }),
         tagline: fields.text({
           label: 'Eslogan',
-          description: 'Clave [tagline]: claim que se muestra en la web.',
+          description:
+            'Frase dorada debajo del título de la portada y repetida en el pie. Clave [tagline].',
         }),
         originSite: fields.text({
-          label: 'Sitio de origen',
-          description: 'Clave [originSite].',
+          label: 'Sitio original (referencia)',
+          description: 'URL del sitio de origen; no se muestra en la web. Clave [originSite].',
         }),
         live: fields.object(
           {
             youtubeHandle: fields.text({
               label: 'Handle de YouTube (@…)',
-              description: 'Clave [live.youtubeHandle].',
+              description: 'Se muestra en la banda de vídeos de la portada. Clave [live.youtubeHandle].',
             }),
             checkIntervalSeconds: fields.integer({
               label: 'Intervalo de comprobación (segundos)',
-              description: 'Clave [live.checkIntervalSeconds].',
+              description: 'Cada cuántos segundos se consulta si hay directo. Clave [live.checkIntervalSeconds].',
             }),
             channelId: fields.text({
               label: 'ID del canal de YouTube',
-              description: 'Clave [live.channelId].',
+              description: 'Dato técnico del canal; no se muestra. Clave [live.channelId].',
             }),
           },
-          { label: 'Directo (badge EN VIVO)' },
+          { label: 'Directo y YouTube' },
         ),
         ...sourceMeta,
       },
@@ -205,34 +211,46 @@ export default config({
     // scripts/cms-coverage.ts con el copy EXACTO que vivía hardcodeado
     // (S4 paridad). Ver odd/tasks/prixline-cms-coverage.md.
     nav: singleton({
-      label: 'Navegación',
+      label: 'Navegación (cabecera y pie)',
       path: 'content/settings/nav',
       format: 'json',
       schema: {
-        wordmark: fields.text({
-          label: 'Marca del sitio (header y pie)',
-          description: 'Clave [wordmark].',
-        }),
         menuLabel: fields.text({
           label: 'Texto del botón de menú (móvil)',
-          description: 'Clave [menuLabel].',
+          description:
+            'Botón que abre el menú en pantallas chicas. Clave [menuLabel].',
         }),
-        items: fields.array(linkObject('Elemento del menú'), {
-          label: 'Menú principal',
-          description: 'Clave [items]: enlaces del encabezado, en orden.',
-          itemLabel: (props) => props.fields.label.value,
+        items: fields.array(
+          linkObject('Enlace del menú', {
+            href: 'A dónde lleva: ancla de la portada (/#migracion, /#cursos…) o ruta (/articulos/). Clave [items.href].',
+            label: 'Texto que se ve en la cabecera. Clave [items.label].',
+          }),
+          {
+            label: 'Enlaces de la cabecera',
+            description:
+              'Menú superior, en orden de izquierda a derecha. Clave [items].',
+            itemLabel: (props) => props.fields.label.value,
+          },
+        ),
+        cta: linkObject('Botón destacado de la cabecera', {
+          href: 'A dónde lleva el botón (ej. /contacto/). Clave [cta.href].',
+          label: 'Texto del botón (ej. Contacto). Clave [cta.label].',
         }),
-        cta: linkObject('Botón del menú'),
         footer: fields.object(
           {
-            blog: linkObject('Enlace a /articulos/'),
+            blog: linkObject('Enlace del pie (Blog)', {
+              href: 'A dónde lleva (ej. /articulos/). Clave [footer.blog.href].',
+              label: 'Texto del enlace (ej. Blog). Clave [footer.blog.label].',
+            }),
             originalText: fields.text({
-              label: 'Texto inicial del pie',
-              description: 'Clave [originalText]: parte sin enlace del copyright.',
+              label: 'Texto del pie (sin enlace)',
+              description:
+                'Frase sin enlace antes del copyright. Clave [footer.originalText].',
             }),
             copyright: fields.text({
-              label: 'Texto tras el año',
-              description: 'Clave [copyright]: p. ej. ", Todos los derechos reservados".',
+              label: 'Texto tras el año (©)',
+              description:
+                'Lo que sigue al "© año Nombre"; p. ej. "Todos los derechos reservados." Clave [footer.copyright].',
             }),
           },
           { label: 'Pie de página' },
@@ -240,7 +258,7 @@ export default config({
       },
     }),
     home: singleton({
-      label: 'Home',
+      label: 'Portada (Home)',
       path: 'content/settings/home',
       format: 'json',
       schema: {
@@ -248,22 +266,30 @@ export default config({
           {
             eyebrow: fields.text({
               label: 'Texto pequeño sobre el titular',
-              description: 'Clave [hero.eyebrow].',
+              description:
+                'Línea en mayúsculas arriba del título grande de la portada. Clave [hero.eyebrow].',
             }),
             heading: fields.text({
               label: 'Titular (H1)',
-              description: 'Clave [hero.heading].',
+              description: 'Título grande de la portada. Clave [hero.heading].',
               multiline: true,
             }),
             subcopy: fields.text({
               label: 'Texto de apoyo',
-              description: 'Clave [hero.subcopy].',
+              description:
+                'Párrafo gris debajo del eslogan dorado. Clave [hero.subcopy].',
               multiline: true,
             }),
-            primaryCta: linkObject('Botón principal'),
-            secondaryCta: linkObject('Botón secundario'),
+            primaryCta: linkObject('Botón principal (izquierda)', {
+              href: 'A dónde lleva: ancla (#migracion, #cursos) o ruta (/contacto/). Clave [hero.primaryCta.href].',
+              label: 'Texto del botón oscuro. Clave [hero.primaryCta.label].',
+            }),
+            secondaryCta: linkObject('Botón secundario (derecha)', {
+              href: 'A dónde lleva: ancla (#cursos) o ruta. Clave [hero.secondaryCta.href].',
+              label: 'Texto del botón con borde. Clave [hero.secondaryCta.label].',
+            }),
           },
-          { label: 'Portada (hero)' },
+          { label: 'Hero (arriba de la portada)' },
         ),
         // Orden de render de las secciones (index.astro lo respeta).
         sectionOrder: fields.array(
@@ -282,7 +308,7 @@ export default config({
           {
             label: 'Orden de las secciones',
             description:
-              'Clave [sectionOrder]: el orden en que se pintan en la portada.',
+              'Secciones que se muestran en la portada y en qué orden (de arriba hacia abajo). Clave [sectionOrder].',
           },
         ),
         sections: fields.object(
@@ -291,53 +317,58 @@ export default config({
               {
                 enabled: fields.checkbox({
                   label: 'Sección activa',
-                  description: 'Clave [sections.trust.enabled].',
+                  description:
+                    'Si la desmarcás, la banda de datos no aparece en la portada. Clave [sections.trust.enabled].',
                 }),
                 heading: fields.text({
-                  label: 'Titular (H2 oculto)',
-                  description: 'Clave [sections.trust.heading]: sólo accesibilidad.',
+                  label: 'Titular (H2 oculto, sólo accesibilidad)',
+                  description:
+                    'No se ve en la página: lo leen los lectores de pantalla. Clave [sections.trust.heading].',
                 }),
                 contentSince: fields.object(
                   {
                     label: fields.text({
-                      label: 'Etiqueta',
-                      description: 'Clave [label], p. ej. "Contenido desde".',
+                      label: 'Etiqueta debajo del año',
+                      description:
+                        'Texto bajo el número de año (el número se calcula solo con el post más antiguo). Clave [contentSince.label].',
                     }),
                     detail: fields.text({
-                      label: 'Detalle',
-                      description: 'Clave [detail], p. ej. "2011".',
+                      label: 'Detalle gris de la métrica',
+                      description: 'Frase de apoyo bajo la etiqueta. Clave [contentSince.detail].',
                     }),
                   },
-                  { label: 'Métrica «Contenido desde»' },
+                  { label: 'Métrica 1: año más antiguo (número automático)' },
                 ),
                 articles: fields.object(
                   {
                     label: fields.text({
-                      label: 'Etiqueta',
-                      description: 'Clave [label], p. ej. "Artículos publicados".',
+                      label: 'Etiqueta debajo del contador',
+                      description:
+                        'Texto bajo el número de artículos publicados (el número se calcula solo). Clave [articles.label].',
                     }),
                     detail: fields.text({
-                      label: 'Detalle',
-                      description: 'Clave [detail], p. ej. el recuento.',
+                      label: 'Detalle gris de la métrica',
+                      description: 'Frase de apoyo bajo la etiqueta. Clave [articles.detail].',
                     }),
                   },
-                  { label: 'Métrica «Artículos publicados»' },
+                  { label: 'Métrica 2: artículos publicados (número automático)' },
                 ),
                 channels: fields.object(
                   {
                     label: fields.text({
-                      label: 'Etiqueta',
-                      description: 'Clave [label], p. ej. "Canales abiertos".',
+                      label: 'Etiqueta debajo del contador',
+                      description:
+                        'Texto bajo el número de canales abiertos (el número se calcula solo). Clave [channels.label].',
                     }),
                     detail: fields.text({
-                      label: 'Detalle',
-                      description: 'Clave [detail].',
+                      label: 'Detalle gris de la métrica',
+                      description: 'Frase de apoyo bajo la etiqueta. Clave [channels.detail].',
                     }),
                   },
-                  { label: 'Métrica «Canales abiertos»' },
+                  { label: 'Métrica 3: canales abiertos (número automático)' },
                 ),
               },
-              { label: 'Banda de confianza (trust)' },
+              { label: 'Banda de datos (trust)' },
             ),
             latest: fields.object(
               {

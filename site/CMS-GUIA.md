@@ -1,0 +1,59 @@
+# Guía del CMS — qué parte de la web se edita dónde
+
+Mapa en orden visual: de arriba hacia abajo de la página, qué campo del CMS
+(`/keystatic`) alimenta cada cosa. Si una pieza no existe como campo, se anota
+como **pendiente de crear**.
+
+Regla general: guardar en el CMS = commit a `main` en GitHub ⇒ Vercel
+redespliega (~35–45 s) y recién ahí cambia la web pública.
+El **cuerpo HTML** de posts, cursos y páginas no se edita desde la UI (sólo
+frontmatter/campos); las imágenes se suben como archivos dentro de `content` y
+`site/public/media/uploads/`.
+
+## 1. Cabecera, hero y banda de datos (portada, parte superior)
+
+### Cabecera (`Header.astro`)
+| En la web | Dónde en el CMS | Campo |
+|---|---|---|
+| Marca "Prixline" (izquierda) | **Datos del sitio** | `name` — Nombre del sitio (cabecera y pie) |
+| Enlaces Migración · Cursos · Comunidad · Prácticas | **Navegación (cabecera y pie)** | `items[]` — Enlaces de la cabecera (`label` + `href`) |
+| Botón dorado "Contacto" | **Navegación (cabecera y pie)** | `cta` — Botón destacado de la cabecera |
+| Botón "Menú" en móvil | **Navegación (cabecera y pie)** | `menuLabel` |
+
+### Hero (`Hero.astro`)
+| En la web | Dónde en el CMS | Campo |
+|---|---|---|
+| Línea pequeña mayúscula "PRIXLINE — ORIENTACIÓN Y FORMACIÓN" | **Portada (Home)** → Hero | `hero.eyebrow` |
+| Título grande (H1) | **Portada (Home)** → Hero | `hero.heading` |
+| Frase dorada "Cursos -> prácticas -> trabajo" | **Datos del sitio** | `tagline` — Eslogan (también sale en el pie) |
+| Párrafo gris de apoyo | **Portada (Home)** → Hero | `hero.subcopy` |
+| Botón oscuro "Quiero migrar con responsabilidad" | **Portada (Home)** → Hero | `hero.primaryCta` (`label` + `href`) |
+| Botón con borde "Ver los cursos" | **Portada (Home)** → Hero | `hero.secondaryCta` (`label` + `href`) |
+
+### Banda de datos (`Trust.astro`)
+| En la web | Dónde en el CMS | Campo |
+|---|---|---|
+| Número `2012` (año del post más antiguo) | — | **Calculado automático** (no editable) |
+| Texto "Contenido desde" | **Portada (Home)** → Sección `Banda de datos (trust)` | `sections.trust.contentSince.label` |
+| Detalle gris de esa métrica | ídem | `sections.trust.contentSince.detail` |
+| Número `813` (artículos) | — | **Calculado automático** (no editable) |
+| Texto "Artículos publicados" + detalle | **Portada (Home)** → `trust` | `sections.trust.articles.label` / `.detail` |
+| Número `11` (canales abiertos) | — | **Calculado automático** (canales de `social.json` menos `sugerencias` y `opiniones`) |
+| Texto "Canales abiertos" + detalle | **Portada (Home)** → `trust` | `sections.trust.channels.label` / `.detail` |
+| Título oculto "Prixline en datos reales" | **Portada (Home)** → `trust` | `sections.trust.heading` (sólo accesibilidad, no se ve) |
+| Activar/ocultar la banda | **Portada (Home)** → `trust` | `sections.trust.enabled` |
+| Posición de la banda | **Portada (Home)** | `sectionOrder` |
+
+> Todo lo visible en esta parte **ya existe en el CMS** (no falta crear
+> campos). Lo que se corrigió en la fase `prixline-cms-orden` fue el nombre/
+> descripción de cada campo y que la marca de cabecera use `Datos del sitio →
+> Nombre del sitio` en lugar de un `wordmark` duplicado en Navegación.
+
+## Próximas partes (a recorrer en el mismo orden)
+2. Últimos artículos (portada) → `sections.latest` + colección `posts`
+3. Cursos destacados (portada) y catálogo `/cursos` → `sections.courses` + colección `courses`
+4. Banda de YouTube (portada) → `sections.youtube` + `site.live` + singleton `videos`
+5. Prácticas (portada) y `/practicas` → `sections.practices` + `pages/practicas.md`
+6. Comunidad (portada), footer y `/contacto` → `sections.community` + `social.json` + `nav.footer` + `pages/contacto.md`
+7. SEO por página → singleton `seo`
+8. Páginas internas (`/articulos`, `/cursos`) y estados vacíos
