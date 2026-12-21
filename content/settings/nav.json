@@ -11,6 +11,10 @@
       "label": "Cursos"
     },
     {
+      "href": "#youtube",
+      "label": "Canal Youtube"
+    },
+    {
       "href": "#practicas",
       "label": "Prácticas"
     },
