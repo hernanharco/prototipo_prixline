@@ -11,76 +11,21 @@ import { getCollection } from 'astro:content';
 import seoSettings from '../../../../content/settings/seo.json';
 import { FAMILY_LABELS, FAMILY_OPTIONS, familyLabelFor } from '../../lib/familiesData.ts';
 import { decodeEntities } from '../../lib/format';
+import { courseCardMeta } from '../../lib/courseContent.ts';
 import { fillTemplate } from '../../lib/template.ts';
 import CourseCard from '../../components/CourseCard.astro';
 import '../../styles/global.css';
 
 const courses = await getCollection('courses');
 
-// Derivación de meta real del cuerpo del curso (sin inventar datos).
-// Verificado sobre los 302 cuerpos del corpus:
-//   - Chips: 274 cursos tienen keywords; 28 no (tarjeta sin chips).
-//   - Temario: 253 cursos tienen secciones/viñetas; 49 no; 20 no tienen
-//     ni chips ni conteo → tarjeta de solo título.
-// Reglas (aplicadas a la PRIMERA línea no vacía tras el `# TÍTULO`):
-//   - ≥2 partes separadas por comas, sin `:`, sin prosa (sin `. ` ni
-//     punto final) y partes cortas (≤50 car.): es patrón de keywords
-//     del origen (p. ej. `guitarra, musica, tocar`). En cualquier otro
-//     caso → sin chips.
-//   - Chips = hasta 3, sin repetidos (insensible a mayúsculas).
-//   - Conteo = nº de líneas de sección (Tema/Módulo/Unidad, misma
-//     regla que Temario.astro) + viñetas (–, •, -) del cuerpo.
-const BULLET_RE = /^[–•-]/;
-const SECTION_RE = /^(tema|m[oó]dulo|unidad)/i;
-
-function parseCourseBody(body: string): { chips: string[]; itemCount: number } {
-  const lines = body.split(/\r?\n/).map((line) => line.trim());
-  // La página renderiza su propio <h1>: descartamos la línea `# ...`.
-  let i = 0;
-  while (i < lines.length && !lines[i]) i += 1;
-  if (lines[i]?.startsWith('#')) {
-    i += 1;
-    while (i < lines.length && !lines[i]) i += 1;
-  }
-
-  const first = lines[i] ?? '';
-  const parts = first
-    .split(',')
-    .map((part) => part.trim())
-    .filter(Boolean);
-  const isKeywordLine =
-    parts.length >= 2 &&
-    !first.includes(':') &&
-    !/[.]\s/.test(first) &&
-    !first.endsWith('.') &&
-    parts.every((part) => part.length <= 50);
-
-  const chips: string[] = [];
-  if (isKeywordLine) {
-    const seen = new Set<string>();
-    for (const part of parts) {
-      const key = part.toLowerCase();
-      if (seen.has(key)) continue;
-      seen.add(key);
-      chips.push(part);
-      if (chips.length === 3) break;
-    }
-  }
-
-  const itemCount = lines.filter(
-    (line) => BULLET_RE.test(line) || SECTION_RE.test(line),
-  ).length;
-
-  return { chips, itemCount };
-}
-
+// Meta de tarjeta derivada de los campos estructurados del curso.
 // Orden alfabético determinista con ordenación española.
 const sorted = courses
   .slice()
   .sort((a, b) => a.data.title.localeCompare(b.data.title, 'es'))
   .map((course) => {
     const title = decodeEntities(course.data.title);
-    const { chips, itemCount } = parseCourseBody(course.body ?? '');
+    const { chips, itemCount } = courseCardMeta(course.data);
     // T9: las tarjetas enlazan a la ficha interna /cursos/<slug>/;
     // el catálogo ya no saca al visitante al blog de origen.
     // Buscable = título + keywords reales: filtrar por "guitarra"

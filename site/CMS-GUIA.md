@@ -5,7 +5,7 @@ Mapa en orden visual: de arriba hacia abajo de la página, qué entrada del CMS
 
 Regla general: guardar en el CMS = commit a `main` en GitHub ⇒ Vercel
 redespliega (~35–45 s) y recién ahí cambia la web pública.
-El **cuerpo** de posts, cursos y páginas se edita con el **editor visual**
+El **cuerpo** de posts y páginas se edita con el **editor visual**
 `Cuerpo del contenido` (lo que ves es lo que se publica): barra con párrafo,
 Título, Subtítulo, negrita, cursiva, listas, enlace, imagen, YouTube, Icono
 (✅, 🎯…) y cita, más un botón `HTML` para editar la fuente si hace falta. Se
@@ -102,9 +102,10 @@ apoyo`, `Texto del botón`).
 - **Cursos** (`/collection/courses`): título, `Familia` (botón
   **Administrar familias**: modal con la lista global, cuántos cursos usa cada
   una, alta/baja y bloqueo al quitar una familia en uso), `Categorías`
-  (misma lista global que el blog y las páginas), slug y temario en
-  `Cuerpo del contenido` editable con editor visual. `URL de origen` y
-  `Extraído el` son opcionales para cursos nuevos.
+  (misma lista global que el blog y las páginas), `Palabras clave`,
+  `Presentación`, `Temarios`, `Destinatarios`, `Objetivos` y `Modalidades`
+  (campos de texto separados; la ficha pública los muestra en secciones).
+  `URL de origen` y `Extraído el` son opcionales para cursos nuevos.
 - **Páginas** (`/collection/pages`): `practicas` y `contacto` (campos `page`,
   `contact`, `homePreview`), con la misma lista de `Categorías`; `Extraído el`
   es opcional en páginas nuevas.

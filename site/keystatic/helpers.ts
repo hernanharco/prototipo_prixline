@@ -62,6 +62,44 @@ export function rawHtmlContent(): ContentFormField<string | null, string | null,
   };
 }
 
+// Campo de cuerpo oculto para colecciones cuyos datos viven en campos
+// estructurados (Cursos): mantiene el formato Markdown (.md) de Keystatic sin
+// mostrar editor de cuerpo; el .md se guarda con el cuerpo vacío.
+export function hiddenContent(): ContentFormField<string, string, string> {
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder();
+  return {
+    kind: 'form',
+    formKind: 'content',
+    contentExtension: '.md',
+    Input() {
+      return null;
+    },
+    defaultValue() {
+      return '';
+    },
+    parse(_value, extra) {
+      return extra.content === undefined ? '' : decoder.decode(extra.content);
+    },
+    serialize(value: string | null) {
+      return {
+        value: undefined,
+        content: encoder.encode(value ?? ''),
+        external: new Map<string, ReadonlyMap<string, Uint8Array>>(),
+        other: new Map<string, Uint8Array>(),
+      };
+    },
+    validate(value) {
+      return value;
+    },
+    reader: {
+      parse(_value, extra: { content: Uint8Array | undefined }) {
+        return extra.content === undefined ? '' : decoder.decode(extra.content);
+      },
+    },
+  };
+}
+
 // Campo de fecha ISO para `date` (posts) y `extractedAt` (cursos/páginas).
 //
 // Realidad del corpus (verificado archivo a archivo): el timestamp va SIN

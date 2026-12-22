@@ -9,7 +9,6 @@ import {
   selectedValues,
   type CategoryOption,
   type TaxonomyInputProps,
-  type TaxonomyUiConfig,
 } from './taxonomyConfig.ts';
 
 const h = createElement;

@@ -1,24 +1,26 @@
 ---
 // Ficha interna de curso (T9): `/cursos/<slug>/` para las 302 rutas
-// estáticas de la colección `courses`. El visitante permanece en el sitio:
-// el temario se renderiza con Temario.astro (jerarquía, sin muro de
-// texto) y la fuente origen queda como enlace discreto al pie. Sin JS ni
-// dependencias nuevas; composición Header/Footer igual que la home.
+// estáticas de la colección `courses`. Renderiza los campos estructurados
+// del CMS: presentación, temarios, destinatarios, objetivos y modalidades.
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import { decodeEntities } from '../../lib/format';
+import {
+  coursePlainText,
+  keywordList,
+  parseListItems,
+  parseProse,
+  parseSyllabus,
+} from '../../lib/courseContent.ts';
+import { familyLabelFor } from '../../lib/familiesData.ts';
 import '../../styles/global.css';
 import Header from '../../components/Header.astro';
-import Temario from '../../components/Temario.astro';
 import Footer from '../../components/Footer.astro';
 
 interface Props {
   entry: CollectionEntry<'courses'>;
 }
 
-// 302 rutas: una por entrada de la colección. Los slugs del corpus están
-// verificados como únicos y URL-seguros ([a-z0-9-]), así que `data.slug`
-// es el parámetro canónico de la ruta.
 export async function getStaticPaths() {
   const courses = await getCollection('courses');
   return courses.map((entry) => ({
@@ -28,18 +30,18 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const title = decodeEntities(entry.data.title);
-const body = entry.body ?? '';
-// T22 (exit links): el pie «Fuente» apunta a https://www.rincom.es/
-// (decisión del usuario), nunca al blog de origen.
+const data = entry.data;
+const title = decodeEntities(data.title);
+const keywords = keywordList(data.keywords);
+const presentation = parseProse(data.description);
+const syllabusBlocks = parseSyllabus(data.syllabus);
+const audienceBlocks = parseProse(data.audience);
+const objectiveItems = parseListItems(data.objectives);
+const modalityItems = parseListItems(data.modalities);
+const familyLabel = data.family ? familyLabelFor(data.family) : '';
 
-// Meta description derivada del cuerpo (no hardcodeada): primeros ~155
-// caracteres tras quitar la línea `# ...` inicial y colapsar espacios,
-// cortada en frontera de palabra. NOTA: un campo `description` en el
-// frontmatter (añadido al schema del CMS) podrá sobreescribir este valor
-// derivado más adelante sin tocar esta página.
-function deriveDescription(raw: string): string {
-  const text = raw.replace(/^\s*#[^\n]*\n?/, '').replace(/\s+/g, ' ').trim();
+function clampDescription(raw: string): string {
+  const text = raw.replace(/\s+/g, ' ').trim();
   const MAX = 155;
   if (text.length <= MAX) return text;
   const cut = text.slice(0, MAX);
@@ -47,7 +49,7 @@ function deriveDescription(raw: string): string {
   return `${(boundary > MAX / 2 ? cut.slice(0, boundary) : cut).trimEnd()}…`;
 }
 
-const description = deriveDescription(body);
+const description = clampDescription(coursePlainText(data) || title);
 ---
 
 <!doctype html>
@@ -57,7 +59,7 @@ const description = deriveDescription(body);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} — Cursos Prixline</title>
     <meta name="description" content={description} />
-      <meta property="og:title" content={`${title} — Cursos Prixline`} />
+    <meta property="og:title" content={`${title} — Cursos Prixline`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={`https://prixline.rincom.es${Astro.url.pathname}`} />
@@ -71,7 +73,7 @@ const description = deriveDescription(body);
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <Header />
-    <main id="contenido" class="section">
+    <main id="contenido" class="course-page">
       <div class="container">
         <nav class="breadcrumb" aria-label="Migas de pan">
           <ol>
@@ -81,32 +83,107 @@ const description = deriveDescription(body);
           </ol>
         </nav>
 
-        <p class="eyebrow">Curso</p>
-        <h1>{title}</h1>
+        <header class="course-hero">
+          <p class="eyebrow">Curso</p>
+          <h1>{title}</h1>
+          {
+            (keywords.length > 0 || familyLabel) && (
+              <ul class="course-hero__meta" aria-label="Datos del curso">
+                {familyLabel && <li class="chip chip--family">{familyLabel}</li>}
+                {keywords.map((keyword) => (
+                  <li class="chip">{keyword}</li>
+                ))}
+              </ul>
+            )
+          }
+          {
+            presentation.length > 0 && (
+              <div class="course-prose course-hero__intro">
+                {presentation.map((block) => <p>{block.text}</p>)}
+              </div>
+            )
+          }
+        </header>
 
-        <Temario body={body} />
+        <div class="course-layout">
+          <div class="course-main">
+            {
+              syllabusBlocks.length > 0 && (
+                <section class="course-section" id="temarios" aria-labelledby="temarios-title">
+                  <h2 class="course-section__title" id="temarios-title">Temarios</h2>
+                  <div class="course-syllabus">
+                    {syllabusBlocks.map((block) =>
+                      block.type === 'heading' ? (
+                        <h3>{block.text}</h3>
+                      ) : block.type === 'list' ? (
+                        <ul>
+                          {block.items.map((item) => (
+                            <li>{item}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{block.text}</p>
+                      ),
+                    )}
+                  </div>
+                </section>
+              )
+            }
+            {
+              audienceBlocks.length > 0 && (
+                <section class="course-section" id="destinatarios" aria-labelledby="destinatarios-title">
+                  <h2 class="course-section__title" id="destinatarios-title">Destinatarios</h2>
+                  <div class="course-prose">
+                    {audienceBlocks.map((block) => <p>{block.text}</p>)}
+                  </div>
+                </section>
+              )
+            }
+            {
+              objectiveItems.length > 0 && (
+                <section class="course-section" id="objetivos" aria-labelledby="objetivos-title">
+                  <h2 class="course-section__title" id="objetivos-title">Objetivos</h2>
+                  <ul class="course-list">
+                    {objectiveItems.map((item) => <li>{item}</li>)}
+                  </ul>
+                </section>
+              )
+            }
+          </div>
 
-        {/* CTA contextual: lleva a /contacto/ con ?curso=<slug> para que la
-            página de contacto muestre el curso de interés y lo atribuya al
-            chat (tawk.to). El destino anterior (/#comunidad) se retiró. */}
-        <section class="course-cta card" aria-labelledby="course-cta-title">
-          <h2 id="course-cta-title">¿Te interesa? Habla con Prixline</h2>
-          <p class="card__meta">
-            Cuéntanos qué curso te interesa y te acompañamos en el siguiente paso.
-          </p>
-          <p class="course-cta__action">
-            <a
-              class="btn btn--accent"
-              href={`/contacto/?curso=${entry.data.slug}`}
-            >
-              Consultar por este curso
-            </a>
-          </p>
-        </section>
+          <aside class="course-aside">
+            {
+              modalityItems.length > 0 && (
+                <section
+                  class="course-section course-section--modalities"
+                  id="modalidades"
+                  aria-labelledby="modalidades-title"
+                >
+                  <h2 class="course-section__title" id="modalidades-title">Modalidades</h2>
+                  <ul class="course-list course-list--compact">
+                    {modalityItems.map((item) => <li>{item}</li>)}
+                  </ul>
+                </section>
+              )
+            }
 
-        <p class="course-source">
-          Fuente: <a href="https://www.rincom.es/" rel="noopener">prixline.blog</a>
-        </p>
+            <section class="course-cta card" aria-labelledby="course-cta-title">
+              <h2 id="course-cta-title">¿Te interesa? Habla con Prixline</h2>
+              <p class="card__meta">
+                Cuéntanos qué curso te interesa y te acompañamos en el siguiente paso.
+              </p>
+              <p class="course-cta__action">
+                <a class="btn btn--accent" href={`/contacto/?curso=${data.slug}`}>
+                  Consultar por este curso
+                </a>
+              </p>
+            </section>
+
+            <p class="course-source">
+              Fuente: <a href="https://www.rincom.es/" rel="noopener">prixline.blog</a>
+            </p>
+          </aside>
+        </div>
       </div>
     </main>
     <Footer />
@@ -114,12 +191,16 @@ const description = deriveDescription(body);
 </html>
 
 <style>
+  .course-page {
+    padding-block: var(--space-6) var(--section-y);
+  }
+
   .breadcrumb ol {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
     list-style: none;
-    margin: 0 0 var(--space-4);
+    margin: 0 0 var(--space-5);
     padding: 0;
     font-size: var(--text-sm);
     color: var(--color-muted);
@@ -141,9 +222,143 @@ const description = deriveDescription(body);
     text-decoration: underline;
   }
 
+  .course-hero {
+    max-width: 58rem;
+    margin-bottom: var(--space-7);
+  }
+
+  .course-hero h1 {
+    margin-bottom: var(--space-4);
+    text-wrap: balance;
+  }
+
+  .course-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+    margin: 0 0 var(--space-5);
+    padding: 0;
+  }
+
+  .chip--family {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: var(--color-on-navy);
+  }
+
+  .course-hero__intro p {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--color-text);
+  }
+
+  .course-hero__intro p:last-child {
+    margin-bottom: 0;
+  }
+
+  .course-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(17rem, 1fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .course-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  .course-aside {
+    position: sticky;
+    top: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .course-section {
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .course-section--modalities {
+    padding: var(--space-5);
+    border-top: 3px solid var(--color-gold);
+  }
+
+  .course-section__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold-ink);
+  }
+
+  .course-section__title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  .course-prose p {
+    margin: 0 0 var(--space-3);
+    color: var(--color-text);
+  }
+
+  .course-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .course-syllabus h3 {
+    margin: var(--space-5) 0 var(--space-2);
+    font-size: var(--text-lg);
+    color: var(--color-navy);
+  }
+
+  .course-syllabus h3:first-child {
+    margin-top: 0;
+  }
+
+  .course-syllabus p {
+    margin: 0 0 var(--space-3);
+  }
+
+  .course-syllabus ul,
+  .course-list {
+    margin: 0 0 var(--space-4);
+    padding-left: 1.25rem;
+  }
+
+  .course-syllabus li,
+  .course-list li {
+    margin-bottom: var(--space-2);
+  }
+
+  .course-list {
+    margin-bottom: 0;
+  }
+
+  .course-list--compact {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
   .course-cta {
-    max-width: 46rem;
-    margin-top: var(--space-7);
+    margin: 0;
   }
 
   .course-cta h2 {
@@ -156,9 +371,29 @@ const description = deriveDescription(body);
   }
 
   .course-source {
-    max-width: 46rem;
-    margin-top: var(--space-6);
+    margin: 0;
     font-size: var(--text-sm);
     color: var(--color-muted);
+  }
+
+  @media (max-width: 900px) {
+    .course-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .course-aside {
+      position: static;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .course-hero__intro p {
+      font-size: var(--text-base);
+    }
+
+    .course-section {
+      padding: var(--space-5);
+    }
   }
 </style>

@@ -78,7 +78,15 @@ function checkEntryTypes(collection, slug, data) {
   // archivo (entry.slug); el valor frontmatter del campo slug se descarta en
   // la lectura y vuelve como null.
   assert(data.slug === null, `${where}: data.slug debería ser null (contrato slugField), llegó ${JSON.stringify(data.slug)}`);
-  assertString(data.content, `${where}: content`, { nonEmpty: true });
+  if (collection !== 'courses') {
+    assertString(data.content, `${where}: content`, { nonEmpty: true });
+  } else {
+    for (const field of ['keywords', 'description', 'syllabus', 'audience', 'objectives', 'modalities']) {
+      if (data[field] !== undefined && data[field] !== null) {
+        assertString(data[field], `${where}: ${field}`);
+      }
+    }
+  }
   // T1: el reader devuelve el timestamp completo (isoDateField ya no trunca);
   // se acepta también fecha pura (entradas nuevas desde el admin).
   if (!['courses', 'pages'].includes(collection) || data.extractedAt) {

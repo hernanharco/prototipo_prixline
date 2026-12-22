@@ -27,6 +27,12 @@ const courses = defineCollection({
     sourceUrl: z.string().optional(),
     // See note on extractedAt above: unquoted ISO timestamps parse as Date.
     extractedAt: z.coerce.date().optional(),
+    keywords: z.string().optional(),
+    description: z.string().optional(),
+    syllabus: z.string().optional(),
+    audience: z.string().optional(),
+    objectives: z.string().optional(),
+    modalities: z.string().optional(),
   }),
 });
 

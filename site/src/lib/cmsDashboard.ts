@@ -213,7 +213,7 @@ export const CMS_DASHBOARD_SCRIPT = `(function () {
     ['/keystatic/singleton/homeCommunity', 'Comunidad', 'Textos de la sección de comunidad.'],
     ['/keystatic/singleton/site', 'Datos del sitio', 'Eslogan y datos del directo de YouTube.'],
     ['/keystatic/collection/posts', 'Entradas del blog', 'Artículos: título, fecha, categorías, extracto, miniatura y vídeo.'],
-    ['/keystatic/collection/courses', 'Cursos', 'Título, familia y temario de cada curso.'],
+    ['/keystatic/collection/courses', 'Cursos', 'Título, familia, presentación, temarios, destinatarios, objetivos y modalidades.'],
     ['/keystatic/collection/pages', 'Páginas', 'Prácticas y contacto: copy y metadatos.'],
     ['/keystatic/singleton/seo', 'SEO', 'Títulos y meta descripciones por página.'],
     ['/keystatic/singleton/social', 'Redes y canales', 'Redes y canales que se muestran en el sitio.'],

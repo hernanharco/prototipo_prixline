@@ -11,7 +11,7 @@ import { collection } from '@keystatic/core';
 // Taxonomía de familias (fase 8): misma fuente que el schema de Astro
 // (site/src/content.config.ts) y la tabla scripts/course-families.ts.
 import { categoriesField, familiesField } from './taxonomyField.ts';
-import { isoDateField, persistText, rawHtmlContent, slugKeyField } from './helpers.ts';
+import { hiddenContent, isoDateField, persistText, slugKeyField } from './helpers.ts';
 
 export const courses = collection({
   label: 'Cursos',
@@ -38,7 +38,30 @@ export const courses = collection({
       description: 'Curso en el sitio de origen (opcional).',
     }),
     title: persistText('Título', { required: true, description: '' }),
-    // Cuerpo del temario en texto crudo: ver helpers.ts (rawHtmlContent).
-    content: rawHtmlContent(),
+    keywords: persistText('Palabras clave', {
+      description: 'Separadas por coma; se muestran en la tarjeta y el buscador.',
+    }),
+    description: persistText('Presentación', {
+      multiline: true,
+      description: 'Texto introductorio del curso.',
+    }),
+    syllabus: persistText('Temarios', {
+      multiline: true,
+      description:
+        'Contenido del temario: las líneas con – o - se muestran como viñetas; Tema/Módulo/Unidad como títulos.',
+    }),
+    audience: persistText('Destinatarios', {
+      multiline: true,
+      description: 'A quién está dirigido el curso.',
+    }),
+    objectives: persistText('Objetivos', {
+      multiline: true,
+      description: 'Objetivos del curso (una línea por objetivo).',
+    }),
+    modalities: persistText('Modalidades', {
+      multiline: true,
+      description: 'Modalidades, duración, evaluación y condiciones.',
+    }),
+    content: hiddenContent(),
   },
 });
