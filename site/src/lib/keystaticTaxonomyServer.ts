@@ -1,26 +1,29 @@
 /**
- * site/src/lib/keystaticCategoriesServer.ts — API server-side de categorías.
+ * site/src/lib/keystaticTaxonomyServer.ts — API server-side de taxonomías
+ * editables (Categorías y Familias).
  *
- * GET  /api/keystatic/categories → lista global + conteo de uso por sección
- * POST /api/keystatic/categories → guarda la lista (commit a main). Si quita
- *      una categoría usada por alguna entrada, responde 409 y no guarda.
+ * GET  /api/keystatic/categories | /api/keystatic/families
+ *      → lista global + conteo de entradas que usa cada valor.
+ * POST → guarda la lista (commit a main). Si quita un valor que alguna
+ *      entrada usa, responde 409 y no guarda.
  *
- * El conteo se calcula desde el tarball de GitHub (una sola descarga) para no
- * hacer cientos de llamadas de blobs: se leen los `categories` del frontmatter
- * de content/posts, content/courses y content/pages.
+ * El conteo se calcula desde el tarball de GitHub (una sola descarga): se
+ * leen `categories` (lista) o `family` (escalar) del frontmatter de
+ * content/posts, content/courses y content/pages.
  */
 import { Buffer } from 'node:buffer';
 import { gunzipSync } from 'node:zlib';
 
 import {
+  CATEGORIES_KEY,
   CATEGORIES_PATH,
   DEFAULT_CATEGORIES,
-  countCategoryUsage,
-  normalizeCategories,
-  parseCategoriesJson,
-  serializeCategoriesJson,
-  type CategoryOption,
 } from './categories.ts';
+import {
+  DEFAULT_FAMILIES,
+  FAMILIES_KEY,
+  FAMILIES_PATH,
+} from './families.ts';
 import {
   GitHubApiError,
   commitChanges,
@@ -28,6 +31,37 @@ import {
   fetchTreeEntries,
   type GitHubStoreOptions,
 } from './keystaticGithubStore.ts';
+import {
+  countFieldUsage,
+  normalizeTaxonomyOptions,
+  parseTaxonomyJson,
+  serializeTaxonomyJson,
+  type TaxonomyOption,
+} from './taxonomies.ts';
+
+export interface TaxonomyServerConfig {
+  path: string;
+  rootKey: string;
+  field: string;
+  multiple: boolean;
+  defaults: readonly TaxonomyOption[];
+}
+
+export const CATEGORY_TAXONOMY: TaxonomyServerConfig = {
+  path: CATEGORIES_PATH,
+  rootKey: CATEGORIES_KEY,
+  field: CATEGORIES_KEY,
+  multiple: true,
+  defaults: DEFAULT_CATEGORIES,
+};
+
+export const FAMILY_TAXONOMY: TaxonomyServerConfig = {
+  path: FAMILIES_PATH,
+  rootKey: FAMILIES_KEY,
+  field: 'family',
+  multiple: false,
+  defaults: DEFAULT_FAMILIES,
+};
 
 const DEFAULT_API_BASE = 'https://api.github.com';
 const CONTENT_MARKDOWN = /(?:^|\/)content\/(?:posts|courses|pages)\/[^/]+\.md$/;
@@ -54,15 +88,15 @@ function paxPath(data: Buffer): string | null {
     const length = Number.parseInt(data.subarray(pos, space).toString('ascii'), 10);
     if (!Number.isFinite(length) || length <= 0) break;
     const record = data.subarray(space + 1, pos + length).toString('utf8');
-    const newline = record.endsWith('\n') ? record.slice(0, -1) : record;
-    const eq = newline.indexOf('=');
-    if (eq > 0 && newline.slice(0, eq) === 'path') path = newline.slice(eq + 1);
+    const line = record.endsWith('\n') ? record.slice(0, -1) : record;
+    const eq = line.indexOf('=');
+    if (eq > 0 && line.slice(0, eq) === 'path') path = line.slice(eq + 1);
     pos += length;
   }
   return path;
 }
 
-/** Extrae el contenido de los .md de posts/courses/pages de un tar (sin gzip). */
+/** Extrae el contenido de los .md de posts/courses/pages de un tar sin gzip. */
 export function extractContentMarkdownFromTar(tarBytes: Uint8Array): string[] {
   const bytes = Buffer.from(tarBytes);
   const files: string[] = [];
@@ -96,7 +130,10 @@ export function extractContentMarkdownFromTar(tarBytes: Uint8Array): string[] {
   return files;
 }
 
-async function fetchRepoUsage(store: GitHubStoreOptions): Promise<Record<string, number>> {
+async function fetchRepoUsage(
+  store: GitHubStoreOptions,
+  config: TaxonomyServerConfig,
+): Promise<Record<string, number>> {
   const fetchFn = store.fetchFn ?? globalThis.fetch;
   const base = store.apiBase ?? DEFAULT_API_BASE;
   const response = await fetchFn(
@@ -120,16 +157,20 @@ async function fetchRepoUsage(store: GitHubStoreOptions): Promise<Record<string,
   } catch {
     throw new GitHubApiError(502, 'GitHub tarball inválido');
   }
-  return countCategoryUsage(extractContentMarkdownFromTar(tar));
+  const files = extractContentMarkdownFromTar(tar);
+  return countFieldUsage(files, config.field, config.multiple);
 }
 
-async function readCategories(store: GitHubStoreOptions): Promise<CategoryOption[]> {
+async function readTaxonomy(
+  store: GitHubStoreOptions,
+  config: TaxonomyServerConfig,
+): Promise<TaxonomyOption[]> {
   const entries = await fetchTreeEntries(store);
-  const entry = entries.find((item) => item.path === CATEGORIES_PATH && item.type === 'blob');
-  if (!entry) return DEFAULT_CATEGORIES.map((category) => ({ ...category }));
+  const entry = entries.find((item) => item.path === config.path && item.type === 'blob');
+  if (!entry) return config.defaults.map((item) => ({ ...item }));
   const bytes = await fetchBlob(store, entry.sha);
-  if (!bytes) return DEFAULT_CATEGORIES.map((category) => ({ ...category }));
-  return parseCategoriesJson(new TextDecoder().decode(bytes));
+  if (!bytes) return config.defaults.map((item) => ({ ...item }));
+  return parseTaxonomyJson(new TextDecoder().decode(bytes), config.rootKey, config.defaults);
 }
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -151,17 +192,21 @@ function badGateway(err: unknown): Response {
   return errorResponse(502, `GitHub error: ${detail}`);
 }
 
-export async function handleCategoriesRequest(
+export async function handleTaxonomyRequest(
   request: Request,
   store: GitHubStoreOptions,
+  config: TaxonomyServerConfig,
 ): Promise<Response> {
   const method = request.method.toUpperCase();
   if (request.headers.get('no-cors') !== '1') return errorResponse(400, 'Bad Request');
 
   if (method === 'GET') {
     try {
-      const [categories, usage] = await Promise.all([readCategories(store), fetchRepoUsage(store)]);
-      return jsonResponse({ categories, usage });
+      const [items, usage] = await Promise.all([
+        readTaxonomy(store, config),
+        fetchRepoUsage(store, config),
+      ]);
+      return jsonResponse({ [config.rootKey]: items, usage });
     } catch (err) {
       return badGateway(err);
     }
@@ -177,31 +222,35 @@ export async function handleCategoriesRequest(
     } catch {
       return errorResponse(400, 'Bad data');
     }
-    const categories = normalizeCategories((parsed as { categories?: unknown })?.categories);
-    if (!categories) return errorResponse(400, 'Bad data');
+    const raw =
+      parsed && typeof parsed === 'object'
+        ? (parsed as Record<string, unknown>)[config.rootKey]
+        : undefined;
+    const items = normalizeTaxonomyOptions(raw, config.rootKey);
+    if (!items) return errorResponse(400, 'Bad data');
     try {
-      const current = await readCategories(store);
-      const nextValues = new Set(categories.map((category) => category.value));
-      const removed = current.filter((category) => !nextValues.has(category.value));
+      const current = await readTaxonomy(store, config);
+      const nextValues = new Set(items.map((item) => item.value));
+      const removed = current.filter((item) => !nextValues.has(item.value));
       if (removed.length > 0) {
-        const usage = await fetchRepoUsage(store);
+        const usage = await fetchRepoUsage(store, config);
         const inUse = removed
-          .filter((category) => (usage[category.value] ?? 0) > 0)
-          .map((category) => ({ ...category, count: usage[category.value] ?? 0 }));
+          .filter((item) => (usage[item.value] ?? 0) > 0)
+          .map((item) => ({ ...item, count: usage[item.value] ?? 0 }));
         if (inUse.length > 0) {
-          return jsonResponse({ error: 'category-in-use', inUse }, 409);
+          return jsonResponse({ error: 'item-in-use', inUse }, 409);
         }
       }
       await commitChanges(store, {
         additions: [
           {
-            path: CATEGORIES_PATH,
-            bytes: new TextEncoder().encode(serializeCategoriesJson(categories)),
+            path: config.path,
+            bytes: new TextEncoder().encode(serializeTaxonomyJson(config.rootKey, items)),
           },
         ],
         deletions: [],
       });
-      return jsonResponse({ categories });
+      return jsonResponse({ [config.rootKey]: items });
     } catch (err) {
       if (err instanceof GitHubApiError && err.status === 422) {
         return errorResponse(409, 'Conflict: repository changed while saving; reload and retry.');

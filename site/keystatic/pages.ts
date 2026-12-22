@@ -7,7 +7,7 @@
 // un campo richtext/markdoc, que lo reescribiría.
 import { collection, fields } from '@keystatic/core';
 
-import { categoriesField } from './categoriesField.ts';
+import { categoriesField } from './taxonomyField.ts';
 import { isoDateField, persistText, rawHtmlContent, slugKeyField } from './helpers.ts';
 
 export const pages = collection({
@@ -21,7 +21,11 @@ export const pages = collection({
   format: { contentField: 'content' },
   schema: {
     // Realidad: timestamp ISO sin comillas → Date de js-yaml; ver helpers.ts.
-    extractedAt: isoDateField('Extraído el', 'Fecha de importación (ISO 8601).'),
+    extractedAt: isoDateField(
+      'Extraído el',
+      'Fecha de importación (opcional en páginas nuevas).',
+      { required: false },
+    ),
     originUrl: persistText('URL original', {
       description: 'Página original en WordPress (opcional en páginas nuevas).',
     }),

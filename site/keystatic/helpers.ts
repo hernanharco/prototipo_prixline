@@ -6,6 +6,7 @@
 // clave; cada clave real está mapeada en las colecciones de este directorio.
 import { createElement } from 'react';
 import { fields } from '@keystatic/core';
+import type { BasicFormField } from '@keystatic/core';
 
 import { RawHtmlEditor } from './rawHtmlEditor.ts';
 import type { ContentFormField } from '@keystatic/core';
@@ -86,12 +87,19 @@ export function rawHtmlContent(): ContentFormField<string | null, string | null,
 //    el parse de un Date devuelve 'YYYY-MM-DDTHH:mm:ss' (con segundos) →
 //    FieldDataError en el 100 % de las entradas.
 //  - fields.text: parseAsNormalField lanza 'Must be a string' sobre un Date.
-export function isoDateField(label: string, description?: string) {
-  const base = fields.date({
-    label,
-    description,
-    validation: { isRequired: true },
-  });
+export function isoDateField(
+  label: string,
+  description?: string,
+  options: { required?: boolean } = {},
+) {
+  const required = options.required !== false;
+  const base: BasicFormField<string | null, string | null> = required
+    ? fields.date<true>({
+        label,
+        description,
+        validation: { isRequired: true },
+      })
+    : fields.date<false>({ label, description });
   type Stored = Parameters<typeof base.parse>[0];
   type InputProps = Parameters<typeof base.Input>[0];
   type Value = ReturnType<typeof base.parse>;
@@ -102,8 +110,11 @@ export function isoDateField(label: string, description?: string) {
     if (typeof value === 'string') return value;
     throw new Error(`${label}: se esperaba una fecha ISO`);
   };
-  const validate = (value: Value): string => {
-    if (value === null) throw new Error(`${label} is required`);
+  const validate = (value: Value): string | null => {
+    if (value === null) {
+      if (required) throw new Error(`${label} is required`);
+      return null;
+    }
     if (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?(Z|[+-]\d{2}:?\d{2})?)?$/.test(value)) {
       throw new Error(`${label}: fecha inválida ("${value}")`);
     }

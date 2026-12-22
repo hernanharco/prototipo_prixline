@@ -6,12 +6,11 @@
 //
 // El cuerpo del .md es el temario (HTML/Markdown crudo); se expone con
 // rawHtmlContent — NUNCA con un campo richtext/markdoc, que lo reescribiría.
-import { collection, fields } from '@keystatic/core';
+import { collection } from '@keystatic/core';
 
 // Taxonomía de familias (fase 8): misma fuente que el schema de Astro
 // (site/src/content.config.ts) y la tabla scripts/course-families.ts.
-import { FAMILIES, FAMILY_LABELS } from '../../scripts/family-map.ts';
-import { categoriesField } from './categoriesField.ts';
+import { categoriesField, familiesField } from './taxonomyField.ts';
 import { isoDateField, persistText, rawHtmlContent, slugKeyField } from './helpers.ts';
 
 export const courses = collection({
@@ -24,21 +23,19 @@ export const courses = collection({
   format: { contentField: 'content' },
   schema: {
     // Realidad: timestamp ISO sin comillas → Date de js-yaml; ver helpers.ts.
-    extractedAt: isoDateField('Extraído el', 'Fecha de importación (ISO 8601).'),
+    extractedAt: isoDateField(
+      'Extraído el',
+      'Fecha de importación (opcional en cursos nuevos).',
+      { required: false },
+    ),
     slug: slugKeyField('Slug', 'También es el nombre del fichero.'),
     // Fase 8: familia del curso (select de la taxonomía cerrada). Es
     // editable desde el CMS: una corrección aquí gana sobre la tabla
     // (apply-families.ts no pisa valores existentes).
-    family: fields.select({
-      label: 'Familia',
-      description: 'Taxonomía cerrada (informática, salud, gestión…).',
-      options: FAMILIES.map((family) => ({ value: family, label: FAMILY_LABELS[family] })),
-      defaultValue: 'otros',
-    }),
+    family: familiesField(),
     categories: categoriesField(),
     sourceUrl: persistText('URL de origen', {
-      required: true,
-      description: 'Curso en el sitio de origen.',
+      description: 'Curso en el sitio de origen (opcional).',
     }),
     title: persistText('Título', { required: true, description: '' }),
     // Cuerpo del temario en texto crudo: ver helpers.ts (rawHtmlContent).

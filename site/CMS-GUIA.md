@@ -99,10 +99,15 @@ apoyo`, `Texto del botón`).
 - **Entradas del blog** (`/collection/posts`): artículos (título, fecha,
   categorías, extracto, miniatura, video, `Mostrar en Últimos artículos`,
   `Posición en Últimos artículos` y `Cuerpo del contenido (HTML)` editable.
-- **Cursos** (`/collection/courses`): título, familia, slug y temario en
-  `Cuerpo del contenido` editable con editor visual.
+- **Cursos** (`/collection/courses`): título, `Familia` (botón
+  **Administrar familias**: modal con la lista global, cuántos cursos usa cada
+  una, alta/baja y bloqueo al quitar una familia en uso), `Categorías`
+  (misma lista global que el blog y las páginas), slug y temario en
+  `Cuerpo del contenido` editable con editor visual. `URL de origen` y
+  `Extraído el` son opcionales para cursos nuevos.
 - **Páginas** (`/collection/pages`): `practicas` y `contacto` (campos `page`,
-  `contact`, `homePreview`).
+  `contact`, `homePreview`), con la misma lista de `Categorías`; `Extraído el`
+  es opcional en páginas nuevas.
 - **Datos del sitio** (`site.json`): eslogan, sitio original y datos del
   directo/YouTube.
 - **SEO** (`seo.json`): título y meta descripción por página.

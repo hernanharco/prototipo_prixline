@@ -81,7 +81,13 @@ function checkEntryTypes(collection, slug, data) {
   assertString(data.content, `${where}: content`, { nonEmpty: true });
   // T1: el reader devuelve el timestamp completo (isoDateField ya no trunca);
   // se acepta también fecha pura (entradas nuevas desde el admin).
-  assert(/^\d{4}-\d{2}-\d{2}(T.*)?$/.test(data.date ?? data.extractedAt), `${where}: fecha debería ser ISO (YYYY-MM-DD o timestamp completo)`);
+  if (!['courses', 'pages'].includes(collection) || data.extractedAt) {
+    const dateValue = data.date ?? data.extractedAt;
+    assert(
+      !dateValue || /^\d{4}-\d{2}-\d{2}(T.*)?$/.test(dateValue),
+      `${where}: fecha debería ser ISO (YYYY-MM-DD o timestamp completo)`,
+    );
+  }
   if (collection === 'posts') {
     // Fase prixline-cms-post-body: metadatos WordPress opcionales (artículos
     // creados desde el CMS no los tienen); si están, validan tipo/no vacío.
@@ -124,7 +130,9 @@ function checkEntryTypes(collection, slug, data) {
   // courses y pages
   assertString(data.title, `${where}: title`, { nonEmpty: true });
   if (collection === 'courses') {
-    assertString(data.sourceUrl, `${where}: sourceUrl`, { nonEmpty: true });
+    if (data.sourceUrl !== undefined && data.sourceUrl !== null) {
+      assertString(data.sourceUrl, `${where}: sourceUrl`, { nonEmpty: true });
+    }
   } else {
     // S5 (fase prixline-practicas): procedencia opcional en páginas.
     if (data.sourceUrl !== undefined && data.sourceUrl !== null) {

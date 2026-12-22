@@ -14,7 +14,7 @@
 // richtext/markdoc, que reescribiría el HTML.
 import { collection, fields } from '@keystatic/core';
 
-import { categoriesField } from './categoriesField.ts';
+import { categoriesField } from './taxonomyField.ts';
 import { isoDateField, persistText, rawHtmlContent, slugKeyField } from './helpers.ts';
 
 const FEATURED_POSITION_OPTIONS = [
@@ -46,10 +46,7 @@ export const posts = collection({
     }),
     slug: slugKeyField('Slug (URL)', 'Nombre del archivo y URL: /articulos/<slug>/.'),
     date: isoDateField('Fecha', 'Fecha de publicación (se muestra formateada en la tarjeta).'),
-    categories: categoriesField({
-      label: 'Categorías',
-      description: 'Elegí una o varias; se muestran como chips en la tarjeta.',
-    }),
+    categories: categoriesField(),
     excerpt: fields.ignored(),
     thumbnail: fields.image({
       label: 'Miniatura',

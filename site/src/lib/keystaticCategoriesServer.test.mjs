@@ -7,8 +7,9 @@ import { gzipSync } from 'node:zlib';
 import { describe, it } from 'node:test';
 
 import { handleKeystaticRequest } from './keystaticServerApi.ts';
-import { extractContentMarkdownFromTar } from './keystaticCategoriesServer.ts';
+import { extractContentMarkdownFromTar } from './keystaticTaxonomyServer.ts';
 import { serializeCategoriesJson } from './categories.ts';
+import { DEFAULT_FAMILIES, serializeFamiliesJson } from './families.ts';
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -45,12 +46,15 @@ const TREE = [
   { path: 'content', mode: '040000', type: 'tree', sha: 't-content' },
   { path: 'content/settings', mode: '040000', type: 'tree', sha: 't-settings' },
   { path: 'content/settings/categories.json', mode: '100644', type: 'blob', sha: 'catsha' },
+  { path: 'content/settings/families.json', mode: '100644', type: 'blob', sha: 'famsha' },
 ];
+
+const FAMS = DEFAULT_FAMILIES;
 
 const MARKDOWN = [
   ['repo-main/content/posts/a.md', '---\ntitle: A\ncategories:\n  - empleo\n  - cursos\n---\n<p>A</p>\n'],
   ['repo-main/content/posts/b.md', '---\ntitle: B\ncategories:\n  - empleo\n---\n<p>B</p>\n'],
-  ['repo-main/content/courses/c.md', '---\ntitle: C\ncategories:\n  - formacion\n---\n'],
+  ['repo-main/content/courses/c.md', '---\ntitle: C\ncategories:\n  - formacion\nfamily: gestion\n---\n'],
   ['repo-main/content/pages/p.md', '---\ntitle: P\ncategories: [empleo, "opiniones"]\n---\n'],
   ['repo-main/other/ignored.md', '---\ncategories:\n  - empleo\n---\n'],
 ];
@@ -64,6 +68,9 @@ function ghFetch({ tarballOk = true, updateStatus = 200, calls = [], categories 
     if (method === 'GET' && u.endsWith('/git/trees/main?recursive=1')) return json({ tree: TREE });
     if (method === 'GET' && u.endsWith('/git/blobs/catsha')) {
       return json({ content: Buffer.from(serializeCategoriesJson(categories)).toString('base64'), encoding: 'base64' });
+    }
+    if (method === 'GET' && u.endsWith('/git/blobs/famsha')) {
+      return json({ content: Buffer.from(serializeFamiliesJson(FAMS)).toString('base64'), encoding: 'base64' });
     }
     if (method === 'GET' && u.endsWith('/repos/owner/repo/tarball/main')) {
       if (!tarballOk) return json({ message: 'boom' }, 500);
@@ -148,7 +155,7 @@ describe('POST /api/keystatic/categories', () => {
     );
     assert.equal(res.status, 409);
     const data = await res.json();
-    assert.equal(data.error, 'category-in-use');
+    assert.equal(data.error, 'item-in-use');
     assert.deepEqual(data.inUse, [{ value: 'empleo', label: 'Empleo', count: 3 }]);
     assert.ok(!calls.some((line) => line.startsWith('POST ') && line.endsWith('/git/blobs')));
   });
@@ -170,5 +177,40 @@ describe('POST /api/keystatic/categories', () => {
       OPTS(ghFetch()),
     );
     assert.equal(bad.status, 400);
+  });
+});
+
+describe('GET/POST /api/keystatic/families', () => {
+  it('devuelve la lista de familias y el uso por cursos (campo family)', async () => {
+    const res = await handleKeystaticRequest(getReq(), ['families'], OPTS(ghFetch()));
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.deepEqual(data.families, FAMS);
+    assert.deepEqual(data.usage, { gestion: 1 });
+  });
+
+  it('bloquea quitar una familia en uso y permite agregar una nueva', async () => {
+    const calls = [];
+    const removeInUse = FAMS.filter((family) => family.value !== 'gestion');
+    const blocked = await handleKeystaticRequest(
+      postReq({ families: removeInUse }),
+      ['families'],
+      OPTS(ghFetch({ calls })),
+    );
+    assert.equal(blocked.status, 409);
+    const blockedData = await blocked.json();
+    assert.equal(blockedData.error, 'item-in-use');
+    assert.deepEqual(blockedData.inUse, [
+      { value: 'gestion', label: 'Gestión y empresa', count: 1 },
+    ]);
+    assert.ok(!calls.some((line) => line.startsWith('POST ') && line.endsWith('/git/blobs')));
+    const added = [...FAMS, { value: 'nueva-familia', label: 'Nueva familia' }];
+    const ok = await handleKeystaticRequest(
+      postReq({ families: added }),
+      ['families'],
+      OPTS(ghFetch()),
+    );
+    assert.equal(ok.status, 200);
+    assert.deepEqual((await ok.json()).families, added);
   });
 });

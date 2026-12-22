@@ -1,0 +1,56 @@
+{
+  "families": [
+    {
+      "value": "informatica",
+      "label": "Informática y tecnología"
+    },
+    {
+      "value": "salud",
+      "label": "Salud y bienestar"
+    },
+    {
+      "value": "gestion",
+      "label": "Gestión y empresa"
+    },
+    {
+      "value": "idiomas",
+      "label": "Idiomas"
+    },
+    {
+      "value": "educacion",
+      "label": "Educación y trabajo social"
+    },
+    {
+      "value": "deporte",
+      "label": "Deporte y ocio"
+    },
+    {
+      "value": "diseno",
+      "label": "Arte, diseño y comunicación"
+    },
+    {
+      "value": "industria",
+      "label": "Industria, construcción y oficios"
+    },
+    {
+      "value": "belleza",
+      "label": "Belleza y estética"
+    },
+    {
+      "value": "hosteleria",
+      "label": "Hostelería y turismo"
+    },
+    {
+      "value": "seguridad",
+      "label": "Seguridad y protección"
+    },
+    {
+      "value": "ambiente",
+      "label": "Medio ambiente y agricultura"
+    },
+    {
+      "value": "otros",
+      "label": "Otros"
+    }
+  ]
+}

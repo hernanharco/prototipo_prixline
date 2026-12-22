@@ -9,7 +9,7 @@
 // es el build + `astro check` + greps estructurales sobre `dist/`.
 import { getCollection } from 'astro:content';
 import seoSettings from '../../../../content/settings/seo.json';
-import { FAMILY_LABELS, FAMILIES } from '../../../../scripts/family-map.ts';
+import { FAMILY_LABELS, FAMILY_OPTIONS, familyLabelFor } from '../../lib/familiesData.ts';
 import { decodeEntities } from '../../lib/format';
 import { fillTemplate } from '../../lib/template.ts';
 import CourseCard from '../../components/CourseCard.astro';
@@ -93,7 +93,7 @@ const sorted = courses
       itemCount,
       searchText,
       family: course.data.family,
-      familyLabel: FAMILY_LABELS[course.data.family],
+      familyLabel: familyLabelFor(course.data.family),
     };
   });
 
@@ -103,10 +103,12 @@ const familyTotals = new Map<string, number>();
 for (const course of courses) {
   familyTotals.set(course.data.family, (familyTotals.get(course.data.family) ?? 0) + 1);
 }
-const familyChips = FAMILIES.filter((id) => (familyTotals.get(id) ?? 0) > 0).map((id) => ({
-  id,
-  label: FAMILY_LABELS[id],
-  count: familyTotals.get(id) ?? 0,
+const familyChips = FAMILY_OPTIONS.filter(
+  (family) => (familyTotals.get(family.value) ?? 0) > 0,
+).map((family) => ({
+  id: family.value,
+  label: FAMILY_LABELS[family.value] ?? family.label,
+  count: familyTotals.get(family.value) ?? 0,
 }));
 
 // Meta desde el singleton `seo` (S4): title y description con el recuento

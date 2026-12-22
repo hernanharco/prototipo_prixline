@@ -3,10 +3,13 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 import { generateId } from './lib/entryId';
-// Taxonomía de familias de cursos (fase 8): única fuente compartida con
-// `scripts/course-families.ts` y el widget de Keystatic. Import relativo
-// al repo root funciona porque el workspace root (pnpm-lock.yaml) lo abarca.
-import { FAMILIES } from '../../scripts/family-map.ts';
+// Familias de cursos: lista editable en content/settings/families.json.
+import { FAMILY_VALUES } from './lib/familiesData.ts';
+
+const FAMILY_ENUM = (FAMILY_VALUES.length > 0 ? FAMILY_VALUES : ['otros']) as [
+  string,
+  ...string[],
+];
 
 // Imported content lives at repo-root `content/`, one level above this
 // package (`site/`). `base` is resolved relative to the Astro project root
@@ -19,14 +22,11 @@ const courses = defineCollection({
     // Fase 8 (S2): familia taxonómica del curso, exigida en todo el
     // corpus (backfill scripts/apply-families.ts; cobertura fijada por
     // scripts/family-map.test.ts). Lista cerrada = taxonomía única.
-    family: z.enum(FAMILIES),
+    family: z.enum(FAMILY_ENUM),
     categories: z.array(z.string()).default([]),
-    sourceUrl: z.string(),
-    // Deviation from the task's `z.string()`: verified against real data via
-    // @astrojs/markdown-remark parseFrontmatter (js-yaml default schema) that
-    // unquoted frontmatter timestamps arrive as Date objects. z.coerce.date()
-    // accepts both Date and string inputs; output type is Date.
-    extractedAt: z.coerce.date(),
+    sourceUrl: z.string().optional(),
+    // See note on extractedAt above: unquoted ISO timestamps parse as Date.
+    extractedAt: z.coerce.date().optional(),
   }),
 });
 
@@ -89,7 +89,7 @@ const pages = defineCollection({
     sourceUrl: z.string().optional(),
     originUrl: z.string().optional(),
     // See note on extractedAt above: unquoted ISO timestamps parse as Date.
-    extractedAt: z.coerce.date(),
+    extractedAt: z.coerce.date().optional(),
     // Fase 10 (cms-coverage, S2): copy de contacto en el frontmatter de
     // contacto.md (sembrado por scripts/cms-coverage.ts, editable desde el
     // widget `pages` del CMS). Opcional: el resto de páginas no lo lleva.
