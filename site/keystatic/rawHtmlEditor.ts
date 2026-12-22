@@ -2,9 +2,10 @@
  * site/src/keystatic/rawHtmlEditor.ts — editor visual (WYSIWYG) del cuerpo
  * HTML de posts/cursos/páginas (fase prixline-cms-rich-editor).
  *
- * Es un `contenteditable` con barra de herramientas (párrafo, H2, H3,
- * negrita, cursiva, listas, enlace, imagen, YouTube, cita) que trabaja sobre
- * el MISMO HTML que se guarda en el .md: lo que ves es lo que se publica.
+ * Es un `contenteditable` con barra de herramientas (párrafo, Título,
+ * Subtítulo, negrita, cursiva, listas, enlace, imagen, YouTube, iconos,
+ * cita) que trabaja sobre el MISMO HTML que se guarda en el .md: lo que ves
+ * es lo que se publica.
  * Los estilos del área editable replican la prosa de la ficha del artículo
  * (ver `.prx-editor__surface` en `cmsPalette.ts`).
  *
@@ -24,13 +25,51 @@ type EditorProps = {
 
 const h = createElement;
 
-function toolButton(label: string, title: string, onClick: () => void) {
+export const EDITOR_LABELS = {
+  heading: 'Título',
+  subheading: 'Subtítulo',
+  icons: 'Icono',
+} as const;
+
+// Iconos más usados en los artículos (✅ 182 usos en el corpus) más los
+// habituales para resaltar ideas, avisos y pasos. Cualquier otro emoji se
+// puede escribir o pegar directamente en el cuerpo.
+export const EDITOR_ICON_CHOICES = [
+  '✅',
+  '❌',
+  '🎯',
+  '👉',
+  '👍',
+  '⭐',
+  '🔥',
+  '💡',
+  '⚠️',
+  '📌',
+  '📝',
+  '📚',
+  '💼',
+  '🎓',
+  '💰',
+  '📅',
+  '🚀',
+  '🧭',
+  '🔎',
+  '🎥',
+] as const;
+
+function toolButton(
+  label: string,
+  title: string,
+  onClick: () => void,
+  active = false,
+) {
   return h(
     'button',
     {
       type: 'button',
       title,
       'aria-label': title,
+      className: active ? 'is-active' : undefined,
       onMouseDown: (event: { preventDefault: () => void }) => event.preventDefault(),
       onClick,
     },
@@ -46,6 +85,7 @@ export function RawHtmlEditor(props: EditorProps) {
   const editorRef = useRef<HTMLDivElement | null>(null);
   const lastHtmlRef = useRef<string>(props.value ?? '');
   const [mode, setMode] = useState<'visual' | 'source'>('visual');
+  const [iconsOpen, setIconsOpen] = useState(false);
 
   // Carga inicial y cambios externos (modo HTML o entrada nueva).
   useEffect(() => {
@@ -78,24 +118,36 @@ export function RawHtmlEditor(props: EditorProps) {
     emit();
   };
 
-  const insertHtml = (html: string) => {
+  const ensureSelection = () => {
     const el = editorRef.current;
-    if (!el) return;
+    if (!el) return null;
     el.focus();
     const selection = window.getSelection();
-    if (selection) {
-      if (
-        selection.rangeCount === 0 ||
-        !el.contains(selection.getRangeAt(0).commonAncestorContainer)
-      ) {
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        range.collapse(false);
-        selection.removeAllRanges();
-        selection.addRange(range);
-      }
+    if (
+      selection &&
+      (selection.rangeCount === 0 ||
+        !el.contains(selection.getRangeAt(0).commonAncestorContainer))
+    ) {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      range.collapse(false);
+      selection.removeAllRanges();
+      selection.addRange(range);
     }
+    return el;
+  };
+
+  const insertHtml = (html: string) => {
+    const el = ensureSelection();
+    if (!el) return;
     document.execCommand('insertHTML', false, html);
+    emit();
+  };
+
+  const insertText = (text: string) => {
+    const el = ensureSelection();
+    if (!el) return;
+    document.execCommand('insertText', false, text);
     emit();
   };
 
@@ -202,12 +254,42 @@ export function RawHtmlEditor(props: EditorProps) {
   const formatBlock = (tag: string) => exec('formatBlock', tag);
   const toggleMode = () => setMode((current) => (current === 'visual' ? 'source' : 'visual'));
 
+  const iconPanel =
+    iconsOpen && mode === 'visual'
+      ? h(
+          'div',
+          {
+            className: 'prx-editor__icons',
+            role: 'group',
+            'aria-label': 'Iconos para insertar',
+          },
+          EDITOR_ICON_CHOICES.map((icon) =>
+            h(
+              'button',
+              {
+                key: icon,
+                type: 'button',
+                title: `Insertar ${icon}`,
+                'aria-label': `Insertar icono ${icon}`,
+                onMouseDown: (event: { preventDefault: () => void }) =>
+                  event.preventDefault(),
+                onClick: () => {
+                  insertText(icon);
+                  setIconsOpen(false);
+                },
+              },
+              icon,
+            ),
+          ),
+        )
+      : null;
+
   const toolbar = h(
     'div',
     { className: 'prx-editor__toolbar', role: 'toolbar', 'aria-label': 'Formato del contenido' },
     toolButton('Párrafo', 'Párrafo normal', () => formatBlock('<p>')),
-    toolButton('H2', 'Título de sección (H2)', () => formatBlock('<h2>')),
-    toolButton('H3', 'Subtítulo (H3)', () => formatBlock('<h3>')),
+    toolButton(EDITOR_LABELS.heading, 'Título de sección', () => formatBlock('<h2>')),
+    toolButton(EDITOR_LABELS.subheading, 'Subtítulo', () => formatBlock('<h3>')),
     toolButton('B', 'Negrita', () => exec('bold')),
     toolButton('I', 'Cursiva', () => exec('italic')),
     toolButton('• Lista', 'Lista con viñetas', () => exec('insertUnorderedList')),
@@ -215,8 +297,10 @@ export function RawHtmlEditor(props: EditorProps) {
     toolButton('Enlace', 'Insertar enlace', addLink),
     toolButton('Imagen', 'Insertar imagen por URL', addImage),
     toolButton('YouTube', 'Insertar vídeo de YouTube', addYoutube),
+    toolButton(EDITOR_LABELS.icons, 'Insertar icono', () => setIconsOpen((open) => !open), iconsOpen),
     toolButton('Cita', 'Cita', () => formatBlock('<blockquote>')),
     toolButton(mode === 'visual' ? 'HTML' : 'Visual', 'Alternar edición HTML', toggleMode),
+    iconPanel,
   );
 
   const surface =
@@ -252,7 +336,7 @@ export function RawHtmlEditor(props: EditorProps) {
     h(
       'p',
       { className: 'prx-editor__hint' },
-      'Escribí como en un documento: lo que ves es lo que se publica. Para insertar un vídeo de YouTube, tocá el botón YouTube y pegá el enlace.',
+      'Escribí como en un documento: lo que ves es lo que se publica. Para insertar un vídeo de YouTube, tocá el botón YouTube y pegá el enlace. Los iconos (✅, 🎯…) se agregan con el botón Icono.',
     ),
     toolbar,
     surface,

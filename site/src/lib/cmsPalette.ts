@@ -135,6 +135,26 @@ div:not(:has(nav)):has([aria-label="Rama actual"]) {
   border-color: #c8a24a;
   color: #0c2339;
 }
+.prx-editor__toolbar button.is-active {
+  border-color: #c8a24a;
+  background: #fff8e8;
+  color: #0c2339;
+}
+.prx-editor__icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex-basis: 100%;
+  padding-top: 6px;
+  margin-top: 2px;
+  border-top: 1px solid #dde3ea;
+}
+.prx-editor__toolbar .prx-editor__icons button {
+  padding: 2px 6px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.3;
+}
 .prx-editor__surface {
   min-height: 320px;
   padding: 16px;

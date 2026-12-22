@@ -99,7 +99,9 @@ function checkEntryTypes(collection, slug, data) {
     if (data.originCategories !== undefined && data.originCategories !== null) {
       assertStringArray(data.originCategories, `${where}: originCategories`);
     }
-    assertString(data.excerpt, `${where}: excerpt`);
+    if (data.excerpt !== undefined && data.excerpt !== null) {
+      assertString(data.excerpt, `${where}: excerpt`);
+    }
     // S4 (fase prixline-cms-ux): thumbnail pasó a fields.image — opcional
     // (null cuando no hay) y, si existe, ruta pública canónica
     // /media/uploads/<slug>/thumbnail.<ext> (contrato de parse/serialize

@@ -68,10 +68,7 @@ export const posts = collection({
       options: CATEGORY_OPTIONS,
       defaultValue: [],
     }),
-    excerpt: persistText('Extracto', {
-      multiline: true,
-      description: 'Resumen corto para tarjetas y listados.',
-    }),
+    excerpt: fields.ignored(),
     thumbnail: fields.image({
       label: 'Miniatura',
       description: 'Imagen de la tarjeta (opcional). Si se vacía, la tarjeta queda sin imagen.',

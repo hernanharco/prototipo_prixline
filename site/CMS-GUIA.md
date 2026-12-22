@@ -7,9 +7,9 @@ Regla general: guardar en el CMS = commit a `main` en GitHub ⇒ Vercel
 redespliega (~35–45 s) y recién ahí cambia la web pública.
 El **cuerpo** de posts, cursos y páginas se edita con el **editor visual**
 `Cuerpo del contenido` (lo que ves es lo que se publica): barra con párrafo,
-H2, H3, negrita, cursiva, listas, enlace, imagen, YouTube y cita, más un botón
-`HTML` para editar la fuente si hace falta. Se sanea al compilar. Las imágenes
-viven en `site/public/media/uploads/`.
+Título, Subtítulo, negrita, cursiva, listas, enlace, imagen, YouTube, Icono
+(✅, 🎯…) y cita, más un botón `HTML` para editar la fuente si hace falta. Se
+sanea al compilar. Las imágenes viven en `site/public/media/uploads/`.
 
 El sidebar está agrupado como la página:
 - **Portada**: una entrada por sección (Cabecera, Banda de datos, Últimos
@@ -64,8 +64,10 @@ El sidebar está agrupado como la página:
   (máx. 6); si no hay ninguno, sigue el automático por fecha.
 - **Formulario de artículo** (crear o modificar): sólo campos de autoría —
   `Título`, `Slug (URL)`, `Fecha`, `Categorías` (selección múltiple de las 8
-  categorías limpias), `Extracto`, `Miniatura`, `Destacar en Últimos artículos
+  categorías limpias), `Miniatura`, `Destacar en Últimos artículos
   (portada)` y `Cuerpo del contenido (HTML)`.
+- **Extracto**: ya no se muestra en el formulario; el resumen sale del
+  `Cuerpo del contenido` (primer párrafo) si la entrada no trae uno guardado.
 - **Metadatos de la migración** (`ID de origen`, `URL de la API`, `URL original`,
   `Categorías originales`, `ID del vídeo`, `Texto alternativo de la miniatura`):
   **ocultos** en el formulario, se preservan intactos al guardar (campos

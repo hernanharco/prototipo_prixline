@@ -58,7 +58,7 @@ const posts = defineCollection({
     // originCategories only.
     categories: z.array(z.string()),
     originCategories: z.array(z.coerce.string()).optional(),
-    excerpt: z.string(),
+    excerpt: z.string().optional(),
     // T11: campos de medios editables desde el CMS (regla del usuario: toda
     // imagen vive en un campo de datos, cero URLs hardcodeadas en componentes).
     // `thumbnail` lo propone el importador desde el contenido origen (URL

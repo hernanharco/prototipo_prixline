@@ -65,7 +65,7 @@ const articleHtml = sanitizeArticleHtml(rawBody);
 // Meta description: excerpt (decodificado, colapsado, ≤155) → primer
 // párrafo del cuerpo → título. Nunca datos inventados.
 const description = clampDescription(
-  plainText(entry.data.excerpt) || firstParagraphText(rawBody) || title,
+  plainText(entry.data.excerpt ?? '') || firstParagraphText(rawBody) || title,
 );
 ---
 

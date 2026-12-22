@@ -14,7 +14,7 @@ const acceptsEmpty = (field) => {
 };
 
 describe('posts: metadatos de WordPress ocultos y opcionales', () => {
-  for (const key of ['id', 'sourceUrl', 'originUrl', 'originCategories', 'videoId', 'thumbnailAlt']) {
+  for (const key of ['id', 'sourceUrl', 'originUrl', 'originCategories', 'videoId', 'thumbnailAlt', 'excerpt']) {
     it(`${key}: no se muestra en el formulario y un post nuevo lo omite`, () => {
       const field = schema[key];
       assert.equal(field.Input({ value: null, autoFocus: false, forceValidation: false, onChange() {} }), null);
@@ -32,6 +32,8 @@ describe('posts: metadatos de WordPress ocultos y opcionales', () => {
     assert.deepEqual(source.serialize(source.parse('https://x')).value, 'https://x');
     const originCats = schema.originCategories;
     assert.deepEqual(originCats.serialize(originCats.parse(['prixline'])).value, ['prixline']);
+    const excerpt = schema.excerpt;
+    assert.deepEqual(excerpt.serialize(excerpt.parse('Resumen existente')).value, 'Resumen existente');
   });
 });
 
