@@ -1,0 +1,36 @@
+{
+  "categories": [
+    {
+      "value": "empleo",
+      "label": "Empleo"
+    },
+    {
+      "value": "formacion",
+      "label": "Formación"
+    },
+    {
+      "value": "practicas",
+      "label": "Prácticas"
+    },
+    {
+      "value": "opiniones",
+      "label": "Opiniones"
+    },
+    {
+      "value": "recursos",
+      "label": "Recursos"
+    },
+    {
+      "value": "cursos",
+      "label": "Cursos"
+    },
+    {
+      "value": "migracion",
+      "label": "Migración"
+    },
+    {
+      "value": "sin-categoria",
+      "label": "Sin categoría"
+    }
+  ]
+}

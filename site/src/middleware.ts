@@ -25,6 +25,7 @@ import { adminGateDecision, UNAUTHENTICATED_REDIRECT } from './lib/adminGate.ts'
 import { injectPaletteHtml, shouldInjectPalette } from './lib/cmsPalette.ts';
 import { injectCollectionFilterHtml } from './lib/cmsCollectionFilter.ts';
 import { injectCollectionSortHtml } from './lib/cmsCollectionSort.ts';
+import { injectThemeHtml } from './lib/cmsTheme.ts';
 import { injectDashboardHtml, withUtf8HtmlHeaders } from './lib/cmsDashboard.ts';
 import { verifyOptionsFromEnv, verifyToken } from './lib/authcore.ts';
 
@@ -65,8 +66,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
         const headers = withUtf8HtmlHeaders(response.headers);
         headers.delete('content-length');
         return new Response(
-          injectCollectionSortHtml(
-            injectCollectionFilterHtml(injectDashboardHtml(injectPaletteHtml(html))),
+          injectThemeHtml(
+            injectCollectionSortHtml(
+              injectCollectionFilterHtml(injectDashboardHtml(injectPaletteHtml(html))),
+            ),
           ),
           {
             status: response.status,

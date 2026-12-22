@@ -21,7 +21,7 @@ export const CMS_DASHBOARD_CSS = `
   display: flex;
   flex-direction: column;
   gap: 14px;
-  color: #1b2733;
+  color: var(--prx-text);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -35,11 +35,11 @@ export const CMS_DASHBOARD_CSS = `
 .prx-dash h2 {
   margin: 0;
   font-size: 20px;
-  color: #12314f;
+  color: var(--prx-heading);
 }
 .prx-dash__sub {
   margin: 3px 0 0;
-  color: #5b6773;
+  color: var(--prx-muted);
   font-size: 13px;
 }
 .prx-dash__status {
@@ -47,13 +47,13 @@ export const CMS_DASHBOARD_CSS = `
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 999px;
-  background: #e8f5ee;
-  color: #17623c;
+  background: var(--prx-status-bg);
+  color: var(--prx-status-text);
   white-space: nowrap;
 }
 .prx-dash__status--err {
-  background: #fdecea;
-  color: #9b1c1c;
+  background: var(--prx-danger-bg);
+  color: var(--prx-danger-text);
 }
 .prx-dash__stats {
   display: grid;
@@ -61,8 +61,8 @@ export const CMS_DASHBOARD_CSS = `
   gap: 10px;
 }
 .prx-dash__stat {
-  background: #ffffff;
-  border: 1px solid #dde3ea;
+  background: var(--prx-surface);
+  border: 1px solid var(--prx-border);
   border-radius: 10px;
   padding: 12px 14px;
 }
@@ -70,34 +70,34 @@ export const CMS_DASHBOARD_CSS = `
   display: block;
   font-size: 25px;
   line-height: 1.15;
-  color: #12314f;
+  color: var(--prx-heading);
 }
 .prx-dash__stat span {
-  color: #5b6773;
+  color: var(--prx-muted);
   font-size: 12px;
 }
 .prx-dash__card {
-  background: #ffffff;
-  border: 1px solid #dde3ea;
+  background: var(--prx-surface);
+  border: 1px solid var(--prx-border);
   border-radius: 10px;
   padding: 12px 14px;
 }
 .prx-dash__commit {
   margin: 0;
-  color: #5b6773;
+  color: var(--prx-muted);
 }
 .prx-dash__commit strong {
-  color: #12314f;
+  color: var(--prx-heading);
 }
 .prx-dash__alert {
-  background: #fff6e5;
-  border: 1px solid #e6c36a;
-  color: #7a5b14;
+  background: var(--prx-warn-bg);
+  border: 1px solid var(--prx-warn-border);
+  color: var(--prx-warn-text);
   border-radius: 10px;
   padding: 12px 14px;
 }
 .prx-dash__alert code {
-  background: rgba(0, 0, 0, 0.06);
+  background: var(--prx-code-bg);
   border-radius: 4px;
   padding: 1px 4px;
 }
@@ -106,7 +106,7 @@ export const CMS_DASHBOARD_CSS = `
   font-size: 12px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #12314f;
+  color: var(--prx-heading);
 }
 .prx-dash__guide {
   display: grid;
@@ -119,22 +119,22 @@ export const CMS_DASHBOARD_CSS = `
 .prx-dash__guide a {
   display: block;
   text-decoration: none;
-  background: #ffffff;
-  border: 1px solid #dde3ea;
+  background: var(--prx-surface);
+  border: 1px solid var(--prx-border);
   border-radius: 10px;
   padding: 10px 12px;
 }
 .prx-dash__guide a:hover {
-  border-color: #c8a24a;
+  border-color: var(--prx-accent);
 }
 .prx-dash__guide strong {
   display: block;
-  color: #12314f;
+  color: var(--prx-heading);
   font-size: 13px;
   margin-bottom: 2px;
 }
 .prx-dash__guide span {
-  color: #5b6773;
+  color: var(--prx-muted);
   font-size: 12px;
 }
 .prx-dash, .prx-dash *, .prx-back { box-sizing: border-box; }

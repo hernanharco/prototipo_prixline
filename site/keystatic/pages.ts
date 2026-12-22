@@ -7,6 +7,7 @@
 // un campo richtext/markdoc, que lo reescribiría.
 import { collection, fields } from '@keystatic/core';
 
+import { categoriesField } from './categoriesField.ts';
 import { isoDateField, persistText, rawHtmlContent, slugKeyField } from './helpers.ts';
 
 export const pages = collection({
@@ -29,6 +30,7 @@ export const pages = collection({
       description: 'Endpoint del que vino la página (opcional en páginas nuevas).',
     }),
     title: persistText('Título', { required: true, description: '' }),
+    categories: categoriesField(),
     // ── Fase 10 (cms-coverage, S2): copy de la página de contacto.
     // Usado SOLO por content/pages/contacto.md (cableado en
     // site/src/pages/contacto/index.astro); el resto de páginas lo

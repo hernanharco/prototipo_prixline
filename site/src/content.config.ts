@@ -20,6 +20,7 @@ const courses = defineCollection({
     // corpus (backfill scripts/apply-families.ts; cobertura fijada por
     // scripts/family-map.test.ts). Lista cerrada = taxonomía única.
     family: z.enum(FAMILIES),
+    categories: z.array(z.string()).default([]),
     sourceUrl: z.string(),
     // Deviation from the task's `z.string()`: verified against real data via
     // @astrojs/markdown-remark parseFrontmatter (js-yaml default schema) that
@@ -56,7 +57,7 @@ const posts = defineCollection({
     // `- 83066696` — that js-yaml parses as numbers, so coerce items to
     // string. Documented deviation from `z.array(z.string())` for
     // originCategories only.
-    categories: z.array(z.string()),
+    categories: z.array(z.string()).default([]),
     originCategories: z.array(z.coerce.string()).optional(),
     excerpt: z.string().optional(),
     // T11: campos de medios editables desde el CMS (regla del usuario: toda
@@ -82,6 +83,7 @@ const pages = defineCollection({
   loader: glob({ base: '../content/pages', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
+    categories: z.array(z.string()).default([]),
     slug: z.string(),
     // S5 (fase prixline-practicas): procedencia opcional en páginas nuevas.
     sourceUrl: z.string().optional(),

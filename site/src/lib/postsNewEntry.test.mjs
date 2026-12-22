@@ -43,10 +43,18 @@ describe('posts: campos de autoría visibles', () => {
     assert.throws(() => schema.slug.validate(parsed, undefined));
   });
 
-  it('categorías es selección múltiple de las 8 categorías limpias', () => {
-    assert.deepEqual(schema.categories.parse(['empleo', 'cursos']), ['empleo', 'cursos']);
-    assert.deepEqual(schema.categories.parse(undefined), []);
-    assert.throws(() => schema.categories.parse(['categoria-inventada']));
+  it('categorías es el campo dinámico compartido por las tres colecciones', () => {
+    for (const name of ['posts', 'courses', 'pages']) {
+      const field = config.collections[name].schema.categories;
+      assert.ok(field, `${name}: falta el campo categories`);
+      assert.deepEqual(field.parse(['empleo', 'cursos']), ['empleo', 'cursos']);
+      assert.deepEqual(field.parse(['categoria-inventada']), ['categoria-inventada']);
+      assert.deepEqual(field.parse(undefined), []);
+      assert.equal(field.serialize([]).value, undefined);
+      assert.deepEqual(field.serialize(['mi-nueva-categoria']).value, ['mi-nueva-categoria']);
+      assert.doesNotThrow(() => field.validate(field.parse(['mi-nueva-categoria'])));
+      assert.throws(() => field.validate(['Con Espacios']));
+    }
   });
 
   it('destacar en portada es un solo campo con none y posiciones 1..6', () => {

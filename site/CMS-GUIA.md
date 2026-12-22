@@ -63,9 +63,12 @@ El sidebar está agrupado como la página:
   Si hay al menos uno destacado, se muestran sólo los destacados en ese orden
   (máx. 6); si no hay ninguno, sigue el automático por fecha.
 - **Formulario de artículo** (crear o modificar): sólo campos de autoría —
-  `Título`, `Slug (URL)`, `Fecha`, `Categorías` (selección múltiple de las 8
-  categorías limpias), `Miniatura`, `Destacar en Últimos artículos
-  (portada)` y `Cuerpo del contenido (HTML)`.
+  `Título`, `Slug (URL)`, `Fecha`, `Categorías` (botón **Administrar
+  categorías**: modal para elegir, agregar o quitar de la lista global,
+  compartida por Entradas del blog, Cursos y Páginas; muestra cuántas
+  entradas usan cada una y no deja quitar las que están en uso),
+  `Miniatura`, `Destacar en Últimos artículos (portada)` y `Cuerpo del
+  contenido (HTML)`.
 - **Extracto**: ya no se muestra en el formulario; el resumen sale del
   `Cuerpo del contenido` (primer párrafo) si la entrada no trae uno guardado.
 - **Metadatos de la migración** (`ID de origen`, `URL de la API`, `URL original`,

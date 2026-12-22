@@ -13,6 +13,7 @@
  */
 import { Buffer } from 'node:buffer';
 
+import { handleCategoriesRequest } from './keystaticCategoriesServer.ts';
 import { isAllowedFilePath, type TreeEntry } from './keystaticContentPaths.ts';
 import {
   GitHubApiError,
@@ -148,6 +149,11 @@ export async function handleKeystaticRequest(
 
   const method = request.method.toUpperCase();
   const joined = params.join('/');
+
+  // Lista global de categorías (modal del campo Categorías) + uso por entrada.
+  if (params[0] === 'categories') {
+    return handleCategoriesRequest(request, store);
+  }
 
   // Resumen para el panel informativo del dashboard (datos reales del repo).
   if (method === 'GET' && joined === 'summary') {

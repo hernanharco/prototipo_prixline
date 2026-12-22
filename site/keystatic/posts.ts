@@ -14,24 +14,8 @@
 // richtext/markdoc, que reescribiría el HTML.
 import { collection, fields } from '@keystatic/core';
 
-import { CLEAN_CATEGORIES } from '../../scripts/category-map.ts';
+import { categoriesField } from './categoriesField.ts';
 import { isoDateField, persistText, rawHtmlContent, slugKeyField } from './helpers.ts';
-
-const CATEGORY_LABELS = {
-  empleo: 'Empleo',
-  formacion: 'Formación',
-  practicas: 'Prácticas',
-  opiniones: 'Opiniones',
-  recursos: 'Recursos',
-  cursos: 'Cursos',
-  migracion: 'Migración',
-  'sin-categoria': 'Sin categoría',
-} as const;
-
-const CATEGORY_OPTIONS = CLEAN_CATEGORIES.map((value) => ({
-  value,
-  label: CATEGORY_LABELS[value],
-}));
 
 const FEATURED_POSITION_OPTIONS = [
   { value: 'none', label: 'No destacar en la portada' },
@@ -62,11 +46,9 @@ export const posts = collection({
     }),
     slug: slugKeyField('Slug (URL)', 'Nombre del archivo y URL: /articulos/<slug>/.'),
     date: isoDateField('Fecha', 'Fecha de publicación (se muestra formateada en la tarjeta).'),
-    categories: fields.multiselect({
+    categories: categoriesField({
       label: 'Categorías',
       description: 'Elegí una o varias; se muestran como chips en la tarjeta.',
-      options: CATEGORY_OPTIONS,
-      defaultValue: [],
     }),
     excerpt: fields.ignored(),
     thumbnail: fields.image({

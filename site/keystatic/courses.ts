@@ -11,6 +11,7 @@ import { collection, fields } from '@keystatic/core';
 // Taxonomía de familias (fase 8): misma fuente que el schema de Astro
 // (site/src/content.config.ts) y la tabla scripts/course-families.ts.
 import { FAMILIES, FAMILY_LABELS } from '../../scripts/family-map.ts';
+import { categoriesField } from './categoriesField.ts';
 import { isoDateField, persistText, rawHtmlContent, slugKeyField } from './helpers.ts';
 
 export const courses = collection({
@@ -34,6 +35,7 @@ export const courses = collection({
       options: FAMILIES.map((family) => ({ value: family, label: FAMILY_LABELS[family] })),
       defaultValue: 'otros',
     }),
+    categories: categoriesField(),
     sourceUrl: persistText('URL de origen', {
       required: true,
       description: 'Curso en el sitio de origen.',
