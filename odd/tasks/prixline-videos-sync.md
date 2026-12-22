@@ -45,22 +45,22 @@ usuario.
 - **T1** (S6, S4) — Módulo puro compartido `site/src/lib/youtubeFeed.ts`
   (parseo, builders, `mergeFeedVideos` que preserva `featuredPosition` y
   fija destacados fuera de la ventana) + `scripts/import-youtube.ts` como
-  envoltorio + tests. — commit: `content: follow-up fix + tests` (a completar)
+  envoltorio + tests. — commit: `8c9a6355`
 - **T2** (S2, S3, S4, S5) — `site/src/lib/homeVideos.ts` (selección 3
   recientes + 3 destacados con relleno) + `YoutubeChannel.astro` lo consume +
-  tests. — commit: (a completar)
+  tests. — commit: `59641b7e`
 - **T3** (S4, S6) — `site/keystatic.config.ts` (campo `featuredPosition` por
   vídeo, metadatos técnicos con `fields.ignored()`) +
   `content/settings/videos.json` con `featuredPosition: "none"` + tests de
-  schema. — commit: (a completar)
+  schema. — commit: `59641b7e`
 - **T4** (S1) — Endpoint `POST /api/youtube-sync` (gate en `adminGate.ts`,
   handler en `site/src/lib/youtubeSyncServer.ts`, commit en GitHub con
-  `commitChanges`) + tests. — commit: (a completar)
+  `commitChanges`) + tests. — commit: `50a896a6`
 - **T5** (S1) — Botón «Sincronizar vídeos ahora» inyectado por middleware en
   `/keystatic/singleton/videos` (`site/src/lib/cmsYoutubeSync.ts`) + tests.
-  — commit: (a completar)
+  — commit: `50a896a6`
 - **T6** (S1, S6) — Docs (`README.md`, `site/CMS-GUIA.md`, `site/env.example`)
-  y verificación completa. — commit: (a completar)
+  y verificación completa. — commit: `024acc44`
 
 ## Log
 
@@ -79,3 +79,19 @@ usuario.
   `featuredPosition` en posts (`site/keystatic/posts.ts`,
   `site/src/lib/featured.ts`). Banda de portada:
   `site/src/components/YoutubeChannel.astro` (`slice(0, 6)`).
+
+- **L3** — Slice 1 (base + docs): `8c9a6355` (T1: módulo compartido +
+  script con fusión + 18 tests) y `024acc44` (T6 docs: README,
+  content/README, CMS-GUIA, `pipeline:youtube`). Slice combinado >400
+  líneas autoradas: el límite de slice se registra acá; los commits de
+  T2-T3, T4-T5 y verificación van como slices separados.
+
+- **L4** — Cierre y verificación: site tests 228/228, scripts tests 143/143,
+  `astro check` 0 errores, `astro build` OK (304 páginas), HTML de portada con
+  6 tarjetas (3 recientes + 3 relleno mientras no haya destacados), ruta
+  `/api/youtube-sync` presente en `.vercel/output` (functions/_render.func).
+  Fix durante verificación: import relativo de `site/src/pages/api/youtube-sync.ts`
+  (`../../lib/...`) que `astro check` detectó. Slices: 8c9a6355+024acc44
+  (base+docs), 59641b7e (portada+CMS), 50a896a6 (sync+botón); cada uno es
+  revisable por separado (el conjunto supera ~400 líneas: elegir forma de
+  entrega al publicar).
