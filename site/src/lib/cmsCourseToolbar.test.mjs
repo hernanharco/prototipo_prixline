@@ -44,7 +44,7 @@ describe('COURSE_TOOLBAR_SCRIPT / CSS', () => {
     for (const text of ['Temarios', 'Objetivos', 'Modalidades', 'Presentación', 'Destinatarios']) {
       assert.ok(COURSE_TOOLBAR_SCRIPT.includes(text), `falta el campo ${text}`);
     }
-    for (const action of ['paragraph', 'bullet', 'tema', 'modulo']) {
+    for (const action of ['paragraph', 'bullet', 'tema', 'modulo', 'unidad']) {
       assert.ok(COURSE_TOOLBAR_SCRIPT.includes(`key: '${action}'`), `falta la acción ${action}`);
     }
     assert.ok(COURSE_TOOLBAR_CSS.includes('.prx-course-toolbar'));

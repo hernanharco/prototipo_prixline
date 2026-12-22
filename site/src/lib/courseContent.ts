@@ -130,6 +130,27 @@ export function parseListItems(raw: string | undefined): string[] {
   return items;
 }
 
+export type CourseSyllabusGroup = {
+  heading: string | null;
+  blocks: Exclude<CourseBlock, { type: 'heading' }>[];
+};
+
+/** Agrupa el temario en bloques por título (LIDERAZGO, MOTIVACION, Tema 1…). */
+export function groupSyllabus(blocks: CourseBlock[]): CourseSyllabusGroup[] {
+  const groups: CourseSyllabusGroup[] = [];
+  let current: CourseSyllabusGroup = { heading: null, blocks: [] };
+  for (const block of blocks) {
+    if (block.type === 'heading') {
+      if (current.heading !== null || current.blocks.length > 0) groups.push(current);
+      current = { heading: block.text, blocks: [] };
+    } else {
+      current.blocks.push(block);
+    }
+  }
+  if (current.heading !== null || current.blocks.length > 0) groups.push(current);
+  return groups;
+}
+
 /** Meta de tarjeta: hasta 3 chips de palabras clave + conteo de temario. */
 export function courseCardMeta(data: CourseContentData): { chips: string[]; itemCount: number } {
   const chips = keywordList(data.keywords).slice(0, 3);

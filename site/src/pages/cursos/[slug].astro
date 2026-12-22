@@ -7,6 +7,7 @@ import { getCollection } from 'astro:content';
 import { decodeEntities } from '../../lib/format';
 import {
   coursePlainText,
+  groupSyllabus,
   keywordList,
   parseListItems,
   parseProse,
@@ -36,7 +37,7 @@ const title = decodeEntities(data.title);
 const modality = (data.modality ?? '').trim();
 const keywords = keywordList(data.keywords);
 const presentation = parseProse(data.description);
-const syllabusBlocks = parseSyllabus(data.syllabus);
+const syllabusGroups = groupSyllabus(parseSyllabus(data.syllabus));
 const audienceBlocks = parseProse(data.audience);
 const objectiveItems = parseListItems(data.objectives);
 const modalityItems = parseListItems(data.modalities);
@@ -118,23 +119,26 @@ const description = clampDescription(coursePlainText(data) || title);
         <div class="course-layout">
           <div class="course-main">
             {
-              syllabusBlocks.length > 0 && (
+              syllabusGroups.length > 0 && (
                 <section class="course-section" id="temarios" aria-labelledby="temarios-title">
                   <h2 class="course-section__title" id="temarios-title">Temarios</h2>
                   <div class="course-syllabus">
-                    {syllabusBlocks.map((block) =>
-                      block.type === 'heading' ? (
-                        <h3>{block.text}</h3>
-                      ) : block.type === 'list' ? (
-                        <ul>
-                          {block.items.map((item) => (
-                            <li>{item}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p>{block.text}</p>
-                      ),
-                    )}
+                    {syllabusGroups.map((group) => (
+                      <div class="course-topic">
+                        {group.heading && <h3>{group.heading}</h3>}
+                        {group.blocks.map((block) =>
+                          block.type === 'list' ? (
+                            <ul>
+                              {block.items.map((item) => (
+                                <li>{item}</li>
+                              ))}
+                            </ul>
+                          ) : (
+                            <p>{block.text}</p>
+                          ),
+                        )}
+                      </div>
+                    ))}
                   </div>
                 </section>
               )

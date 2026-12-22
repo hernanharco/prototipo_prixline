@@ -7,6 +7,7 @@ import { describe, it } from 'node:test';
 import {
   courseCardMeta,
   coursePlainText,
+  groupSyllabus,
   keywordList,
   parseListItems,
   parseProse,
@@ -92,5 +93,20 @@ describe('coursePlainText', () => {
       }),
       'Intro. Online. Uno Dos Seis meses.',
     );
+  });
+});
+
+
+describe('groupSyllabus', () => {
+  it('separa LIDERAZGO y MOTIVACION en bloques independientes', () => {
+    const blocks = parseSyllabus(
+      'LIDERAZGO\n– Uno\n– Dos\n\nMOTIVACION\n– Tres\n– Cuatro',
+    );
+    const groups = groupSyllabus(blocks);
+    assert.equal(groups.length, 2);
+    assert.equal(groups[0].heading, 'LIDERAZGO');
+    assert.deepEqual(groups[0].blocks, [{ type: 'list', items: ['Uno', 'Dos'] }]);
+    assert.equal(groups[1].heading, 'MOTIVACION');
+    assert.deepEqual(groups[1].blocks, [{ type: 'list', items: ['Tres', 'Cuatro'] }]);
   });
 });

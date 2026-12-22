@@ -69,18 +69,19 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
   window.__prxCourseToolbarInstalled = true;
   var BAR_ID = 'prx-course-toolbar';
   var RULES = [
-    { key: 'syllabus', match: 'temarios', label: 'Temarios', actions: ['paragraph', 'bullet', 'tema', 'modulo'] },
-    { key: 'objectives', match: 'objetivos', label: 'Objetivos', actions: ['paragraph', 'bullet'] },
-    { key: 'modalities', match: 'modalidades', label: 'Modalidades y condiciones', actions: ['paragraph', 'bullet'] },
-    { key: 'description', match: 'presentación', label: 'Presentación', actions: ['paragraph'] },
-    { key: 'description2', match: 'presentacion', label: 'Presentación', actions: ['paragraph'] },
-    { key: 'audience', match: 'destinatarios', label: 'Destinatarios', actions: ['paragraph'] }
+    { key: 'syllabus', match: 'temarios', label: 'Temarios' },
+    { key: 'objectives', match: 'objetivos', label: 'Objetivos' },
+    { key: 'modalities', match: 'modalidades', label: 'Modalidades y condiciones' },
+    { key: 'description', match: 'presentación', label: 'Presentación' },
+    { key: 'description2', match: 'presentacion', label: 'Presentación' },
+    { key: 'audience', match: 'destinatarios', label: 'Destinatarios' }
   ];
   var ACTIONS = [
     { key: 'paragraph', label: '¶ Párrafo', title: 'Insertar un párrafo nuevo (línea en blanco)' },
     { key: 'bullet', label: '– Viñeta', title: 'Poner o quitar viñeta a la línea o selección' },
     { key: 'tema', label: 'Tema', title: 'Convertir la línea actual en un título Tema 1:' },
-    { key: 'modulo', label: 'Módulo', title: 'Convertir la línea actual en un título Módulo 1:' }
+    { key: 'modulo', label: 'Módulo', title: 'Convertir la línea actual en un título Módulo 1:' },
+    { key: 'unidad', label: 'Unidad', title: 'Convertir la línea actual en un título Unidad 1:' }
   ];
   var bar = null;
   var active = null;
@@ -144,6 +145,7 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
         else if (action.key === 'bullet') toggleBullet(active);
         else if (action.key === 'tema') insertHeading(active, 'Tema');
         else if (action.key === 'modulo') insertHeading(active, 'Módulo');
+        else if (action.key === 'unidad') insertHeading(active, 'Unidad');
       });
       bar.appendChild(button);
     });
@@ -160,10 +162,7 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
     var label = node.querySelector('[data-prx-toolbar-label]');
     if (label) label.textContent = 'Editando: ' + currentRule.label;
     var buttons = node.querySelectorAll('[data-prx-action]');
-    for (var i = 0; i < buttons.length; i++) {
-      var action = buttons[i].getAttribute('data-prx-action');
-      buttons[i].hidden = currentRule.actions.indexOf(action) === -1;
-    }
+    for (var i = 0; i < buttons.length; i++) buttons[i].hidden = false;
   }
 
   function hideBar() {
@@ -241,10 +240,13 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
 
   function insertHeading(el, name) {
     var bounds = lineBounds(el);
-    var line = bounds.value.slice(bounds.lineStart, bounds.lineEnd);
-    if (/^\\s*(tema|m[oó]dulo|unidad)\\b/i.test(line)) return;
-    var prefix = name + ' 1: ';
-    var nextLine = line.trim() ? prefix + line.replace(/^\\s+/, '') : prefix;
+    var line = bounds.value.slice(bounds.lineStart, bounds.lineEnd).trim();
+    line = line.replace(/^[–•-]\\s*/, '');
+    var existing = /^(?:tema|m[oó]dulo|unidad)\\s*(\\d*)\\s*:\\s*/i.exec(line);
+    var number = existing && existing[1] ? existing[1] : '1';
+    line = line.replace(/^(?:tema|m[oó]dulo|unidad)\\s*\\d*\\s*:\\s*/i, '');
+    line = line.replace(/^[–•-]\\s*/, '').trim();
+    var nextLine = name + ' ' + number + ':' + (line ? ' ' + line : '');
     setValue(
       el,
       bounds.value.slice(0, bounds.lineStart) + nextLine + bounds.value.slice(bounds.lineEnd),

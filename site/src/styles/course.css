@@ -152,18 +152,31 @@
     margin-bottom: 0;
   }
 
-  .course-syllabus h3 {
-    margin: var(--space-5) 0 var(--space-2);
+  .course-syllabus {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .course-topic {
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+  }
+
+  .course-topic h3 {
+    margin: 0 0 var(--space-3);
     font-size: var(--text-lg);
     color: var(--color-navy);
   }
 
-  .course-syllabus h3:first-child {
-    margin-top: 0;
+  .course-topic p {
+    margin: 0 0 var(--space-3);
   }
 
-  .course-syllabus p {
-    margin: 0 0 var(--space-3);
+  .course-topic > :last-child {
+    margin-bottom: 0;
   }
 
   .course-syllabus ul,
