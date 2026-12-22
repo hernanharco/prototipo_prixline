@@ -137,6 +137,8 @@ export async function fetchLatestCommit(
 export interface CommitChanges {
   additions: { path: string; bytes: Uint8Array }[];
   deletions: { path: string }[];
+  /** Mensaje del commit; si falta se usa el mensaje por defecto del admin. */
+  message?: string;
 }
 
 interface RefResponse {
@@ -215,7 +217,9 @@ export async function commitChanges(
       throw new GitHubApiError(502, 'GitHub tree has no sha');
     }
 
-    const message = `content: update via /admin (${additions.length} added, ${deletionPaths.size} deleted)`;
+    const message =
+      changes.message ??
+      `content: update via /admin (${additions.length} added, ${deletionPaths.size} deleted)`;
     const newCommit = await requestJson<ShaResponse>(options, 'POST', '/git/commits', {
       message,
       tree: newTree.sha,

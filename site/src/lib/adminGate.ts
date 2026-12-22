@@ -41,5 +41,8 @@ export function adminGateDecision(pathname: string): AdminGateDecision {
   // API de Keystatic (inyectada por @keystatic/astro).
   if (under(path, '/api/keystatic')) return 'api';
 
+  // Disparo manual de la sync de vídeos (T4): misma respuesta 401 JSON.
+  if (under(path, '/api/youtube-sync')) return 'api';
+
   return 'public';
 }

@@ -45,6 +45,13 @@ describe('adminGateDecision — rutas protegidas del admin (T3)', () => {
     assert.equal(adminGateDecision('/api/keystatic/update'), 'api');
   });
 
+  it('protege el endpoint manual de sincronización de vídeos (T4)', () => {
+    assert.equal(adminGateDecision('/api/youtube-sync'), 'api');
+    assert.equal(adminGateDecision('/api/youtube-sync/'), 'api');
+    assert.equal(adminGateDecision('/api/youtube-sync?force=1'), 'api');
+    assert.equal(adminGateDecision('/api/youtube-syncx'), 'public');
+  });
+
   it('no confunde prefijos parecidos con rutas protegidas', () => {
     for (const path of ['/administrator', '/adminx', '/keystaticx', '/api/keystaticx', '/api/other', '/v1/admin']) {
       assert.equal(adminGateDecision(path), 'public', path);
