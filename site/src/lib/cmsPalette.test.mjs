@@ -59,4 +59,10 @@ describe('injectPaletteHtml (inyección de la paleta del CMS)', () => {
       'regla de ocultado de la fila del selector de rama',
     );
   });
+
+  it('acota el estilo navy al sidebar real y no al breadcrumb', () => {
+    const out = injectPaletteHtml('<html><head></head><body></body></html>');
+    assert.match(out, /nav:has\(a\[href="\/keystatic"\]\)/, 'sidebar acotado por link al Panel');
+    assert.match(out, /header nav \{[^}]*background-color: transparent !important;/s, 'breadcrumb sin fondo navy');
+  });
 });

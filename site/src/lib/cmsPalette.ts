@@ -93,25 +93,43 @@ body {
   color: var(--prx-text) !important;
 }
 
-/* Sidebar: navy profundo con texto claro, acentos en oro. */
-nav {
+/* Sidebar: navy profundo con texto claro, acentos en oro. Se acota al
+   sidebar real (contiene el enlace al Panel /keystatic) para NO pintar de
+   navy los <nav> de breadcrumbs de las fichas. */
+:is(nav:has(a[href="/keystatic"]), nav:has(a[href="/keystatic/"])) {
   background-color: var(--prx-nav-bg) !important;
   border-right-color: var(--prx-nav-border) !important;
 }
-nav a,
-nav button,
-nav [role="link"] {
+:is(nav:has(a[href="/keystatic"]), nav:has(a[href="/keystatic/"])) a,
+:is(nav:has(a[href="/keystatic"]), nav:has(a[href="/keystatic/"])) button,
+:is(nav:has(a[href="/keystatic"]), nav:has(a[href="/keystatic/"])) [role="link"] {
   color: var(--prx-nav-text) !important;
 }
-nav a:hover,
-nav button:hover {
+:is(nav:has(a[href="/keystatic"]), nav:has(a[href="/keystatic/"])) a:hover,
+:is(nav:has(a[href="/keystatic"]), nav:has(a[href="/keystatic/"])) button:hover {
   color: #ffffff !important;
 }
 /* Item activo (aria-current) en oro — el gancho estable del bundle. */
-nav a[aria-current],
-nav [aria-current] {
+:is(nav:has(a[href="/keystatic"]), nav:has(a[href="/keystatic/"])) a[aria-current],
+:is(nav:has(a[href="/keystatic"]), nav:has(a[href="/keystatic/"])) [aria-current] {
   color: var(--prx-nav-active) !important;
   box-shadow: inset 3px 0 0 0 var(--prx-accent);
+}
+
+/* Breadcrumbs (PageHeader): superficie del header, sin fondo navy. */
+header nav {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+header nav a,
+header nav [role="link"],
+header nav li,
+header nav li span {
+  color: var(--prx-heading) !important;
+}
+header nav [aria-current] {
+  color: var(--prx-muted) !important;
+  box-shadow: none !important;
 }
 
 /* Barra superior si el DOM la expone como <header>. */
