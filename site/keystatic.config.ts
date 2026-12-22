@@ -148,18 +148,15 @@ export default config({
       path: 'content/settings/videos',
       format: 'json',
       schema: {
-        channelId: fields.text({
-          label: 'ID del canal de YouTube',
-          description: 'De aquí se sincronizan los vídeos.',
-        }),
-        sourceUrl: fields.text({
-          label: 'URL de origen',
-          description: 'Canal en YouTube.',
-        }),
-        fetchedAt: fields.text({
-          label: 'Sincronizado el',
-          description: 'Última sincronización (ISO 8601).',
-        }),
+        // Metadatos CALCULADOS por la sincronización (CLI
+        // scripts/import-youtube.ts y endpoint /api/youtube-sync): en el
+        // CMS quedan ocultos pero se preservan al guardar. Labels previos:
+        // channelId «ID del canal de YouTube — de aquí se sincronizan los
+        // vídeos», sourceUrl «URL de origen — canal en YouTube» y fetchedAt
+        // «Sincronizado el — última sincronización (ISO 8601)».
+        channelId: fields.ignored(),
+        sourceUrl: fields.ignored(),
+        fetchedAt: fields.ignored(),
         videos: fields.array(
           fields.object(
             {
@@ -179,6 +176,18 @@ export default config({
               url: fields.text({
                 label: 'URL',
                 description: 'Enlace al vídeo.',
+              }),
+              featuredPosition: fields.select({
+                label: 'Destacar en la portada',
+                description:
+                  'Elegí una posición fija en la fila inferior de la portada. Si no hay suficientes destacados, los huecos se completan con los siguientes vídeos más recientes.',
+                options: [
+                  { value: 'none', label: 'No destacar en la portada' },
+                  { value: '1', label: '1º destacado (portada)' },
+                  { value: '2', label: '2º destacado (portada)' },
+                  { value: '3', label: '3º destacado (portada)' },
+                ],
+                defaultValue: 'none',
               }),
             },
             { label: 'Vídeo' },
