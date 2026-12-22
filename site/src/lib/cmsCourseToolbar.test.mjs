@@ -38,6 +38,9 @@ describe('COURSE_TOOLBAR_SCRIPT / CSS', () => {
     assert.ok(COURSE_TOOLBAR_SCRIPT.includes('aria-labelledby'));
     assert.ok(COURSE_TOOLBAR_SCRIPT.includes('TEXTAREA'));
     assert.ok(COURSE_TOOLBAR_SCRIPT.includes('HTMLTextAreaElement'));
+    assert.ok(COURSE_TOOLBAR_SCRIPT.includes('prx-course-toolbar__icons'));
+    assert.ok(COURSE_TOOLBAR_SCRIPT.includes('✅'));
+    assert.ok(COURSE_TOOLBAR_SCRIPT.includes('🎯'));
   });
 
   it('cubre los campos de Cursos y sus acciones de texto', () => {
@@ -48,6 +51,8 @@ describe('COURSE_TOOLBAR_SCRIPT / CSS', () => {
       assert.ok(COURSE_TOOLBAR_SCRIPT.includes(`key: '${action}'`), `falta la acción ${action}`);
     }
     assert.ok(COURSE_TOOLBAR_CSS.includes('.prx-course-toolbar'));
+    assert.ok(COURSE_TOOLBAR_SCRIPT.includes('Icono'));
+    assert.ok(COURSE_TOOLBAR_CSS.includes('.prx-course-toolbar__icons'));
     assert.ok(COURSE_TOOLBAR_CSS.includes('position: fixed'));
   });
 });

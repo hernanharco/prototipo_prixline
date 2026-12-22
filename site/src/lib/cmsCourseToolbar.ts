@@ -10,6 +10,8 @@
  * con – se muestran como viñetas; Tema/Módulo/Unidad como títulos).
  */
 
+import { EDITOR_ICON_CHOICES } from './editorIcons.ts';
+
 export const COURSE_TOOLBAR_STYLE_ID = 'prixline-cms-course-toolbar-style';
 export const COURSE_TOOLBAR_SCRIPT_ID = 'prixline-cms-course-toolbar';
 
@@ -56,6 +58,28 @@ export const COURSE_TOOLBAR_CSS = `
 .prx-course-toolbar button:hover {
   border-color: var(--prx-accent, #c8a24a);
 }
+.prx-course-toolbar__icons {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--prx-border-strong, #cfd6df);
+  border-radius: 10px;
+  background: var(--prx-surface, #ffffff);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+.prx-course-toolbar__icons[hidden] {
+  display: none !important;
+}
+.prx-course-toolbar__icons button {
+  padding: 4px 6px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.2;
+}
 @media (max-width: 720px) {
   .prx-course-toolbar {
     right: 10px;
@@ -68,6 +92,7 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
   if (window.__prxCourseToolbarInstalled) return;
   window.__prxCourseToolbarInstalled = true;
   var BAR_ID = 'prx-course-toolbar';
+  var ICONS = ${JSON.stringify(EDITOR_ICON_CHOICES)};
   var RULES = [
     { key: 'syllabus', match: 'temarios', label: 'Temarios' },
     { key: 'objectives', match: 'objetivos', label: 'Objetivos' },
@@ -84,6 +109,7 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
     { key: 'unidad', label: 'Unidad', title: 'Convertir la línea actual en un título Unidad 1:' }
   ];
   var bar = null;
+  var iconsPanel = null;
   var active = null;
   var rule = null;
 
@@ -149,15 +175,47 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
       });
       bar.appendChild(button);
     });
+    var iconsButton = document.createElement('button');
+    iconsButton.type = 'button';
+    iconsButton.textContent = 'Icono';
+    iconsButton.title = 'Insertar un icono o emoji';
+    iconsButton.setAttribute('aria-label', 'Insertar un icono o emoji');
+    iconsButton.addEventListener('click', toggleIcons);
+    bar.appendChild(iconsButton);
+    iconsPanel = document.createElement('div');
+    iconsPanel.className = 'prx-course-toolbar__icons';
+    iconsPanel.hidden = true;
+    iconsPanel.setAttribute('role', 'group');
+    iconsPanel.setAttribute('aria-label', 'Iconos para insertar');
+    ICONS.forEach(function (icon) {
+      var iconButton = document.createElement('button');
+      iconButton.type = 'button';
+      iconButton.textContent = icon;
+      iconButton.title = 'Insertar ' + icon;
+      iconButton.setAttribute('aria-label', 'Insertar icono ' + icon);
+      iconButton.addEventListener('click', function () {
+        if (!active || !document.body.contains(active)) return;
+        insertText(active, icon);
+        iconsPanel.hidden = true;
+      });
+      iconsPanel.appendChild(iconButton);
+    });
+    bar.appendChild(iconsPanel);
     bar.addEventListener('mousedown', function (event) { event.preventDefault(); });
     document.body.appendChild(bar);
     return bar;
+  }
+
+  function toggleIcons() {
+    if (!iconsPanel) return;
+    iconsPanel.hidden = !iconsPanel.hidden;
   }
 
   function showBar(el, currentRule) {
     active = el;
     rule = currentRule;
     var node = ensureBar();
+    if (iconsPanel && active !== el) iconsPanel.hidden = true;
     node.hidden = false;
     var label = node.querySelector('[data-prx-toolbar-label]');
     if (label) label.textContent = 'Editando: ' + currentRule.label;
@@ -169,6 +227,7 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
     active = null;
     rule = null;
     if (bar) bar.hidden = true;
+    if (iconsPanel) iconsPanel.hidden = true;
   }
 
   function setValue(el, next, start, end) {
@@ -197,6 +256,10 @@ export const COURSE_TOOLBAR_SCRIPT = `(function () {
     var cursor = typeof start === 'number' ? start : from + text.length;
     var cursorEnd = typeof end === 'number' ? end : cursor;
     setValue(el, next, cursor, cursorEnd);
+  }
+
+  function insertText(el, text) {
+    replaceRange(el, text);
   }
 
   function insertParagraph(el) {

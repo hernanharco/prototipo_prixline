@@ -15,7 +15,7 @@ export const pages = collection({
   path: 'content/pages/*',
   // S2 (fase prixline-cms-ux): lista escaneable + botón "Ver en la web"
   // (las páginas viven en la raíz: /contacto, /practicas, …).
-  columns: ['title', 'slug'],
+  columns: ['title'],
   previewUrl: '/{slug}',
   slugField: 'slug',
   format: { contentField: 'content' },

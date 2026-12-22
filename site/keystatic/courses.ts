@@ -17,7 +17,7 @@ export const courses = collection({
   label: 'Cursos',
   path: 'content/courses/*',
   // S2 (fase prixline-cms-ux): lista escaneable + botón "Ver en la web".
-  columns: ['title', 'family', 'slug'],
+  columns: ['title', 'family'],
   previewUrl: '/cursos/{slug}',
   slugField: 'slug',
   format: { contentField: 'content' },

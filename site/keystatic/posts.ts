@@ -31,7 +31,7 @@ export const posts = collection({
   label: 'Entradas del blog',
   path: 'content/posts/*',
   // S2 (fase prixline-cms-ux): lista escaneable + botón "Ver en la web".
-  columns: ['title', 'date', 'slug'],
+  columns: ['title', 'date'],
   previewUrl: '/articulos/{slug}',
   // El slug vive en el nombre de archivo Y en el frontmatter: `slugKeyField`
   // serializa serializeWithSlug(...).value para que la clave NO desaparezca al

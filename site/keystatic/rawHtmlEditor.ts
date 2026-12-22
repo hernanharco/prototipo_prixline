@@ -14,7 +14,10 @@
  */
 import { createElement, useEffect, useRef, useState } from 'react';
 
+import { EDITOR_ICON_CHOICES } from '../src/lib/editorIcons.ts';
 import { escapeHtml, plainTextToParagraphHtml, youtubeEmbedHtml } from '../src/lib/richText.ts';
+
+export { EDITOR_ICON_CHOICES } from '../src/lib/editorIcons.ts';
 
 type EditorProps = {
   value: string | null;
@@ -30,32 +33,6 @@ export const EDITOR_LABELS = {
   subheading: 'Subtítulo',
   icons: 'Icono',
 } as const;
-
-// Iconos más usados en los artículos (✅ 182 usos en el corpus) más los
-// habituales para resaltar ideas, avisos y pasos. Cualquier otro emoji se
-// puede escribir o pegar directamente en el cuerpo.
-export const EDITOR_ICON_CHOICES = [
-  '✅',
-  '❌',
-  '🎯',
-  '👉',
-  '👍',
-  '⭐',
-  '🔥',
-  '💡',
-  '⚠️',
-  '📌',
-  '📝',
-  '📚',
-  '💼',
-  '🎓',
-  '💰',
-  '📅',
-  '🚀',
-  '🧭',
-  '🔎',
-  '🎥',
-] as const;
 
 function toolButton(
   label: string,

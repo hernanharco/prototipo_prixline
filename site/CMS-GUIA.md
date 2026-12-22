@@ -107,7 +107,7 @@ apoyo`, `Texto del botón`).
   `Modalidades y condiciones` (campos de texto separados; la ficha pública
   muestra la modalidad en un recuadro propio y el resto en secciones). Al
   enfocar un campo multilínea aparece una **barra contextual única** con todas las opciones
-  (Párrafo, Viñeta, Tema, Módulo, Unidad) para escribir sin repetir herramientas
+  (Párrafo, Viñeta, Tema, Módulo, Unidad e Icono con paleta de emojis) para escribir sin repetir herramientas
   en cada textarea.
   `URL de origen` y `Extraído el` son opcionales para cursos nuevos.
 - **Páginas** (`/collection/pages`): `practicas` y `contacto` (campos `page`,
