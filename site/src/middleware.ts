@@ -23,6 +23,7 @@ import { getSecret } from 'astro:env/server';
 
 import { adminGateDecision, UNAUTHENTICATED_REDIRECT } from './lib/adminGate.ts';
 import { injectPaletteHtml, shouldInjectPalette } from './lib/cmsPalette.ts';
+import { injectCollectionFilterHtml } from './lib/cmsCollectionFilter.ts';
 import { injectDashboardHtml, withUtf8HtmlHeaders } from './lib/cmsDashboard.ts';
 import { verifyOptionsFromEnv, verifyToken } from './lib/authcore.ts';
 
@@ -62,11 +63,14 @@ export const onRequest = defineMiddleware(async (context, next) => {
         const html = await response.text();
         const headers = withUtf8HtmlHeaders(response.headers);
         headers.delete('content-length');
-        return new Response(injectDashboardHtml(injectPaletteHtml(html)), {
-          status: response.status,
-          statusText: response.statusText,
-          headers,
-        });
+        return new Response(
+          injectCollectionFilterHtml(injectDashboardHtml(injectPaletteHtml(html))),
+          {
+            status: response.status,
+            statusText: response.statusText,
+            headers,
+          },
+        );
       }
       return response;
     } catch (err) {
