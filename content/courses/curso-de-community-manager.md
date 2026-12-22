@@ -24,8 +24,8 @@ description: |-
   15. Las licencias en la red
   16. Cómo medir y evaluar los resultados en base a indicadores clave
   17. Definición e identificación de las diferentes comunidades
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

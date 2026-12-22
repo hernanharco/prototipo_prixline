@@ -48,8 +48,8 @@ syllabus: |-
   3. Instrumentos y productos utilizados.
   4. La ropa de protección.
   5. Cronología del aseo funerario.
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

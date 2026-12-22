@@ -10,8 +10,8 @@ description: |-
   como a todas aquellas personas que quieran dominar lo aspectos más elementales,
   prácticos y sólidos para conocer, interpretar o gestionar los aspectos
   financieros más relevantes de una empresa.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

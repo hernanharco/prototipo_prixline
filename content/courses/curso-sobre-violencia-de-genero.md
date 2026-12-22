@@ -24,8 +24,8 @@ syllabus: |-
   – Otras manifestaciones de violencia de género
   – Legislación sobre la violencia de género
   – Prevención de la violencia de género
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

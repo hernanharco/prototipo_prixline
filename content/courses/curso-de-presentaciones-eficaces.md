@@ -10,8 +10,8 @@ description: |-
   puesto en la empresa. Éste curso le aporta los conocimiento básicos, técnicas, qué material
   le conviene utilizar en cada caso, cómo organizar la presentación y cómo transmitir el mensaje
   al completo y de forma sencilla y cómo prepararse usted, tanto mental como emocionalmente.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

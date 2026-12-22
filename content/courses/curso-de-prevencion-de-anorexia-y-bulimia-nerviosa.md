@@ -26,8 +26,8 @@ syllabus: |-
   – Diagnóstico diferencial de la bulimia nerviosa.
   – Tratamiento psicofarmacológico de la bulimia nerviosa.
   – Prevención, pronostico y calidad de vida de la anorexia y bulimia…
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

@@ -14,8 +14,8 @@ syllabus: |-
   – Medidas a tomar en estas situaciones de emergencia
   – Primeros auxilios
   – Utensilios de salvamento…
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

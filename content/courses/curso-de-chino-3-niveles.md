@@ -9,8 +9,8 @@ description: |-
   programa educativo dominará la pronunciación, la lectura, la escritura, la
   expresión oral y la autocorrección del chino mandarín.
   Un curso que se inicia desde el nivel más básico al más complejo.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

@@ -10,6 +10,7 @@ export type CourseContentData = {
   syllabus?: string;
   audience?: string;
   objectives?: string;
+  modality?: string;
   modalities?: string;
 };
 
@@ -141,7 +142,7 @@ export function courseCardMeta(data: CourseContentData): { chips: string[]; item
 
 /** Texto plano del curso para meta description. */
 export function coursePlainText(data: CourseContentData): string {
-  return [data.description, data.syllabus, data.audience, data.objectives, data.modalities]
+  return [data.description, data.modality, data.syllabus, data.audience, data.objectives, data.modalities]
     .filter(Boolean)
     .join(' ')
     .replace(/[–•]/g, ' ')

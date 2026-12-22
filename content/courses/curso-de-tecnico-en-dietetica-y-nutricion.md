@@ -19,8 +19,8 @@ syllabus: |-
   – Dietas adaptadas a pacientes con diferentes patologías
   – Fundamentos y técnicas de valoración nutricional
   – Técnicas para la elaboración de dietas
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

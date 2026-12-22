@@ -8,8 +8,8 @@ keywords: credito, bancos, riesgos, entidad financiera,
 description: |-
   Análisis, evaluación, gestión y control del riesgo de la banca de empresa, con
   especialización en el segmento PYMES.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

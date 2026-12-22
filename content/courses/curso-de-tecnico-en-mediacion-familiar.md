@@ -138,9 +138,8 @@ objectives: |-
   8. Análisis de los bienes
   9. Valoración de los bienes
   10. Reparto de bienes
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
-
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

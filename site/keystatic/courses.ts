@@ -58,9 +58,12 @@ export const courses = collection({
       multiline: true,
       description: 'Objetivos del curso (una línea por objetivo).',
     }),
-    modalities: persistText('Modalidades', {
+    modality: persistText('Modalidad', {
+      description: 'Forma de cursada (por ejemplo: A distancia, OnLine).',
+    }),
+    modalities: persistText('Modalidades y condiciones', {
       multiline: true,
-      description: 'Modalidades, duración, evaluación y condiciones.',
+      description: 'Duración, oportunidades de examen, diploma, tutorías y otras condiciones.',
     }),
     content: hiddenContent(),
   },

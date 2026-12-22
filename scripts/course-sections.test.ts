@@ -48,9 +48,10 @@ describe('splitCourseBody', () => {
     assert.match(sections.syllabus, /– ¿Que es el liderazgo\?/);
     assert.match(sections.audience, /Jefes de equipos/);
     assert.match(sections.objectives, /Desarrollar habilidades/);
-    assert.match(sections.modalities, /^A distancia, OnLine\./);
-    assert.match(sections.modalities, /Seis meses prorrogables/);
+    assert.equal(sections.modality, 'A distancia, OnLine.');
+    assert.match(sections.modalities, /^Seis meses prorrogables/);
     assert.doesNotMatch(sections.syllabus, /Modalidades/);
+    assert.doesNotMatch(sections.modalities, /^A distancia/);
   });
 
   it('sin etiquetas: la primera viñeta o Tema inicia Temarios', () => {
@@ -60,7 +61,8 @@ describe('splitCourseBody', () => {
     assert.equal(sections.keywords, 'clave uno, clave dos');
     assert.equal(sections.description, 'Presentación breve.');
     assert.match(sections.syllabus, /– Primer punto/);
-    assert.equal(sections.modalities, 'Online.');
+    assert.equal(sections.modality, 'Online.');
+    assert.equal(sections.modalities, '');
     assert.equal(sections.audience, '');
     assert.equal(sections.objectives, '');
   });
@@ -70,7 +72,8 @@ describe('splitCourseBody', () => {
       '# CURSO X\n\n– Último temaModalidades: A distancia.\nSeis meses.\n',
     );
     assert.match(sections.syllabus, /Último tema$/);
-    assert.match(sections.modalities, /^A distancia\./);
+    assert.equal(sections.modality, 'A distancia.');
+    assert.equal(sections.modalities, 'Seis meses.');
   });
 
   it('conserva todas las líneas no marcadoras en algún campo', () => {
@@ -81,6 +84,7 @@ describe('splitCourseBody', () => {
       sections.syllabus,
       sections.audience,
       sections.objectives,
+      sections.modality,
       sections.modalities,
     ].join('\n');
     for (const line of [

@@ -115,11 +115,12 @@ export const COLLECTION_FILTER_SCRIPT = `(function () {
     setSaved(collection, target.value || '');
   }, true);
 
-  // La X del buscador limpia el estado sin disparar un input nativo.
+  // La X del buscador es un <div role="button"> (ClearButton con
+  // preventFocus), no un <button>; limpia el estado sin input nativo.
   document.addEventListener('click', function (event) {
     var target = event && event.target;
     if (!target || typeof target.closest !== 'function') return;
-    if (!target.closest('[role="search"] button')) return;
+    if (!target.closest('[role="search"] button, [role="search"] [role="button"]')) return;
     var collection = readCollection();
     if (!collection) return;
     setSaved(collection, '');

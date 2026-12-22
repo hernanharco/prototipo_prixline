@@ -13,8 +13,8 @@ description: |-
   como el direct costing, el calculo del coste standard, los sistemas de costes
   ABC, etc. Todods ellos imprescindibles para llevar la contabilidad de la forma
   mas fiel y eficaz.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

@@ -15,8 +15,8 @@ syllabus: |-
   – Psicología de los ancianos
   – El/La monitor/a de mantenimiento de la 3ª edad
   – Actividad física en la 3ª edad
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

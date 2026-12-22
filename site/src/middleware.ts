@@ -24,6 +24,7 @@ import { getSecret } from 'astro:env/server';
 import { adminGateDecision, UNAUTHENTICATED_REDIRECT } from './lib/adminGate.ts';
 import { injectPaletteHtml, shouldInjectPalette } from './lib/cmsPalette.ts';
 import { injectCollectionFilterHtml } from './lib/cmsCollectionFilter.ts';
+import { injectCourseToolbarHtml } from './lib/cmsCourseToolbar.ts';
 import { injectCollectionSortHtml } from './lib/cmsCollectionSort.ts';
 import { injectThemeHtml } from './lib/cmsTheme.ts';
 import { injectDashboardHtml, withUtf8HtmlHeaders } from './lib/cmsDashboard.ts';
@@ -67,8 +68,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
         headers.delete('content-length');
         return new Response(
           injectThemeHtml(
-            injectCollectionSortHtml(
-              injectCollectionFilterHtml(injectDashboardHtml(injectPaletteHtml(html))),
+            injectCourseToolbarHtml(
+              injectCollectionSortHtml(
+                injectCollectionFilterHtml(injectDashboardHtml(injectPaletteHtml(html))),
+              ),
             ),
           ),
           {

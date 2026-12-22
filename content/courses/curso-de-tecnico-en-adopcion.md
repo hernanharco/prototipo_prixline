@@ -16,8 +16,8 @@ syllabus: |-
   – Aceptación del niño adoptado
   – Favorecer el aprendizaje a partir de los organizadores del desarrollo
   – El duelo del niño adoptado
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

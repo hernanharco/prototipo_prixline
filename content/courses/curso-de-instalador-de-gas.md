@@ -14,8 +14,8 @@ syllabus: |-
   – Elementos de las instalaciones
   – Conocimientos generales
   – Normativa
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.
@@ -24,10 +24,8 @@ modalities: |-
   Posibilidad de ampliar el temario de forma gratuita para profundizar conocimientos.
   Plataforma E-Learning interactiva de tutorías personalizada.
   Pinche aquí para ampliar información sin ningún compromiso.
-
   TÉCNICO EN INSTALACIONES DE ENERGIA SOLAR
   energía, renovable, sostenibilidad, solar, fotovoltaica, electricidad
-
   Este curso formará al alumno en los siguientes aspectos:
   – La energía solar
   – Plan de Fomento: área solar fotovoltaica

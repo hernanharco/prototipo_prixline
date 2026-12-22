@@ -25,8 +25,8 @@ objectives: |-
   grandes empresas a nivel mundial
   2. Contribuir al respeto al medio ambiente
   3. Proporcionar un análisis detallado y comentado de los requisitos de la norma ISO 14001
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

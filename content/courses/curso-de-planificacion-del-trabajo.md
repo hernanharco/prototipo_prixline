@@ -12,8 +12,8 @@ description: |-
   trabajo. Se contemplan los modelos existentes, la organización de proyectos las
   técnicas de planificación, la definición de objetivos así como la planificación
   de recursos y la delegación como aspectos principales.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

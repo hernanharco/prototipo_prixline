@@ -19,8 +19,8 @@ syllabus: |-
   – El sistema de E/S de C
   – Herencia y funciones virtuales
   – Las plantillas (templates) y el tratamiento de excepciones
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

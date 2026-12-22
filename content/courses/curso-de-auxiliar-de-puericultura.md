@@ -13,8 +13,8 @@ syllabus: |-
   – Embarazo, el parto y las fases anterior y posterior a éste
   – Infecciones y enfermedades que puede padecer el niño
   – Normas de prevención e higiene y una serie de apartados dedicados a la alimentación infantil…
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

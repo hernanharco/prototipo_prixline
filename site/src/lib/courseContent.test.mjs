@@ -84,8 +84,13 @@ describe('parseListItems', () => {
 describe('coursePlainText', () => {
   it('arma la descripción plana desde los campos estructurados', () => {
     assert.equal(
-      coursePlainText({ description: 'Intro.', syllabus: '– Uno\n– Dos', modalities: 'Online.' }),
-      'Intro. Uno Dos Online.',
+      coursePlainText({
+        description: 'Intro.',
+        modality: 'Online.',
+        syllabus: '– Uno\n– Dos',
+        modalities: 'Seis meses.',
+      }),
+      'Intro. Online. Uno Dos Seis meses.',
     );
   });
 });

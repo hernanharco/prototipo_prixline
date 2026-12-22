@@ -9,8 +9,8 @@ description: |-
   Cualquier trabajo de planificación requiere unas buenas previsiones. Sin embargo, no siempre
   es sencillo debido a la dificultad que supone su realización. En este curso encontrará los conceptos,
   criterios y métodos de forma sintetizada y de fácil comprensión.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

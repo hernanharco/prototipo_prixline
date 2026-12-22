@@ -9,8 +9,8 @@ description: |-
   La liquidez y su gestión en la empresa son factores de máxima importancia. Con
   este curso podrían tanto usted como sus colaboradores más próximos, asegurarse
   una buena gestión con criterios claros y de fácil aplicación.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

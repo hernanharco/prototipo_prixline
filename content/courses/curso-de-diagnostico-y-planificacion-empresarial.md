@@ -9,8 +9,8 @@ description: |-
   La planificación es el primer reto ante el que se encuentran todos los responsables y
   organizaciones en situaciones de cambio. Con este curso dominará sus conceptos y aplicaciones,
   desde el diagnóstico de la empresa, hasta las previsiones, gestión de los proyectos, etc.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

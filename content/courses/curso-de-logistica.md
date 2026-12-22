@@ -19,8 +19,8 @@ syllabus: |-
   – Plan estratégico sobre la implantación de un sistema de informatico
   – Reingeniería y los Sizing: Downsizing – Rightsizing
   – OUTSOURCING: Una herramienta importante en el mundo empresarial
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

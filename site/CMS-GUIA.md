@@ -103,8 +103,12 @@ apoyo`, `Texto del botón`).
   **Administrar familias**: modal con la lista global, cuántos cursos usa cada
   una, alta/baja y bloqueo al quitar una familia en uso), `Categorías`
   (misma lista global que el blog y las páginas), `Palabras clave`,
-  `Presentación`, `Temarios`, `Destinatarios`, `Objetivos` y `Modalidades`
-  (campos de texto separados; la ficha pública los muestra en secciones).
+  `Presentación`, `Temarios`, `Destinatarios`, `Objetivos`, `Modalidad` y
+  `Modalidades y condiciones` (campos de texto separados; la ficha pública
+  muestra la modalidad en un recuadro propio y el resto en secciones). Al
+  enfocar un campo multilínea aparece una **barra contextual única** (Párrafo,
+  Viñeta, Tema/Módulo según el campo) para escribir sin repetir herramientas
+  en cada textarea.
   `URL de origen` y `Extraído el` son opcionales para cursos nuevos.
 - **Páginas** (`/collection/pages`): `practicas` y `contacto` (campos `page`,
   `contact`, `homePreview`), con la misma lista de `Categorías`; `Extraído el`

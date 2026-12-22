@@ -13,8 +13,8 @@ objectives: |-
   permitirá mantener conversaciones con gran fluidez.
   Cubre todos los perfiles de conocimiento de inglés, desde el
   más elemental hasta el más avanzado.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

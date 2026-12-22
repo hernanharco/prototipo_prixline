@@ -24,8 +24,8 @@ description: |-
   del empleado con los de la empresa de tal forma que se pueda tener personal
   acoplado, motivado y así alcanzar una mayor productividad a menor precio
   y con menor rotación del personal.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

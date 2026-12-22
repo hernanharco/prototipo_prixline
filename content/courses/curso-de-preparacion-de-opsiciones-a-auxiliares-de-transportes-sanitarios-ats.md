@@ -27,8 +27,8 @@ syllabus: |-
   – Concepto de urgencias, emergencias, catástrofes y siniestros
   – Conocimientos básicos en siniestros NBQ y transporte de mercancías peligrosas.
   – Conducción de emergencia
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

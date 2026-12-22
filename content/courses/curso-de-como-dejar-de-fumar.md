@@ -14,8 +14,8 @@ syllabus: |-
   – Reconocer la adicción
   – Evitar la adicción con métodos alternativos
   – Psicología…
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tutor personalizado para consultas por mail o por la plataforma de tutorías.
   Posibilidad de ampliar el temario de forma gratuita para profundizar conocimientos.

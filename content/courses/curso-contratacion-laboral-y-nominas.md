@@ -20,8 +20,8 @@ syllabus: |-
   – Nóminas
   – Realización de supuestos prácticos aplicando los diferentes conceptos que
   puede incluir una nómina
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

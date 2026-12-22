@@ -9,8 +9,8 @@ description: |-
   La negociación es una de las teareas básicas de todo responsable de gestión, sin embargo,
   aplicar métodos y criterios fáciles y útiles no resulta siempre sencillo. Este es el
   objetivo de este curso.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

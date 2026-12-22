@@ -10,8 +10,8 @@ description: |-
   Hoy, todas las empresas asumen que es toda la organización la que debe pensar estratégicamente.
   Para ello es necesario conocer sus principios y aplicación de forma clara y práctica.
   Es lo que encontrará en este curso.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

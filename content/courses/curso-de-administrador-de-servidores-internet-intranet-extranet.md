@@ -15,8 +15,8 @@ syllabus: |-
   Con este curso aprenderá mas acerca de los diferentes servidores así como las
   teorías de redes y comunicaciones que habitualmente acompañan el mundo
   informático.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

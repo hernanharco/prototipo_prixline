@@ -24,8 +24,8 @@ syllabus: |-
   – Leer y comprender
   – Leer con más velocidad
   – Técnicas de análisis…
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

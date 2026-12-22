@@ -20,8 +20,8 @@ syllabus: |-
 objectives: |-
   Este curso le aportará la formación necesaria para desenvolverse en esta aplicación.
   Dirigido: A licenciados, diplomados y técnicos en informática, telecomunicaciones, industriales, matemáticas, físicas … y en general para quien quiera formarse.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

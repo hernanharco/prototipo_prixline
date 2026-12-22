@@ -21,8 +21,8 @@ syllabus: |-
   errores más comunes (ritmo, fundamentos y shape) Enlaces.
   – Progresión en la enseñanza (niveles 1, 2, 3, etc.). Evoluciones sobre las figuras
   – Metodología del trabajo en clase
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

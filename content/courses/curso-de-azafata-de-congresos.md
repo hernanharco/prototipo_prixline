@@ -14,8 +14,8 @@ description: |-
   de herramientas informáticas… Este curso te convierte en un profesional imprescindible
   para la imagen de la empresa, ya que la mayoría de eventos cuentan con azafatas de congresos
   y relaciones públicas.
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

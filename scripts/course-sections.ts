@@ -16,6 +16,7 @@ export interface CourseSections {
   syllabus: string;
   audience: string;
   objectives: string;
+  modality: string;
   modalities: string;
 }
 
@@ -78,6 +79,8 @@ export function splitCourseBody(body: string): CourseSections {
     modalities: [],
   };
   let section: Section = 'description';
+  let modality = '';
+  let pendingModality = false;
 
   for (const rawLine of contentLines) {
     const line = rawLine.trim();
@@ -89,7 +92,12 @@ export function splitCourseBody(body: string): CourseSections {
     const modalidades = /^modalidades?\s*:\s*(.*)$/i.exec(line);
     if (modalidades) {
       section = 'modalities';
-      if (modalidades[1].trim()) buffers.modalities.push(modalidades[1].trim());
+      const rest = modalidades[1].trim();
+      if (rest) {
+        if (!modality) modality = rest;
+      } else if (!modality) {
+        pendingModality = true;
+      }
       continue;
     }
     // Algunos cuerpos traen la marca pegada al final de una viñeta
@@ -104,11 +112,22 @@ export function splitCourseBody(body: string): CourseSections {
         buffers[section].push(before);
       }
       section = 'modalities';
-      if (inlineModalidades[2].trim()) buffers.modalities.push(inlineModalidades[2].trim());
+      const rest = inlineModalidades[2].trim();
+      if (rest) {
+        if (!modality) modality = rest;
+      } else if (!modality) {
+        pendingModality = true;
+      }
       continue;
     }
     if (/^modalidades?\s*$/i.test(line) || /^modalidades?\s*:?\s*$/i.test(line)) {
       section = 'modalities';
+      if (!modality) pendingModality = true;
+      continue;
+    }
+    if (pendingModality && section === 'modalities') {
+      modality = line;
+      pendingModality = false;
       continue;
     }
 
@@ -155,6 +174,7 @@ export function splitCourseBody(body: string): CourseSections {
     syllabus: trimBlock(buffers.syllabus),
     audience: trimBlock(buffers.audience),
     objectives: trimBlock(buffers.objectives),
+    modality,
     modalities: trimBlock(buffers.modalities),
   };
 }

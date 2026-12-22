@@ -20,8 +20,8 @@ syllabus: |-
   persona ya que podrá aprender a construir un jardín a través de las técnicas de
   emplazamiento y cuidado de la tierra. Sin duda una buena oportunidad para
   embellecer los jardines de su hogar.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

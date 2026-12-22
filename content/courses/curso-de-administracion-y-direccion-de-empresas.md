@@ -25,8 +25,8 @@ objectives: |-
   Con este curso podrá conocer las mejores técnicas para administrar
   cualquier tipo de empresa, y también conocerá los diferentes tipos de técnicas
   se utilizan en dirección y administración.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

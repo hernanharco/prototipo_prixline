@@ -24,8 +24,8 @@ syllabus: |-
   – Normativa y Seguridad Láser
   – Material e Higiene en la Fotodepilación
   – Metodología de la Fotodepilación
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

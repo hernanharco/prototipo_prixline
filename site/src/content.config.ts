@@ -32,6 +32,7 @@ const courses = defineCollection({
     syllabus: z.string().optional(),
     audience: z.string().optional(),
     objectives: z.string().optional(),
+    modality: z.string().optional(),
     modalities: z.string().optional(),
   }),
 });

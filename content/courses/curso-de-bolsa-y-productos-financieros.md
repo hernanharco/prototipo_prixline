@@ -14,8 +14,8 @@ description: |-
   Mercados de Valores, así como las técnicas y los conceptos de riesgo de un valor
   y de una cartera. Adquiera una buena formación técnico y práctica de las
   inversiones bursátiles.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

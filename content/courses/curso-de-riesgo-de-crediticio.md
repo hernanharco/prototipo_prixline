@@ -9,8 +9,8 @@ description: |-
   Análisis, evaluación, gestión y control del riesgo de crédito en las Entidades
   Financieras con tratamiento básico de todas las fases que configuran el ciclo de
   vida de una operación crediticia de activo.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

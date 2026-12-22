@@ -20,8 +20,8 @@ syllabus: |-
   – Diferentes técnicas de pintura y estampado en madera con pincel o con bloques de caucho.
   – Técnicas para endurecer papel o tejido para su decoración posterior.
   – Uso de pátinas líquidas y metálicas.
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

@@ -22,6 +22,7 @@ const MIGRATED_KEYS = [
   'syllabus',
   'audience',
   'objectives',
+  'modality',
   'modalities',
 ] as const;
 

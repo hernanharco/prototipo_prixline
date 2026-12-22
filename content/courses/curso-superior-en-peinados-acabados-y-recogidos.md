@@ -17,8 +17,8 @@ syllabus: |-
   – Tecnicas de recogidos III: cruzados, rizados y plu,meados
   – Postizos y adornos
   – Cosméticos para mantener el peinado
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

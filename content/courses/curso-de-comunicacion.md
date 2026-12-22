@@ -13,8 +13,8 @@ description: |-
   como averiguar lo errores más comunes que se cometen al ahora de comunicarse hará que
   logremos transmitir las ideas de una forma óptima, tal y como nosotros deseamos que sean
   transmitidas.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

@@ -15,8 +15,8 @@ syllabus: |-
   Este curso le ayudara a conocer las forma que tiene que tener un camarero para
   llegar a ser profesional, en él es importante su aspecto, su amabilidad y tener
   muy claro las principales técnicas de servicio ante el cliente.
+modality: A distancia, OnLine o semi-presencial (con prácticas).
 modalities: |-
-  A distancia, OnLine o semi-presencial (con prácticas).
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

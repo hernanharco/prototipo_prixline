@@ -28,8 +28,8 @@ syllabus: |-
   – Electrónica
   – Informática (Hardware y Software)
   – Las armas
+modality: A distancia.
 modalities: |-
-  A distancia.
   Seis meses prorrogables de tiempo para cursarlo.
   Tutor personalizado para consultas por mail o por la plataforma de tutorías.
   Posibilidad de ampliar el temario de forma gratuita para profundizar conocimientos.

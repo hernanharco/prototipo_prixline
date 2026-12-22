@@ -12,8 +12,8 @@ description: |-
   profesionalmente a la electrónica y microelectrónica. Es más, la presentación práctica y
   sencilla del curso hace que no sea necesario tener conocimientos previos en la materia para
   aprender y llegar a fabricar sus propios equipos
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

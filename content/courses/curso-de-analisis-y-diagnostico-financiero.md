@@ -13,8 +13,8 @@ description: |-
   la base para realizar previsiones acerca de su comportamiento futuro. Aprenderá como interpretar
   un Balance y como analizar los Estados Financieros. Dominará los conceptos financieros para
   todo profesional.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

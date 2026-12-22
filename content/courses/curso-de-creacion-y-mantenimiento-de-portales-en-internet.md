@@ -32,8 +32,8 @@ syllabus: |-
   – Diseño avanzado..
 
   Dirigido: Para empresarios, estudiantes… o en general para personas que quieran perfeccionarse en el mundo de las paginas web.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

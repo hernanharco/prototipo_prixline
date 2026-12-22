@@ -9,8 +9,8 @@ description: |-
   El secreto del éxito de las empresas actuales consiste en dar más calidad al
   mismo precio. La aplicación de los conocimientos que encontrará en este curso no
   le hará esperar en la obtención de resultados.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

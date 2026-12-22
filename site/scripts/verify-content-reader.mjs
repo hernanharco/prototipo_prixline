@@ -81,7 +81,7 @@ function checkEntryTypes(collection, slug, data) {
   if (collection !== 'courses') {
     assertString(data.content, `${where}: content`, { nonEmpty: true });
   } else {
-    for (const field of ['keywords', 'description', 'syllabus', 'audience', 'objectives', 'modalities']) {
+    for (const field of ['keywords', 'description', 'syllabus', 'audience', 'objectives', 'modality', 'modalities']) {
       if (data[field] !== undefined && data[field] !== null) {
         assertString(data[field], `${where}: ${field}`);
       }

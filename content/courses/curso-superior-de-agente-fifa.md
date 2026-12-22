@@ -27,8 +27,8 @@ syllabus: |-
   6. Derechos de imagen.
   7. Contratos.
   8. Glosario de términos.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tutor personalizado para consultas por mail o por la plataforma de tutorías.
   Posibilidad de ampliar el temario de forma gratuita para profundizar conocimientos.

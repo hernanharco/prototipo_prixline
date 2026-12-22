@@ -21,8 +21,8 @@ syllabus: |-
   Este curso esta creado para que el alumno se inicie en el mundo de la
   informática de forma sencilla. Con este Curso Interactivo aprenderá informática
   de manera rápida y sencilla. Ideal para personas mayores.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

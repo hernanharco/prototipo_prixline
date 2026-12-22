@@ -17,8 +17,8 @@ syllabus: |-
 
   El objetivo de este curso es enseñarle todas las normas ortográficas necesarias
   para la correcta escritura y redacción de los diferentes textos
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

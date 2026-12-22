@@ -25,8 +25,8 @@ syllabus: |-
 objectives: |-
   Enseñar al alumno las herramientas y técnicas para la realización de un Plan Integral de Marketing
   Dirigido: Tanto a los alumnos que quieran mejorar sus conocimientos, como para alumnos que se estén introduciendo en el mundo del marketing.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

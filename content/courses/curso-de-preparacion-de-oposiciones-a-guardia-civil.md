@@ -24,8 +24,8 @@ syllabus: |-
   – Informatica
   – Ortografia
   – Lengua extranjera
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tutor personalizado para consultas por mail o por la plataforma de tutorías.
   Posibilidad de ampliar el temario de forma gratuita para profundizar conocimientos.

@@ -12,8 +12,8 @@ description: |-
   y las mesas correctamente, qué documentación se debe aportar, qué roles
   intervienen, etc. Todo ello, son conceptos básicos que toda organización debe
   conocer para que sus reuniones sean realmente eficaces.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

@@ -14,8 +14,8 @@ objectives: |-
   conversaciones con gran fluidez.
   Con este curso de catalán podrá conocer y enriquecer un vocabulario mas
   exquisito de este idioma y además podrá aprender a escribirlo sencillamente.
+modality: A distancia, OnLine.
 modalities: |-
-  A distancia, OnLine.
   Seis meses prorrogables de tiempo para cursarlo.
   Tres oportunidades de examen de evaluación.
   420 horas de duración total del Curso acreditadas en el Diploma.

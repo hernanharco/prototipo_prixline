@@ -172,7 +172,7 @@ describe('COLLECTION_FILTER_SCRIPT', () => {
     assert.equal(Object.prototype.hasOwnProperty.call(run.saved, key), false);
   });
 
-  it('al tocar la X del buscador borra el filtro guardado', () => {
+  it('al tocar la X del buscador (div role=button) borra el filtro guardado', () => {
     const key = collectionSearchStorageKey('posts');
     const run = bootFilter({
       href: `${BASE_URL}/keystatic/collection/posts`,
@@ -181,7 +181,23 @@ describe('COLLECTION_FILTER_SCRIPT', () => {
     run.emit('click', {
       target: {
         closest(selector) {
-          return selector === '[role="search"] button' ? {} : null;
+          return selector.includes('[role="search"] [role="button"]') ? {} : null;
+        },
+      },
+    });
+    assert.equal(Object.prototype.hasOwnProperty.call(run.saved, key), false);
+  });
+
+  it('al tocar un botón normal del buscador también borra el filtro guardado', () => {
+    const key = collectionSearchStorageKey('posts');
+    const run = bootFilter({
+      href: `${BASE_URL}/keystatic/collection/posts`,
+      store: { [key]: 'empleo' },
+    });
+    run.emit('click', {
+      target: {
+        closest(selector) {
+          return selector.includes('[role="search"] button') ? {} : null;
         },
       },
     });
