@@ -19,6 +19,8 @@ import keystatic from '@keystatic/astro';
 // - El adapter escribe `.vercel/output` bajo ESTE root (site/); Vercel lo
 //   espera en la raíz del repo, así que vercel.json lo copia tras el build.
 //
+import { patchKeystaticCollectionSearch } from './src/lib/keystaticUiPatch.ts';
+
 // T26 follow-up (Option A): el plugin de @keystatic/astro resuelve
 // `virtual:keystatic-config` con `this.resolve('./keystatic.config', './a')`,
 // un importador relativo que Vite ancla al cwd del proceso. Con
@@ -34,6 +36,23 @@ function resolveKeystaticConfigVirtual() {
         return fileURLToPath(new URL('./keystatic.config.ts', import.meta.url));
       }
       return null;
+    },
+  };
+}
+
+// Búsqueda de colecciones de Keystatic: el bundle 0.6.9 filtra sólo por el
+// slug (item.name); este transform de Vite amplía el filtro al título y
+// campos de texto de cada entrada (ver site/src/lib/keystaticUiPatch.ts).
+function keystaticSearchPatch() {
+  return {
+    name: 'prixline:keystatic-search-by-title',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.replace(/\\/g, '/').includes('/@keystatic/core/dist/keystatic-core-ui.js')) {
+        return null;
+      }
+      const patched = patchKeystaticCollectionSearch(code);
+      return patched === code ? null : { code: patched, map: null };
     },
   };
 }
@@ -55,7 +74,7 @@ export default defineConfig({
   integrations: [react(), keystatic()],
   adapter: vercel(),
   vite: {
-    plugins: [resolveKeystaticConfigVirtual()],
+    plugins: [resolveKeystaticConfigVirtual(), keystaticSearchPatch()],
     // T26 follow-up: el dep optimizer (esbuild) intenta empaquetar
     // @keystatic/astro/api (vía .astro/keystatic-imports.js) y topa con el
     // módulo virtual `astro:env/server`, que solo resuelven los plugins de
