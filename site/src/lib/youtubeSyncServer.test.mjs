@@ -47,10 +47,12 @@ const existingVideos = {
 const entry = (id, published, title) =>
   `<entry><yt:videoId>${id}</yt:videoId><title>${title}</title><published>${published}</published></entry>`;
 
-const feedXml = (ids) =>
+const CHANNEL_B = 'UCzzzzzzzzzz1234567890zz'; // UC + 22 caracteres
+
+const feedXml = (ids, channel = CHANNEL) =>
   `<?xml version="1.0" encoding="UTF-8"?>` +
   `<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/">` +
-  `<link rel="alternate" href="https://www.youtube.com/channel/${CHANNEL}"/>` +
+  `<link rel="alternate" href="https://www.youtube.com/channel/${channel}"/>` +
   ids.map((id, i) => entry(id, `2026-05-0${3 - i}T08:00:00+00:00`, `Título ${id}`)).join('') +
   `</feed>`;
 
@@ -177,6 +179,22 @@ describe('éxito (T4/S1)', () => {
       'preserva destacados y descarta el no destacado fuera de la ventana',
     );
     assert.ok(!data.videos.some((v) => v.videoId === 'yyyyyyyyyyy'));
+  });
+
+  it('site.json (live.channelId) manda sobre el channelId viejo de videos.json', async () => {
+    const { fetchFn, calls } = fakeFetch({
+      videos: existingVideos,
+      site: { live: { channelId: CHANNEL_B } },
+      feed: feedXml(FEED_IDS, CHANNEL_B),
+    });
+    const res = await handleYoutubeSync(post(), opts(fetchFn));
+    assert.equal(res.status, 200);
+    const feedCall = calls.find((c) => c.url.startsWith('https://www.youtube.com/'));
+    assert.equal(feedCall.url, feedUrl(CHANNEL_B));
+    const written = Buffer.from(writesOf(calls)[0].body.content, 'base64').toString('utf8');
+    const data = JSON.parse(written);
+    assert.equal(data.channelId, CHANNEL_B);
+    assert.equal(data.sourceUrl, feedUrl(CHANNEL_B));
   });
 
   it('usa site.json (live.channelId) como fallback cuando videos.json no trae channelId', async () => {

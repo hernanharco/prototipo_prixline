@@ -95,3 +95,10 @@ usuario.
   (base+docs), 59641b7e (portada+CMS), 50a896a6 (sync+botón); cada uno es
   revisable por separado (el conjunto supera ~400 líneas: elegir forma de
   entrega al publicar).
+
+- **L5** — Follow-up pedido por el usuario: `site.json → live.channelId`
+  (editable en el CMS: Ajustes del sitio → Datos del sitio) pasa a ser la
+  fuente única del canal para el sync; si falta o es inválido, cae al
+  `channelId` guardado en `videos.json`. El endpoint escribe luego ambos en
+  `videos.json` (channelId + sourceUrl). Test nuevo en
+  `youtubeSyncServer.test.mjs` (site manda sobre videos). Suite site 229/229.
