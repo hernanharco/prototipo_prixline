@@ -38,5 +38,6 @@ pnpm pipeline:courses   # content/courses/**   (live: fetches origin)
 pnpm pipeline:posts     # content/posts/**     (live: fetches origin)
 pnpm pipeline:pages     # content/pages/**     (live: fetches origin)
 pnpm pipeline:settings  # content/settings/**  (live: fetches origin)
+pnpm pipeline:youtube   # content/settings/videos.json (live: RSS del canal; preserva featuredPosition)
 pnpm pipeline:fixture   # run every producer offline against fixtures
 ```

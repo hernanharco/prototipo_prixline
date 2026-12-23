@@ -10,6 +10,8 @@
 // El indicador en vivo (T7, LiveBadge.astro) se monta aquí: oculto por
 // defecto y solo visible si el canal emite.
 import { decodeEntities } from '../lib/format';
+import { selectHomeVideos } from '../lib/homeVideos.ts';
+import type { VideosData } from '../lib/youtubeFeed.ts';
 import LiveBadge from './LiveBadge.astro';
 import siteSettings from '../../../content/settings/site.json';
 import videosSettings from '../../../content/settings/videos.json';
@@ -23,40 +25,12 @@ const channelUrl = `https://youtube.com/${handle.replace(/^@/, '@')}`;
 // siguen siendo datos reales.
 const copy = homeSettings;
 
-interface YoutubeVideo {
-  videoId: string;
-  title: string;
-  publishedAt: string;
-  thumbnail: string;
-  url: string;
-}
-
-interface VideosData {
-  channelId?: string;
-  sourceUrl?: string;
-  fetchedAt?: string;
-  videos?: YoutubeVideo[];
-}
-
 const videosData = videosSettings as Partial<VideosData>;
 
-// Últimos 6 vídeos con campos válidos (defensa ante ediciones CMS del JSON).
-const latestVideos = (Array.isArray(videosData.videos) ? videosData.videos : [])
-  .filter((video): video is YoutubeVideo => {
-    if (typeof video !== 'object' || video === null) return false;
-    const candidate = video as Partial<YoutubeVideo>;
-    return (
-      typeof candidate.videoId === 'string' &&
-      candidate.videoId.length > 0 &&
-      typeof candidate.title === 'string' &&
-      candidate.title.length > 0 &&
-      typeof candidate.thumbnail === 'string' &&
-      candidate.thumbnail.length > 0 &&
-      typeof candidate.publishedAt === 'string' &&
-      !Number.isNaN(Date.parse(candidate.publishedAt))
-    );
-  })
-  .slice(0, 6);
+// 6 tarjetas (S2–S5): 3 recientes por fecha + 3 destacados elegidos en el
+// CMS, con relleno si faltan destacados y descarte de entradas inválidas
+// (selectHomeVideos, site/src/lib/homeVideos.ts).
+const latestVideos = selectHomeVideos(videosData.videos);
 
 /** Fecha de publicación en español, en UTC (determinista en build). */
 function formatDateEs(iso: string): string {

@@ -118,3 +118,11 @@ apoyo`, `Texto del botón`).
 - **SEO** (`seo.json`): título y meta descripción por página.
 - **Redes y canales** (`social.json`): canales sociales de la web.
 - **Vídeos de YouTube** (`videos.json`): lista sincronizada de la portada.
+  El botón **Sincronizar vídeos ahora** (abajo a la derecha) trae el feed del
+  canal y guarda `videos.json` sin salir del CMS; `ID del canal de YouTube`,
+  `URL de origen` y `Sincronizado el` son datos técnicos calculados por la
+  sincronización (ocultos, se preservan al guardar). En cada vídeo,
+  `Destacar en la portada` fija la posición de la fila inferior: la portada
+  muestra **3 recientes** (fila de arriba) y **3 destacados** en el orden
+  elegido; si faltan destacados, se completan con los siguientes recientes.
+  Los destacados se conservan aunque salgan de los 12 últimos del feed.

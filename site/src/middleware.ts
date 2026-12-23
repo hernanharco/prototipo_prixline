@@ -28,6 +28,7 @@ import { injectCourseToolbarHtml } from './lib/cmsCourseToolbar.ts';
 import { injectCollectionSortHtml } from './lib/cmsCollectionSort.ts';
 import { injectThemeHtml } from './lib/cmsTheme.ts';
 import { injectDashboardHtml, withUtf8HtmlHeaders } from './lib/cmsDashboard.ts';
+import { injectYoutubeSyncHtml } from './lib/cmsYoutubeSync.ts';
 import { verifyOptionsFromEnv, verifyToken } from './lib/authcore.ts';
 
 const COOKIE_NAME = 'token'; // nombre del ecosistema (AUTH-FLOW.md)
@@ -67,12 +68,15 @@ export const onRequest = defineMiddleware(async (context, next) => {
         const headers = withUtf8HtmlHeaders(response.headers);
         headers.delete('content-length');
         return new Response(
-          injectThemeHtml(
-            injectCourseToolbarHtml(
-              injectCollectionSortHtml(
-                injectCollectionFilterHtml(injectDashboardHtml(injectPaletteHtml(html))),
+          injectYoutubeSyncHtml(
+            injectThemeHtml(
+              injectCourseToolbarHtml(
+                injectCollectionSortHtml(
+                  injectCollectionFilterHtml(injectDashboardHtml(injectPaletteHtml(html))),
+                ),
               ),
             ),
+            context.url.pathname,
           ),
           {
             status: response.status,

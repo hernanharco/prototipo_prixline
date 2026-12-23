@@ -116,6 +116,51 @@ describe('commitChanges', () => {
     assert.deepEqual(entries.map((e) => e.path), ['content', 'content/posts', 'content/posts/a.md']);
   });
 
+  it('usa el mensaje propio del commit cuando changes.message está presente', async () => {
+    const { fetchFn, calls } = recordingFetch(({ url, method }) => {
+      if (method === 'GET' && url.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'head1' } });
+      if (method === 'GET' && url.endsWith('/git/commits/head1')) return json({ tree: { sha: 'base-tree' } });
+      if (method === 'POST' && url.endsWith('/git/blobs')) return json({ sha: 'new-blob' });
+      if (method === 'POST' && url.endsWith('/git/trees')) return json({ sha: 'new-tree' });
+      if (method === 'POST' && url.endsWith('/git/commits')) return json({ sha: 'new-commit' });
+      if (method === 'PATCH' && url.endsWith('/git/refs/heads/main')) return json({}, 200);
+      if (method === 'GET' && url.endsWith('/git/trees/new-tree?recursive=1')) return json({ tree: treeFixture });
+      throw new Error(`unexpected ${method} ${url}`);
+    });
+
+    await commitChanges(
+      { ...OPTS, fetchFn },
+      {
+        additions: [{ path: 'content/settings/videos.json', bytes: new Uint8Array([123, 125]) }],
+        deletions: [],
+        message: 'content: sync YouTube videos (6)',
+      },
+    );
+    const commitCalls = calls.filter((c) => c.method === 'POST' && c.url.endsWith('/git/commits'));
+    assert.equal(commitCalls.length, 1);
+    assert.equal(commitCalls[0].body.message, 'content: sync YouTube videos (6)');
+  });
+
+  it('mantiene el mensaje por defecto cuando changes.message no se provee', async () => {
+    const { fetchFn, calls } = recordingFetch(({ url, method }) => {
+      if (method === 'GET' && url.endsWith('/git/ref/heads/main')) return json({ object: { sha: 'head1' } });
+      if (method === 'GET' && url.endsWith('/git/commits/head1')) return json({ tree: { sha: 'base-tree' } });
+      if (method === 'POST' && url.endsWith('/git/blobs')) return json({ sha: 'new-blob' });
+      if (method === 'POST' && url.endsWith('/git/trees')) return json({ sha: 'new-tree' });
+      if (method === 'POST' && url.endsWith('/git/commits')) return json({ sha: 'new-commit' });
+      if (method === 'PATCH' && url.endsWith('/git/refs/heads/main')) return json({}, 200);
+      if (method === 'GET' && url.endsWith('/git/trees/new-tree?recursive=1')) return json({ tree: treeFixture });
+      throw new Error(`unexpected ${method} ${url}`);
+    });
+
+    await commitChanges(
+      { ...OPTS, fetchFn },
+      { additions: [{ path: 'content/posts/a.md', bytes: new Uint8Array([1]) }], deletions: [] },
+    );
+    const commitCalls = calls.filter((c) => c.method === 'POST' && c.url.endsWith('/git/commits'));
+    assert.equal(commitCalls[0].body.message, 'content: update via /admin (1 added, 0 deleted)');
+  });
+
   it('reintenta una vez si la rama se movió (422 en PATCH)', async () => {
     let patchCount = 0;
     let refCount = 0;

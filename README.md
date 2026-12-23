@@ -29,9 +29,17 @@ pnpm pipeline:courses    # content/courses/**
 pnpm pipeline:posts      # content/posts/**
 pnpm pipeline:pages      # content/pages/**
 pnpm pipeline:settings   # content/settings/**
+pnpm pipeline:youtube    # content/settings/videos.json (RSS del canal; preserva destacados)
 pnpm pipeline:fixture    # los cuatro contra fixtures, sin red
 pnpm test:scripts        # tests de scripts/
 ```
+
+La sincronización de vídeos de YouTube también se dispara desde el CMS con el
+botón **Sincronizar vídeos ahora** en **Ajustes del sitio → Vídeos de YouTube**
+(`POST /api/youtube-sync`, requiere sesión de admin y
+`KEYSTATIC_GITHUB_SERVICE_TOKEN`; commitea `content/settings/videos.json` en
+`main`). En la portada se muestran 3 vídeos recientes y 3 destacados elegidos
+en el CMS (`Destacar en la portada`).
 
 No re-ejecutes los importadores sobre contenido ya editado desde el admin: pisan las ediciones. Detalle en `content/README.md`.
 
