@@ -121,7 +121,10 @@ apoyo`, `Texto del botón`).
   El botón **Sincronizar vídeos ahora** (abajo a la derecha) trae el feed del
   canal y guarda `videos.json` sin salir del CMS; `ID del canal de YouTube`,
   `URL de origen` y `Sincronizado el` son datos técnicos calculados por la
-  sincronización (ocultos, se preservan al guardar). En cada vídeo,
+  sincronización (ocultos, se preservan al guardar). El canal que se
+  sincroniza se define en **Datos del sitio → Directo y YouTube → ID del canal
+  de YouTube** (`live.channelId`); la sincronización escribe ese valor y su
+  URL de feed en `videos.json`. En cada vídeo,
   `Destacar en la portada` fija la posición de la fila inferior: la portada
   muestra **3 recientes** (fila de arriba) y **3 destacados** en el orden
   elegido; si faltan destacados, se completan con los siguientes recientes.

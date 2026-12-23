@@ -9,7 +9,7 @@
  * Contrato (todo JSON con `cache-control: no-store`):
  *   405 { error: 'method_not_allowed' }                 — sólo POST.
  *   503 { error: 'sync_not_configured', message }       — token ausente/inválido.
- *   422 { error: 'channel_id_unavailable' }             — sin channelId en los ajustes.
+ *   422 { error: 'channel_id_unavailable' }             — sin channelId en site.json ni videos.json.
  *   502 { error: 'feed_failed' }                        — feed inaccesible (sin commit).
  *   502 { error: 'feed_invalid', message }              — parseo fallido (sin commit).
  *   502 { error: 'github_failed', message }             — fallo leyendo o commiteando.
@@ -90,19 +90,24 @@ function isValidChannelId(value: unknown): value is string {
   return typeof value === 'string' && CHANNEL_ID_RE.test(value);
 }
 
-/** channelId válido desde videos.json; si falta, desde site.json → live.channelId. */
+/**
+ * channelId válido desde site.json → live.channelId (fuente única editable en
+ * el CMS: Ajustes del sitio → Datos del sitio); si falta, cae al channelId
+ * ya guardado en videos.json como compatibilidad.
+ */
 async function resolveChannelId(
   store: GitHubStoreOptions,
   entries: TreeEntry[],
   existing: VideosData | null,
 ): Promise<string> {
-  const saved = existing?.channelId;
-  if (isValidChannelId(saved)) return saved;
   const siteText = await readSetting(store, entries, SITE_PATH);
-  if (siteText === null) return '';
-  const site = parseSetting<{ live?: { channelId?: unknown } }>(siteText, SITE_PATH);
-  const live = site?.live?.channelId;
-  return isValidChannelId(live) ? live : '';
+  if (siteText !== null) {
+    const site = parseSetting<{ live?: { channelId?: unknown } }>(siteText, SITE_PATH);
+    const live = site?.live?.channelId;
+    if (isValidChannelId(live)) return live;
+  }
+  const saved = existing?.channelId;
+  return isValidChannelId(saved) ? saved : '';
 }
 
 export async function handleYoutubeSync(
